@@ -95,4 +95,10 @@ if(page==='work'){let p=shell.querySelector('.stage')?.parentElement;if(p)p.inse
 };
 const css25=document.createElement('style');css25.textContent='.rail24,.bottom24{padding:0;border:0;writing-mode:horizontal-tb;overflow:hidden}.rail24 img,.bottom24 img{width:100%;height:100%;object-fit:contain;display:block}.dailyBox25{margin:12px 0;padding:12px;background:#163a76;border-radius:12px}.dailyBox25 textarea{min-height:75px}.badgeGrid25{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.badgeCard25{background:#183b78;border:2px solid #77a5dc;border-radius:16px;padding:14px}.badgeCard25.got25{border-color:#ffdb65}.badgeCard25 progress{width:100%}.badgeArt25{width:80px;height:80px;margin:auto;background-image:url('+A.badges+');background-size:400% 200%;background-repeat:no-repeat}.home24 .mission h2{word-break:keep-all}';document.head.append(css25);
 
+
+// V2.5.1: replace cloud footer with fixed sample advertisement.
+const render251=render;
+render=function(){render251();const app=document.getElementById('app');app.querySelectorAll('.cloud,.bottom24').forEach(e=>e.remove());const footer=document.createElement('aside');footer.className='fixedAd251';footer.setAttribute('aria-label','Sample advertisement');footer.innerHTML=ad25(2);app.append(footer);};
+const css251=document.createElement('style');css251.textContent='.cloud{display:none!important}.fixedAd251{position:fixed;bottom:0;left:0;right:0;z-index:20;height:calc(90px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#124d72;display:flex;justify-content:center;align-items:center;border-top:1px solid #77ddff}.fixedAd251 img{display:block;width:min(728px,100%);height:90px;object-fit:contain}#app .shell{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}@media(max-width:760px){.fixedAd251{height:calc(50px + env(safe-area-inset-bottom,0px))}.fixedAd251 img{height:50px}#app .shell{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}}';document.head.append(css251);
+
 render();</script></html>
