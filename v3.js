@@ -60,15 +60,15 @@ const playerTitles = [
   {id:'perfect', badge:6, rank:['Legendary','전설'], name:['Perfect Line','완벽한 한 줄'], icon:5}
 ];
 const playLabels = {
-  English:['Single Player','Multiplayer','Bot Match'],
-  한국어:['싱글플레이','멀티플레이','봇 대결'],
-  Français:['Solo','Multijoueur','Partie contre des bots'],
-  Español:['Un jugador','Multijugador','Partida contra bots'],
-  Deutsch:['Einzelspieler','Mehrspieler','Spiel gegen Bots'],
-  中文:['单人游戏','多人游戏','机器人对战'],
-  日本語:['シングルプレイ','マルチプレイ','ボット対戦'],
-  Русский:['Одиночная игра','Многопользовательская игра','Матч с ботами'],
-  'Tiếng Việt':['Chơi đơn','Nhiều người chơi','Đấu với bot']
+  English:['Single Player','Multiplayer','In development'],
+  한국어:['싱글플레이','멀티플레이','개발 중'],
+  Français:['Solo','Multijoueur','En développement'],
+  Español:['Un jugador','Multijugador','En desarrollo'],
+  Deutsch:['Einzelspieler','Mehrspieler','In Entwicklung'],
+  中文:['单人游戏','多人游戏','开发中'],
+  日本語:['シングルプレイ','マルチプレイ','開発中'],
+  Русский:['Одиночная игра','Многопользовательская игра','В разработке'],
+  'Tiếng Việt':['Chơi đơn','Nhiều người chơi','Đang phát triển']
 };
 let previewGear = null;
 let previewWorkshopItem = true;
