@@ -631,6 +631,42 @@ function homeGoals36(badges) {
     btn(goal,next?.[1] || "go('badges')",'goalLink36')+'</div>';
 }
 
+function profileName37() {
+  return typeof extra.profileName === 'string' ? extra.profileName.trim() : '';
+}
+function editNickname37(firstVisit = false) {
+  const dialog = showDialog34(L('Set your nickname','닉네임 설정'),
+    '<p>'+L('This name appears on your profile and is saved in this browser.','프로필에 표시할 이름이에요. 이 브라우저에 저장돼요.')+'</p>'+
+    '<form class="communityForm34 nicknameForm37">'+
+    '<label>'+L('Nickname','닉네임')+'<input name="nickname" autocomplete="nickname" maxlength="20" required value="'+esc(profileName37())+'"></label>'+
+    '<button>'+L('Save nickname','닉네임 저장')+'</button><p role="status"></p></form>');
+  if (!dialog) return;
+  const form = dialog.querySelector('.nicknameForm37');
+  const close = dialog.querySelector('form[method="dialog"] button');
+  close.textContent = firstVisit ? L('Skip for now','나중에 하기') : L('Cancel','취소');
+  dialog.addEventListener('close',()=>{
+    if (firstVisit && !extra.profileNamePromptSeen) {
+      extra.profileNamePromptSeen = true;
+      persistExtra();
+    }
+  },{once:true});
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const nickname = form.elements.nickname.value.trim();
+    if (!nickname || /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(nickname)) {
+      form.querySelector('[role="status"]').textContent = L('Enter a visible nickname.','표시할 닉네임을 입력해 주세요.');
+      return;
+    }
+    extra.profileName = nickname;
+    extra.profileNamePromptSeen = true;
+    persistExtra();
+    dialog.close();
+    dialog.remove();
+    render();
+  });
+  form.elements.nickname.focus();
+}
+
 const renderBeforeV3 = render;
 render = function() {
   renderBeforeV3();
@@ -660,7 +696,7 @@ render = function() {
     const labels = playLabels[language] || playLabels.English;
     const statText = achieved+' / '+badges.length;
     layout.classList.add('homeGrid');
-    layout.innerHTML = '<aside class="homeProfile"><section class="homePanel"><h2>'+copy[0]+'</h2><div class="profilePortrait">'+portrait31(gender)+'</div>'+titleLabel+'<p class="profilePoints">🪙 '+new Intl.NumberFormat(document.documentElement.lang).format(points)+' P</p>'+btn('👕 '+copy[1],"openWorkshop('dress')",'dressV3')+btn('🛒 '+copy[2],"openWorkshop('shop')")+'</section><section class="homePanel"><h2>🏆 '+copy[3]+'</h2><div class="badgePreview" aria-hidden="true">'+[3,4,5].map(index=>sprite31(rewardSheet,index,'rewardSprite31')).join('')+'</div>'+nextGoal+'<progress aria-label="'+copy[3]+'" max="'+badges.length+'" value="'+achieved+'"></progress>'+btn(copy[3]+' · '+statText,"go('badges')")+'</section></aside><main class="homeMain">'+homeCard(copy[4],copy[5],'🎮','',"launchPlay31('solo')",'playV3')+'<div class="playModes31">'+btn(labels[0],"launchPlay31('solo')",'mint')+btn(labels[1]+' <small>'+L('In development · bots only','개발 중 · 봇 대결만 가능')+'</small>',"launchPlay31('multi')",'purple')+'</div><div class="homeCards">'+homeCard(copy[6],copy[7],'🎯','<span class="cardArt" aria-hidden="true"></span>',"go('practiceV3')",'practiceV3')+homeCard(copy[8],copy[9],'🎓','<span class="cardArt" aria-hidden="true"></span>',"go('academy26')",'learningV3')+homeCard(copy[10],L('Create a challenge, then try a challenge from another player!','나만의 문제를 출제하고,<br>다른 유저의 문제에도 도전해 보세요!'),'🏆','<span class="cardArt" aria-hidden="true"></span>',"challengeMenu35()",'challengeV3')+'</div>'+homeGoals36(badges)+'</main>';
+    layout.innerHTML = '<aside class="homeProfile"><section class="homePanel"><h2>'+esc(profileName37() || copy[0])+'</h2><div class="profilePortrait">'+portrait31(gender)+'</div>'+titleLabel+'<p class="profilePoints">🪙 '+new Intl.NumberFormat(document.documentElement.lang).format(points)+' P</p>'+btn('👕 '+copy[1],"openWorkshop('dress')",'dressV3')+btn('🛒 '+copy[2],"openWorkshop('shop')")+'</section><section class="homePanel"><h2>🏆 '+copy[3]+'</h2><div class="badgePreview" aria-hidden="true">'+[3,4,5].map(index=>sprite31(rewardSheet,index,'rewardSprite31')).join('')+'</div>'+nextGoal+'<progress aria-label="'+copy[3]+'" max="'+badges.length+'" value="'+achieved+'"></progress>'+btn(copy[3]+' · '+statText,"go('badges')")+'</section></aside><main class="homeMain">'+homeCard(copy[4],copy[5],'🎮','',"launchPlay31('solo')",'playV3')+'<div class="playModes31">'+btn(labels[0],"launchPlay31('solo')",'mint')+btn(labels[1]+' <small>'+L('In development · bots only','개발 중 · 봇 대결만 가능')+'</small>',"launchPlay31('multi')",'purple')+'</div><div class="homeCards">'+homeCard(copy[6],copy[7],'🎯','<span class="cardArt" aria-hidden="true"></span>',"go('practiceV3')",'practiceV3')+homeCard(copy[8],copy[9],'🎓','<span class="cardArt" aria-hidden="true"></span>',"go('academy26')",'learningV3')+homeCard(copy[10],L('Create a challenge, then try a challenge from another player!','나만의 문제를 출제하고,<br>다른 유저의 문제에도 도전해 보세요!'),'🏆','<span class="cardArt" aria-hidden="true"></span>',"challengeMenu35()",'challengeV3')+'</div>'+homeGoals36(badges)+'</main>';
   }
   if (page === 'practiceV3') {
     shell.classList.add('learningHub34');
@@ -773,8 +809,10 @@ render = function() {
     exercise.querySelector('button[onclick="submitLesson26()"]').textContent = L('Submit prompt','프롬프트 제출');
   }
   if (page === 'sound') {
+    shell.querySelector('.inside')?.insertAdjacentHTML('beforeend','<p>'+btn(L('Edit nickname','닉네임 변경'),'editNickname37()')+'</p>');
     const title = shell.querySelector('.bar');
     if (title) title.textContent = copy[12];
   }
 };
 render();
+if (page === 'home' && !extra.profileNamePromptSeen && !profileName37()) editNickname37(true);

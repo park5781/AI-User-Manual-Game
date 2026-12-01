@@ -274,3 +274,7 @@
  .homeGoals36 {grid-template-columns:repeat(2,minmax(0,1fr));}
  .homeGoals36 .goalLink36 {grid-column:1/-1;}
 }
+
+/* Preview keeps ad space reserved while the sample art is hidden. */
+#app .shell > .rail24,#app .fixedAd251 {visibility:hidden;pointer-events:none;}
+.homeProfile .homePanel h2 {overflow-wrap:anywhere;}
