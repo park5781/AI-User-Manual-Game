@@ -569,7 +569,7 @@ render = function() {
     const header = shell.querySelector('.head');
     const title = header.querySelector('h1');
     const languageOptions = Object.keys(homeCopy).map((name, i) => '<option value="'+name+'" '+(name === language ? 'selected' : '')+'>'+homeFlags[i]+' '+name+'</option>').join('');
-    header.innerHTML = '<div class="homeBrand">'+sprite31(characterSheet,2,'robot31')+'<div><h1>'+esc(title.textContent)+'</h1><p>'+L('Learn AI prompts through play!','게임으로 배우는 AI 프롬프트 사용법!')+'</p></div></div><div class="homeTools"><select aria-label="'+copy[14]+'" onchange="setGameLanguage(this.value)">'+languageOptions+'</select>'+btn(copy[12],"go('sound')")+btn(L('Guide','게임 방법'),'guide31()')+'</div>';
+    header.innerHTML = '<div class="homeBrand">'+sprite31(characterSheet,2,'robot31')+'<div><h1>'+esc(title.textContent)+'</h1><p>'+L('Learn AI prompts through play!','게임으로 배우는 AI 프롬프트 사용법!')+'</p></div></div><div class="homeTools"><select aria-label="'+copy[14]+'" onchange="setGameLanguage(this.value)">'+languageOptions+'</select>'+btn(copy[12],"go('sound')")+btn(L('Guide','게임 방법'),'guide34()')+btn(L('A note to the developer','개발자에게 한마디'),'developerNote34()')+'</div>';
 
     const layout = shell.querySelector('.layout');
     const rightPanels = layout.querySelector('.right');
@@ -587,7 +587,7 @@ render = function() {
     const challenge = layout.querySelector('#challengeV3');
     challenge.open = Boolean(challengeWasOpen);
     challenge.querySelector('p').remove();
-    challenge.insertAdjacentHTML('beforeend','<div class="challengeActions34">'+btn(L('Play user challenges','유저 문제 풀기'),'playChallenges34()','mint')+btn(L('Create a challenge','내 문제 출제하기'),'submitChallenge34()','purple')+'</div>');
+    challenge.insertAdjacentHTML('beforeend','<div class="challengeActions34">'+btn(L('Play user challenges','유저 문제 풀기'),'playChallenges34()','mint')+btn(L('Create a challenge','내 문제 출제하기'),'submitChallenge34()','purple')+(extra.creator31.length?btn(L('My local drafts','내 기기에 저장한 문제'),"go('creator31')"):'')+'</div>');
     const oldExtras = layout.querySelector('.homeExtras');
     oldExtras.open = Boolean(extrasWereOpen);
     if (modeContent) oldExtras.append(modeContent);
