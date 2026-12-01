@@ -177,7 +177,7 @@ render();
 const endpoint="https://bpqjttzzhhsctpbjkmrm.supabase.co/rest/v1/beta_test_events", key="sb_publishable_3sw-ua1p_734QZlMrZYU3A_oCfGljbQ";
 const session=crypto.randomUUID?.();let enabled=true,started=0,roundStarted=0;try{enabled=localStorage.getItem('beta_stats_off')!=='1'}catch(e){}
 function hash(s){let h=2166136261;for(const c of String(s||'')){h=Math.imul(h^c.charCodeAt(0),16777619)}return (h>>>0).toString(16).padStart(8,'0')}
-function send(event,fields={}){if(!enabled||!session)return;try{const m=['kids','adult','game','learn'].includes(mode)?mode:'unknown';const payload={session_id:session,event_type:event,mode:m,locale:String(language).slice(0,24),difficulty:['Easy','Normal','Hard','Expert','All'].includes(difficulty21)?difficulty21:null,version:'2.7.1-beta-analytics',device:(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/i.test(navigator.platform)||matchMedia('(max-width: 768px)').matches)?'mobile':'desktop',...fields};fetch(endpoint,{method:'POST',headers:{apikey:key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload),keepalive:true}).then(r=>{if(!r.ok)console.warn('Beta analytics HTTP',r.status)}).catch(()=>{});}catch(e){}}
+function send(event,fields={}){if(!enabled||!session)return;try{const m=['kids','adult','game','learn'].includes(mode)?mode:'unknown';const payload={session_id:session,event_type:event,mode:m,locale:String(language).slice(0,24),difficulty:['Easy','Normal','Hard','Expert','All'].includes(difficulty21)?difficulty21:null,version:'3.0-beta-analytics',device:(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/i.test(navigator.platform)||matchMedia('(max-width: 768px)').matches)?'mobile':'desktop',...fields};fetch(endpoint,{method:'POST',headers:{apikey:key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload),keepalive:true}).then(r=>{if(!r.ok)console.warn('Beta analytics HTTP',r.status)}).catch(()=>{});}catch(e){}}
 function elapsed(t){return Math.min(86400,Math.max(0,Math.round((Date.now()-t)/1000)))}
 const oldBegin=begin;begin=function(){const out=oldBegin.apply(this,arguments);started=roundStarted=Date.now();send('game_start');return out};
 const oldSubmit=submitPrompt;submitPrompt=function(){const before=feedback,q=deck[round];const out=oldSubmit.apply(this,arguments);if(!before&&feedback)send('round_result',{question_id:hash(q?.id||q?.[0]),score:Math.round(feedback.score),elapsed_seconds:elapsed(roundStarted)});return out};
@@ -185,13 +185,37 @@ const oldNext=nextRound;nextRound=function(){const before=page;const out=oldNext
 const oldLesson=submitLesson26;submitLesson26=function(){const input=document.getElementById('lessonInput26');const valid=!!input?.value.trim();const out=oldLesson.apply(this,arguments);if(valid&&attempt26)send('lesson_practice',{mode:'learn',question_id:hash(track26+':'+lesson26),score:Math.round(attempt26.score)});return out};
 const oldFinish=finishLesson26;finishLesson26=function(){const a=attempt26,id=hash(track26+':'+lesson26);const out=oldFinish.apply(this,arguments);if(a)send('lesson_complete',{mode:'learn',question_id:id,score:Math.round(a.score)});return out};
 addEventListener('error',()=>send('error'));
-const control=document.createElement('button');control.type='button';control.style.cssText='display:block;margin:8px auto;padding:6px 10px;font:12px sans-serif;background:#17375d;color:white;border:1px solid #8cbbe5;border-radius:6px';function label(){control.textContent=enabled?'Adult beta: statistics ON · turn off':'Adult beta: statistics OFF · turn on'}label();control.onclick=()=>{enabled=!enabled;try{localStorage.setItem('beta_stats_off',enabled?'0':'1')}catch(e){}label();if(enabled)send('visit',{mode:'unknown'})};const notice=document.createElement('div');notice.style.cssText='text-align:center;font:12px sans-serif;padding:8px 8px 80px;color:inherit';notice.textContent='Private adult beta (18+): session statistics, scores and timing are collected by default. No answer text or names. You may opt out below.';notice.append(control);document.body.append(notice);send('visit',{mode:'unknown'});
+const renderBeforeSettings = render;
+render = function() {
+  renderBeforeSettings();
+  if (page !== 'sound') return;
+  const sound = document.querySelector('#app .soundbox');
+  if (!sound) return;
+  const section = document.createElement('section');
+  const title = document.createElement('h3');
+  title.textContent = L('Beta statistics','베타 통계');
+  const explanation = document.createElement('p');
+  explanation.textContent = L('The private adult beta (18+) collects session statistics, scores and timing by default. Answer text and names are excluded. You can turn collection off here.','비공개 성인(18세 이상) 베타에서는 세션 통계, 점수 및 소요 시간을 기본적으로 수집합니다. 답변 내용과 이름은 수집하지 않으며, 여기에서 통계 수집을 끌 수 있습니다.');
+  const control = document.createElement('input');
+  control.type = 'checkbox';
+  control.checked = enabled;
+  const label = document.createElement('label');
+  label.append(control, ' '+L('Allow beta statistics','베타 통계 수집 허용'));
+  control.addEventListener('change', () => {
+    enabled = control.checked;
+    try { localStorage.setItem('beta_stats_off',enabled?'0':'1'); } catch {}
+    if (enabled) send('visit',{mode:'unknown'});
+  });
+  section.append(title,explanation,label);
+  sound.after(section);
+};
+send('visit',{mode:'unknown'});
 })();
 
 (function(){
 const labels=['Feedback','건의하기','Suggestions','Sugerencias','Feedback','意见反馈','ご意見','Отзывы','Góp ý'];
 const label=()=>labels[localeNames.indexOf(language)+1]||labels[0];
-const b=document.createElement('button');b.type='button';b.style.cssText='position:fixed;right:8px;bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:9999;border:1px solid #8cdcff;border-radius:12px;background:#214d88;color:white;padding:7px 10px;font:bold 12px sans-serif;box-shadow:0 2px 5px #0005';b.textContent='💬 '+label();document.body.append(b);
+const b=document.createElement('button');b.type='button';b.id='betaFeedbackButton';b.style.cssText='position:fixed;right:8px;bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:9999;border:1px solid #8cdcff;border-radius:12px;background:#214d88;color:white;padding:7px 10px;font:bold 12px sans-serif;box-shadow:0 2px 5px #0005';b.textContent='💬 '+label();document.body.append(b);
 const prev=render;render=function(){const result=prev.apply(this,arguments);b.textContent='💬 '+label();return result};
 b.onclick=()=>{if(document.getElementById('betaFeedbackDialog'))return;const ko=language==='한국어';const d=document.createElement('dialog');d.id='betaFeedbackDialog';d.style.cssText='width:min(90vw,420px);max-height:80vh;overflow:auto;background:#183b72;color:white;border:2px solid #8cdcff;border-radius:16px;padding:16px;box-sizing:border-box';d.innerHTML='<form><h3></h3><label></label><select style="display:block;width:100%;margin:8px 0;padding:8px"></select><textarea required minlength="5" maxlength="1000" rows="5" style="width:100%;box-sizing:border-box"></textarea><p class="note"></p><p role="status"></p><button type="submit"></button> <button type="button" class="close"></button></form>';d.querySelector('h3').textContent=label();d.querySelector('label').textContent=ko?'분류':'Category';const cats=['questions','scoring','design','avatar','ads','translation','bug','other'],en=['Questions','Scoring','UI / Design','Avatar','Ads','Translation','Bug','Other'],kr=['문제 / 난이도','채점','UI / 디자인','아바타','광고','번역','버그','기타'];cats.forEach((c,i)=>{const o=document.createElement('option');o.value=c;o.textContent=(ko?kr:en)[i];d.querySelector('select').append(o)});const t=d.querySelector('textarea'),status=d.querySelector('[role=status]'),submit=d.querySelector('[type=submit]');t.placeholder=ko?'개선할 점을 알려주세요':'Tell us what to improve';d.querySelector('.note').textContent=ko?'개발팀만 확인합니다. 개인정보를 입력하지 마세요.':'Private to authorized project administrators. Do not include personal information.';submit.textContent=ko?'제출':'Send';d.querySelector('.close').textContent=ko?'닫기':'Close';d.querySelector('.close').onclick=()=>d.close();d.addEventListener('close',()=>d.remove());d.querySelector('form').onsubmit=async e=>{e.preventDefault();if(submit.disabled||t.value.trim().length<5)return;submit.disabled=true;try{const res=await fetch('https://bpqjttzzhhsctpbjkmrm.supabase.co/rest/v1/beta_feedback',{method:'POST',headers:{apikey:"sb_publishable_3sw-ua1p_734QZlMrZYU3A_oCfGljbQ",'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({category:d.querySelector('select').value,message:t.value.trim(),locale:String(language).slice(0,24),screen:String(page).slice(0,40)})});if(!res.ok)throw Error();status.textContent=ko?'건의가 저장되었습니다. 감사합니다!':'Feedback saved. Thank you!';t.value='';}catch(e){status.textContent=ko?'전송 실패. 다시 시도해주세요.':'Send failed. Please retry.';submit.disabled=false}};document.body.append(d);d.showModal()};
 })();
@@ -206,4 +230,6 @@ document.addEventListener('pointerdown',autoBgmStart,true);
 document.addEventListener('touchend',autoBgmStart,true);
 document.addEventListener('keydown',autoBgmStart,true);
 document.addEventListener('visibilitychange',autoBgmStart);
-</script></html>
+</script>
+<link rel="stylesheet" href="v3.css">
+<script src="v3.js"></script></html>

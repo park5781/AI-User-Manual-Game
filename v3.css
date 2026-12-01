@@ -1,0 +1,88 @@
+#app .homeV3 {
+  color: #152654;
+  background: linear-gradient(#71cef86b,#c0f2ff4d), url("v3-landscape.jpg") center top / cover fixed, linear-gradient(#65c9ff 0%,#99e7fa 65%,#a8de77 100%);
+  min-height: 100vh;
+  padding-top: 18px;
+}
+.homeV3 .head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.homeBrand {display: flex; justify-content: center; align-items: center; min-width: 0; width: 100%; container-type: inline-size; gap: 10px;}
+.homeV3 .homeBrand .art {width: clamp(30px, 8vw, 100px); max-width: 12%; object-fit: contain;}
+.homeBrand > div {min-width: 0; text-align: center;}
+#app .homeV3 h1 {
+  margin: 0;
+  white-space: nowrap;
+  font-size: clamp(10px, 3.65cqw, 65px);
+  letter-spacing: -.035em;
+  color: #fff9d7;
+  paint-order: stroke fill;
+  -webkit-text-stroke: .15em #101744;
+  text-shadow: 0 .11em #141b4d;
+}
+.homeBrand p {display: inline-block; margin: 9px auto 0; background: #fff; color: #18285d; padding: 5px 16px; border-radius: 999px; font-size: clamp(12px, 2.2vw, 18px);}
+.homeTools {display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;}
+.homeTools select {font: inherit; padding: 6px 10px; border: 2px solid #fff; border-radius: 12px; color: #152654; background: #e7f7ff;}
+.homeTools button {font-size: 14px; padding: 6px 12px;}
+#app .homeV3 > .nav26 {display: none;}
+.homeV3 .homeGrid {grid-template-columns: minmax(165px, .85fr) minmax(0, 3fr); gap: 14px;}
+.homeProfile,.homeMain {display: flex; flex-direction: column; gap: 13px; min-width: 0;}
+.homePanel,.homeV3 details {padding: 10px; background: #edf7ff; border: 4px solid white; border-radius: 20px; box-shadow: 0 4px 0 #2f78be77;}
+.homePanel h2 {margin: 0 0 8px; border-radius: 15px; background: linear-gradient(#357ccf,#245bb1); color: white; text-align: center; padding: 8px; font-size: clamp(15px, 2vw, 22px);}
+.homePanel button {display: block; width: 100%; margin-top: 8px;}
+.homePanel .dressV3 {background: linear-gradient(#886fe4,#5c48af); border-color: #b5a3fa;}
+.profilePortrait {border-radius: 17px; background: #b5edf5 url("v3-landscape.jpg") center / cover; overflow: hidden; display: grid; place-items: center;}
+.profilePortrait .avatar24 {width: 88%; max-width: 190px;}
+.profilePoints {margin: 8px auto 3px; text-align: center; color: #332140; background: #fff0be; border-radius: 999px; padding: 5px;}
+.badgePreview {margin: 7px 0; text-align: center; font-size: clamp(20px, 3vw, 40px);}
+.homePanel progress {display: block; width: 100%; accent-color: #20a85a;}
+.homeCards {display: grid; gap: 12px; grid-template-columns: repeat(3,minmax(0,1fr));}
+.homeV3 button.homeCard {display: flex; flex-direction: column; justify-content: center; gap: 9px; align-items: center; position: relative; color: #14204a; text-shadow: none; border: 5px solid white; border-radius: 24px; min-height: 208px; padding: 15px 9px; box-shadow: 0 6px 0 #2b6bab75;}
+.homeCardTitle {font-size: clamp(15px,2.1vw,30px); font-weight: 900; line-height: 1.15; overflow-wrap: anywhere;}
+.homeCardCopy {font-size: clamp(12px,1.4vw,17px); line-height: 1.35; text-wrap: balance;}
+.cardArt {font-size: clamp(35px,6vw,76px); line-height: 1; filter: drop-shadow(0 4px 0 #2a3b5a29);}
+.homeV3 button.playV3 {align-self: stretch; min-height: clamp(155px,23vw,340px); background: linear-gradient(90deg,#22a4e229,#a1e8ff6b 42%,#c8f1ff38), url("v3-landscape.jpg") center 58% / cover, linear-gradient(#66bef8,#bbf6ff); padding-inline: 22% 9%;}
+.playV3 .homeCardTitle {font-size: clamp(24px,5.3vw,79px); color: #ffdb59; paint-order: stroke fill; -webkit-text-stroke: .14em #14214d; text-shadow: 0 4px #111a46; line-height: 1.15;}
+.playV3 .homeCardCopy {background: #fff; border-radius: 999px; padding: 6px 12px;}
+.homeV3 button.practiceV3 {background: linear-gradient(#d3fae7,#a7eacc);}
+.homeV3 button.learningV3 {background: linear-gradient(#f0e3ff,#d4c2f5);}
+.homeV3 button.challengeV3 {background: linear-gradient(#fff4ce,#ffd590);}
+.homeV3 details summary {cursor: pointer; color: #16294f; padding: 4px;}
+.homeV3 details .panel,.homeV3 details .dailyBox25 {color: white;}
+#app .fixedAd251 {height: calc(45px + env(safe-area-inset-bottom,0px));}
+#app .fixedAd251 img {height: 45px;}
+#app .shell {padding-bottom: calc(65px + env(safe-area-inset-bottom,0px));}
+.workshopShop .stage + p {display: none;}
+#betaFeedbackButton {bottom: calc(52px + env(safe-area-inset-bottom,0px)) !important;}
+@media (max-width:760px) {
+  #app .homeV3 .homeGrid {grid-template-columns: 1fr;}
+  .homeProfile {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; order: 2;}
+  .homeMain {order: 1;}
+  .homeCards {gap: 6px;}
+  .homeV3 button.homeCard {min-height: 155px; padding: 10px 4px; border-width: 3px; border-radius: 15px;}
+  .homeV3 button.playV3 {padding-inline: 23% 6%;}
+  #app .fixedAd251 {height: calc(25px + env(safe-area-inset-bottom,0px));}
+  #app .fixedAd251 img {height: 25px;}
+  #app .shell {padding-bottom: calc(45px + env(safe-area-inset-bottom,0px));}
+  #betaFeedbackButton {bottom: calc(32px + env(safe-area-inset-bottom,0px)) !important;}
+}
+@media (max-width:450px) {
+  .homeCards {grid-template-columns: 1fr;}
+  .homeV3 .homeCards button.homeCard {display: grid; grid-template-columns: minmax(0,1fr) 62px; min-height: 92px; padding-inline: 10px; text-align: left; gap: 3px 8px;}
+  .homeCards .cardArt {grid-column: 2; grid-row: 1 / span 2; text-align: center;}
+}
+.homeCards .cardArt {
+  display: block;
+  width: min(100%, 148px);
+  aspect-ratio: 1;
+  background: url("v3-cards.png") 0 50% / 300% 100% no-repeat;
+}
+.learningV3 .cardArt {background-position: 50% 50%;}
+.challengeV3 .cardArt {background-position: 100% 50%;}
+@media (max-width: 450px) {
+  .homeCards .cardArt {width: 62px;}
+}
