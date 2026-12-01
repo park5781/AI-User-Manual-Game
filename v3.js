@@ -38,6 +38,7 @@ const playLabels = {
   'Tiếng Việt':['Chơi đơn','Nhiều người chơi','Đấu với bot']
 };
 let previewGear = null;
+let previewWorkshopItem = true;
 let practiceRun = false;
 let mainPlayMode = null;
 let pendingRevision = null;
@@ -67,6 +68,7 @@ function selectSkyGear(id) {
   const gear = skyGear.find(item => item.id === id);
   if (page !== 'work' || !gear || (workshopView === 'dress' && !owned.has(id))) return;
   previewGear = id;
+  previewWorkshopItem = true;
   render();
 }
 
@@ -257,6 +259,7 @@ function feedbackNote31(text, question, result) {
 
 function openWorkshop(view) {
   workshopView = view;
+  previewWorkshopItem = true;
   previewGear = null;
   tab = 'All';
   if (view === 'dress' && !owned.has(selected)) selected = [...owned][0] ?? 15;
@@ -292,6 +295,7 @@ startGame = function(kind) {
 
 const pickBefore31 = pick;
 pick = function(index) {
+  previewWorkshopItem = true;
   previewGear = null;
   return pickBefore31(index);
 };
@@ -302,6 +306,21 @@ equip = function() {
   return equipBefore31();
 };
 
+const workshopNames32 = ['리본','왕관','머리띠','마법사 모자','헤어스타일','헤드폰','선글라스','머리핀','천사 날개','목도리','분홍 후드','우비','파란 모험복','보라 드레스','우주복','흰 고양이','작은 시바','아기 슬라임','작은 새','펭귄'];
+function removeWorkshopItem32(isGear) {
+  previewWorkshopItem = false;
+  if (isGear) removeSkyGear();
+  else remove25();
+}
+function saveOutfit32(index) {
+  outfit31(index,false);
+  render();
+}
+const changeAvatar32 = sex;
+sex = function(value) {
+  changeAvatar32(value);
+  save();
+};
 const renderBeforeV3 = render;
 render = function() {
   const challengeWasOpen = document.querySelector("#challengeV3")?.open;
@@ -309,6 +328,12 @@ render = function() {
   renderBeforeV3();
   const shell = document.querySelector('#app .shell');
   if (!shell) return;
+  if (page !== 'home') {
+    shell.classList.add('gameInterior32');
+    for (const button of shell.querySelectorAll('button')) {
+      if (/^♫.*V2\.0$/.test(button.textContent.trim())) button.textContent = L('Settings','설정');
+    }
+  }
   const copy = homeCopy[language] || homeCopy.English;
   if (page === 'home') {
     shell.classList.add('homeV3');
@@ -351,38 +376,33 @@ render = function() {
     shell.innerHTML = btn(L('Back to Main','메인으로'),"go('home')")+panel(copy[6], '<p>'+copy[13]+'</p><div class="tabs">'+btn(L('Kids','어린이'),"launchPractice31('kids')")+btn(L('Adult Practical','성인 실무'),"launchPractice31('adult')")+btn(L('Conversation Project','대화형 프로젝트'),"go('project27')")+'</div>');
   }
   if (page === 'work') {
-    const title = shell.querySelector('.head h1');
-    if (title) title.textContent = workshopView === 'dress' ? copy[1] : copy[2];
-    const stage = shell.querySelector('.stage');
-    if (stage) {
-      const preview = skyGear.find(item => item.id === previewGear);
-      stage.innerHTML = portrait31(gender,preview);
-      stage.classList.add('stage31');
-      stage.parentElement.classList.toggle('workshopShop', workshopView === 'shop');
-      if (workshopView === 'dress') {
-        shell.querySelectorAll('.tile').forEach(tile => {
-          const item = Number(tile.getAttribute('onclick').match(/\d+/)?.[0]);
-          if (!owned.has(item)) tile.remove();
-        });
-      }
+    const shop = workshopView === 'shop';
+    shell.classList.add('workshop32');
+    const activeId = previewGear ?? selected;
+    const category = id => skyGear.find(item => item.id === id)?.slot ?? Math.floor(id / 5);
+    const visible = [...names.map((_,id) => id), ...skyGear.map(item => item.id)].filter(id =>
+      (shop || owned.has(id)) && (tab === 'All' || cats[category(id)] === tab));
+    const itemName = id => skyGear.find(item => item.id === id)?.name ? display(skyGear.find(item => item.id === id).name) : (language === '한국어' ? workshopNames32[id] : names[id]);
+    const gear = skyGear.find(item => item.id === activeId);
+    const selectedVisible = visible.includes(activeId);
+    const worn = equipped[category(activeId)] === activeId;
+    const art = id => id >= 20 ? sprite31(rewardSheet,id-20,'itemArt32') : '<img class="itemArt32" src="'+A['layer'+id]+'" alt="">';
+    const cost = id => skyGear.find(item => item.id === id)?.cost ?? prices[id];
+    const header = shell.querySelector('.head');
+    header.innerHTML = btn(L('← Back to Main','← 메인으로'),"go('home')")+'<h1>'+copy[shop?2:1]+'</h1><span class="balance32">🪙 '+new Intl.NumberFormat(document.documentElement.lang).format(points)+' P</span>';
+    document.title = copy[shop?2:1]+' · '+(titles30[language]||titles30.English);
+    shell.querySelector('.work').outerHTML = '<div class="workshopGrid32"><section class="wardrobePanel32"><h2>'+L('Avatar preview','캐릭터 미리보기')+'</h2><div class="avatarScene32">'+portrait31(gender,selectedVisible&&previewWorkshopItem?{id:activeId,slot:category(activeId)}:null)+'</div>'+
+      (!shop?'<div class="wardrobeActions32">'+btn(L('Female','여성'),"sex('female')",gender==='female'?'mint':'')+btn(L('Male','남성'),"sex('male')",gender==='male'?'mint':'')+'</div>':'')+
+      (selectedVisible?'<p class="selected32">'+esc(itemName(activeId))+' · '+(worn?L('Equipped','착용 중'):L('Preview','미리보기'))+'</p><div class="wardrobeActions32">'+btn(worn?L('Remove','착용 해제'):owned.has(activeId)?L('Equip','착용'):L('Buy and equip','구매하고 착용')+' · '+cost(activeId)+' P',worn?'removeWorkshopItem32('+Boolean(gear)+')':gear?'equipSkyGear()':'equip()','mint')+'</div>':'')+
+      (notice?'<p role="status">'+esc(notice)+'</p>':'')+'</section><section class="wardrobePanel32"><h2>'+L(shop?'Shop items':'My items',shop?'상점 아이템':'내 아이템')+'</h2><div class="wardrobeActions32">'+['All',...cats].map((name,index)=>btn(L(name,['전체','헤어·모자','액세서리','의상','펫'][index]),"filter('"+name+"')",tab===name?'purple':'')).join('')+'</div><div class="wardrobeTiles32">'+visible.map(id=>btn(art(id)+'<strong>'+esc(itemName(id))+'</strong><small>'+(equipped[category(id)]===id?L('Equipped','착용 중'):owned.has(id)?L('Owned','보유 중'):cost(id)+' P')+'</small>',id>=20?'selectSkyGear('+id+')':'pick('+id+')','wardrobeTile32'+(id===activeId?' active32':''))).join('')+'</div>'+
+      (!visible.length?'<p class="empty32">'+L('You don’t own any items in this category yet.','이 카테고리에 보유한 아이템이 아직 없어요.')+'</p>':'')+
+      btn(copy[shop?1:2],"openWorkshop('"+(shop?'dress':'shop')+"')")+'</section></div>';
+    for (const button of shell.querySelectorAll('button[onclick="removeSkyGear()"], button[onclick="equipSkyGear()"]')) button.disabled = !owned.has(activeId) && points < cost(activeId);
+    const presets = [...shell.querySelectorAll('.panel')].find(node => node.querySelector('button[onclick^="outfit31("]'));
+    if (presets) presets.remove();
+    if (!shop) {
+      shell.querySelector('.workshopGrid32').insertAdjacentHTML('afterend','<div class="wardrobeExtras32">'+panel(L('Outfit presets','코디 저장'),'<div class="presets32">'+[0,1,2].map(index=>'<div><strong>'+L('Slot ','슬롯 ')+(index+1)+'</strong><small>'+ (extra.outfits31[index]?L('Saved','저장됨'):L('Empty','비어 있음'))+'</small>'+btn(L('Save','저장'),'saveOutfit32('+index+')')+(extra.outfits31[index]?btn(L('Load','불러오기'),'outfit31('+index+',true)'):'')+'</div>').join('')+'</div>')+titlesPanel31(badges25())+'</div>');
     }
-  }
-  if (page === 'work') {
-    const preview = skyGear.find(item => item.id === previewGear);
-    const options = skyGear.filter(item => workshopView === 'shop' || owned.has(item.id));
-    const gearButtons = options.map(item => btn(
-      sprite31(rewardSheet,item.id-20,'rewardSprite31')+display(item.name)+' · '+(owned.has(item.id)?L('Owned','보유 중'):item.cost+' P'),
-      'selectSkyGear('+item.id+')', item === preview ? 'mint' : ''
-    )).join('');
-    if (options.length) {
-      const actions = preview ? btn(
-        owned.has(preview.id)?L('Equip','장착'):L('Buy and equip','구매하고 장착'),
-        'equipSkyGear()', 'mint'
-      )+(equipped[preview.slot]===preview.id?btn(L('Remove','해제'),'removeSkyGear()'):'')+
-      (!owned.has(preview.id)&&points<preview.cost?'<p>'+L('Not enough points','포인트 부족')+'</p>':'') : '';
-      shell.querySelector('.inventory')?.insertAdjacentHTML('afterbegin',panel(L('Sky Explorers','하늘 탐험대'),'<div class="gearOptions31">'+gearButtons+'</div>'+actions,'skyGear31'));
-    }
-    if (workshopView === 'dress') shell.insertAdjacentHTML('beforeend',titlesPanel31(badges25()));
   }
   if (page === 'badges') {
     const iconByIndex = {0:3,1:5,2:3,3:4,6:5};
