@@ -80,6 +80,24 @@ Object.assign(copyRows38,{
   'The private adult beta (18+) collects session statistics, scores and timing by default. Answer text and names are excluded. You can turn collection off here.':['La bêta privée (18+) collecte par défaut les statistiques de session, les scores et la durée. Ni réponses ni noms ne sont enregistrés. Vous pouvez désactiver la collecte ici.','La beta privada (18+) recopila estadísticas de sesión, puntuaciones y tiempos por defecto. Excluye respuestas y nombres. Puedes desactivar la recopilación aquí.','Die private Beta (18+) erfasst standardmäßig Sitzungsstatistik, Punkte und Spielzeit. Antworten und Namen werden nicht erfasst. Hier kannst du die Erfassung ausschalten.','成人封闭测试（18 岁以上）默认收集会话统计、得分和用时，不收集答案文字或姓名。你可以在此关闭。','成人向け非公開ベータ（18歳以上）では、セッション統計・得点・所要時間が既定で収集されます。回答文と名前は収集されません。ここで無効にできます。','Закрытая бета (18+) по умолчанию собирает статистику сессий, баллы и время. Ответы и имена не сохраняются. Здесь сбор можно отключить.','Bản beta riêng tư (18+) mặc định thu thập thống kê phiên, điểm và thời gian. Không lưu câu trả lời hoặc tên. Bạn có thể tắt tại đây.']
 });
 
+Object.assign(copyRows38,{
+ 'Key requirements':['Conditions essentielles','Requisitos clave','Wichtige Anforderungen','核心条件','主な条件','Основные условия','Điều kiện chính'],
+ 'Use these ideas in your own words, not as a copied answer.':['Reformulez ces idées avec vos propres mots.','Expresa estas ideas con tus propias palabras.','Formuliere diese Ideen in deinen eigenen Worten.','请用自己的话表达这些条件。','自分の言葉で書きましょう。','Изложите эти условия своими словами.','Hãy diễn đạt các điều kiện bằng lời của bạn.'],
+ 'Write your own AI prompt…':['Écrivez votre prompt…','Escribe tu instrucción…','Schreibe deinen Prompt…','写下你的 AI 提示词…','AIへの指示を書きましょう…','Напишите запрос к ИИ…','Viết câu lệnh cho AI…'],
+ 'What to improve':['À améliorer','Qué mejorar','Was du verbessern kannst','改进建议','改善のヒント','Что улучшить','Điểm cần cải thiện'],
+ 'All listed conditions were detected.':['Toutes les conditions ont été détectées.','Se detectaron todos los requisitos.','Alle Anforderungen wurden erkannt.','已检测到所有必备条件。','すべての必須条件が見つかりました。','Все обязательные условия обнаружены.','Đã phát hiện đủ các điều kiện.'],
+ 'Write the instructions in your own words.':['Écrivez les consignes avec vos propres mots.','Escribe las instrucciones con tus propias palabras.','Schreibe die Anweisungen in deinen eigenen Worten.','请用自己的话写出指令。','自分の言葉で指示を書きましょう。','Сформулируйте запрос своими словами.','Viết chỉ dẫn bằng lời của bạn.'],
+ 'Expert example (template)':['Exemple de prompt','Ejemplo de instrucción','Beispielprompt','提示词示例','プロンプト例','Пример запроса','Câu lệnh mẫu'],
+ 'Expert example (not the only answer)':['Exemple de prompt','Ejemplo de instrucción','Beispielprompt','提示词示例','プロンプト例','Пример запроса','Câu lệnh mẫu'],
+ 'Compare & Learn':['Comparer et apprendre','Compara y aprende','Vergleichen und lernen','对照学习','比べて学ぶ','Сравнение и обучение','So sánh và học hỏi'],
+ 'Your prompt':['Votre prompt','Tu instrucción','Dein Prompt','你的提示词','あなたのプロンプト','Ваш запрос','Câu lệnh của bạn'],
+ 'Live AI output is not connected.':['La réponse en direct de l’IA n’est pas disponible.','La respuesta de IA en directo no está disponible.','Eine Live-KI-Antwort ist nicht verfügbar.','暂未接入实时 AI 回复。','AIのリアルタイム回答は利用できません。','Ответ ИИ в реальном времени недоступен.','Chưa có phản hồi trực tiếp từ AI.'],
+ 'Orig. language':['Langue d’origine','Idioma original','Originalsprache','原文语言','原文言語','Язык оригинала','Ngôn ngữ gốc'],
+ 'Revise in practice':['Réviser le prompt','Revisar la instrucción','Prompt überarbeiten','修改后重新提交','書き直す','Доработать запрос','Sửa câu lệnh'],
+ 'Revised prompt':['Prompt révisé','Instrucción revisada','Überarbeiteter Prompt','修改后的提示词','書き直したプロンプト','Доработанный запрос','Câu lệnh đã sửa'],
+ 'Check revision':['Évaluer la révision','Evaluar la revisión','Überarbeitung prüfen','检查修改稿','書き直しを確認','Проверить правку','Kiểm tra bản sửa']
+});
+
 const alias38 = {'Guide':'How to play','Conversation Project':'Conversation project','Write the prompt you would send to the AI':'Write the prompt you would send to the AI.'};
 const inheritedCopy38 = new Map(translations.map(row=>[row[0],row]));
 function local38(english, korean) {
@@ -314,9 +332,137 @@ badges25 = function() {
   return badges;
 };
 
+const missions39 = {
+kids:[
+['Robot de cantine|Préparez cinq menus sans lait','Robot del comedor|Prepara cinco menús sin leche','Kantinenroboter|Plane fünf milchfreie Menüs','食堂机器人|安排五份无乳菜单','給食ロボット|乳製品を使わない5日分の献立を作る','Робот в столовой|Составьте пять меню без молочных продуктов','Robot căng tin|Lập năm thực đơn không có sữa'],
+['Pique-nique lunaire|Imaginez deux jeux en salle avec un ballon','Pícnic lunar|Propón dos juegos de interior con una pelota','Mondpicknick|Schlage zwei Spiele für drinnen mit einem Ball vor','月球野餐|设计两项只用一个球的室内游戏','月のピクニック|ボール1個でできる室内遊びを2つ考える','Пикник на Луне|Предложите две игры в помещении с одним мячом','Dã ngoại trên Mặt Trăng|Đề xuất hai trò chơi trong nhà với một quả bóng'],
+['Dragon de la bibliothèque|Aidez un dragon à retrouver un livre sans déranger les lecteurs','Dragón de la biblioteca|Ayuda a un dragón a encontrar un libro sin molestar','Bibliotheksdrache|Hilf einem Drachen, ein Buch zu finden, ohne andere zu stören','图书馆的龙|帮小龙找到一本书，不打扰读者','図書館のドラゴン|読者の邪魔をせずに本を見つける方法を考える','Дракон в библиотеке|Помогите дракону найти книгу, не мешая читателям','Rồng trong thư viện|Giúp rồng tìm sách mà không làm phiền người đọc'],
+['Chiot perdu|Organisez une recherche avec un adulte sans publier votre adresse','Cachorro perdido|Organiza una búsqueda con un adulto sin publicar tu dirección','Vermisster Welpe|Plane die Suche mit einem Erwachsenen, ohne die Adresse zu veröffentlichen','走失的小狗|请大人一起寻找，不公开住址','迷子の子犬|住所を公開せず、大人と一緒に探す計画を立てる','Пропавший щенок|Организуйте поиски со взрослым, не публикуя свой адрес','Chó con đi lạc|Lập kế hoạch tìm cùng người lớn mà không công khai địa chỉ'],
+['Expo scientifique|Proposez une expérience avec du papier, du fil et du ruban adhésif','Feria de ciencias|Propón un experimento con papel, hilo y cinta','Wissenschaftsmesse|Plane einen Versuch mit Papier, Faden und Klebeband','科学展|用纸、线和胶带设计实验','科学展|紙・ひも・テープでできる実験を考える','Научная выставка|Предложите опыт с бумагой, ниткой и скотчем','Hội chợ khoa học|Đề xuất thí nghiệm với giấy, dây và băng dính'],
+['Jardin à sauver|Planifiez l’arrosage de trois plantes avec un seul arrosoir','Rescate del jardín|Riega tres plantas con una sola regadera','Gartenrettung|Plane die Bewässerung von drei Pflanzen mit einer Gießkanne','拯救花园|用一把喷壶为三株植物安排浇水','庭を救おう|じょうろ1つで3本の植物に水をやる計画を立てる','Спасти сад|Составьте план полива трёх растений одной лейкой','Giải cứu khu vườn|Lập kế hoạch tưới ba cây bằng một bình tưới'],
+['Sortie au musée|Préparez un parcours de trente minutes pour la classe','Visita al museo|Prepara un recorrido de treinta minutos para la clase','Museumsbesuch|Erstelle einen Rundgang für die Klasse in dreißig Minuten','博物馆之旅|为全班安排三十分钟的参观路线','博物館見学|クラス向けに30分の見学順を考える','Поход в музей|Составьте маршрут на тридцать минут для класса','Thăm bảo tàng|Lập lộ trình tham quan ba mươi phút cho cả lớp'],
+['Planète anniversaire|Préparez une fête pour douze invités avec trente dollars','Planeta cumpleaños|Organiza una fiesta para doce invitados con treinta dólares','Geburtstagsplanet|Plane eine Feier für zwölf Gäste mit dreißig Dollar','生日星球|用三十美元为十二位客人筹办派对','誕生日の惑星|30ドルで12人分のパーティーを計画する','Планета дня рождения|Устройте праздник для двенадцати гостей за тридцать долларов','Hành tinh sinh nhật|Lên kế hoạch tiệc cho mười hai khách với ba mươi đô la'],
+['Détective du tri|Expliquez comment trier trois déchets différents','Detective del reciclaje|Explica cómo clasificar tres residuos diferentes','Recyclingdetektiv|Erkläre, wie drei verschiedene Abfälle zu sortieren sind','垃圾分类侦探|解释怎样分类三种不同的垃圾','リサイクル探偵|3種類のごみの分け方を説明する','Детектив по переработке|Объясните, как рассортировать три вида отходов','Thám tử tái chế|Giải thích cách phân loại ba loại rác'],
+['Mascotte accueillante|Inventez une mascotte scolaire avec un pouvoir utile','Mascota amistosa|Inventa una mascota escolar con un poder útil','Freundliches Maskottchen|Erfinde ein Schulmaskottchen mit einer hilfreichen Kraft','友善的吉祥物|为学校设计拥有实用超能力的吉祥物','親しみやすいマスコット|役立つ力を持つ学校のマスコットを考える','Дружелюбный талисман|Придумайте школьный талисман с полезной суперсилой','Linh vật thân thiện|Tạo linh vật trường học có một năng lực hữu ích']
+],
+adult:[
+['Café débordé|Rédigez une annonce pour vingt minutes d’attente et proposez une boisson de remplacement','Cafetería saturada|Redacta un aviso de veinte minutos de espera y ofrece una bebida alternativa','Café im Stress|Schreibe einen Hinweis zu zwanzig Minuten Wartezeit und nenne eine Alternative','咖啡馆忙不过来|写一份等候二十分钟的告示，并提供替代饮品','混雑したカフェ|20分待ちの案内と代わりの飲み物を提案する','Очередь в кафе|Сообщите о двадцати минутах ожидания и предложите другой напиток','Quán cà phê quá tải|Thông báo thời gian chờ hai mươi phút và gợi ý đồ uống thay thế'],
+['Colis endommagé|Rédigez une réponse polie avec une solution de remplacement','Envío dañado|Redacta una respuesta cortés con una opción de reemplazo','Beschädigte Lieferung|Formuliere eine höfliche Antwort mit einem Ersatzangebot','货物破损|写一封礼貌的回复，并提供更换方案','破損した荷物|交換案を含む丁寧な返事を作る','Повреждённая посылка|Напишите вежливый ответ с предложением замены','Kiện hàng hư hỏng|Soạn phản hồi lịch sự và đề xuất đổi hàng'],
+['Réunion confuse|Distinguez les décisions prises des questions encore ouvertes','Reunión confusa|Separa las decisiones confirmadas de las preguntas pendientes','Unklare Besprechung|Trenne bestätigte Entscheidungen von offenen Fragen','会议记录混乱|区分已确认的决定与待解决的问题','混乱した会議|決定事項と未解決の質問を分ける','Неясные итоги встречи|Разделите подтверждённые решения и открытые вопросы','Cuộc họp thiếu rõ ràng|Tách quyết định đã chốt khỏi câu hỏi còn bỏ ngỏ'],
+['Budget événementiel|Prévoyez un événement pour douze personnes avec cinq cents dollars','Presupuesto del evento|Planea un evento para doce personas con quinientos dólares','Veranstaltungsbudget|Plane eine Veranstaltung für zwölf Personen mit fünfhundert Dollar','活动预算|用五百美元为十二人策划活动','イベント予算|500ドルで12人向けのイベントを計画する','Бюджет мероприятия|Спланируйте мероприятие для двенадцати человек за пятьсот долларов','Ngân sách sự kiện|Lập kế hoạch sự kiện cho mười hai người với năm trăm đô la'],
+['Commandes en retard|Priorisez huit commandes promises aujourd’hui sur quarante','Pedidos atrasados|Prioriza ocho pedidos prometidos hoy de un total de cuarenta','Auftragsrückstand|Priorisiere acht für heute zugesagte von vierzig Bestellungen','仓库积压|在四十笔订单中优先处理承诺今天发货的八笔','倉庫の未処理注文|40件のうち今日出荷を約束した8件を優先する','Очередь заказов|Выделите восемь из сорока заказов, обещанных на сегодня','Đơn hàng tồn đọng|Ưu tiên tám đơn đã hẹn hôm nay trong tổng số bốn mươi đơn'],
+['Nouvelle recrue|Planifiez l’accueil d’une recrue pendant sa première semaine','Nueva incorporación|Planifica la acogida de una persona durante su primera semana','Neue Mitarbeitende|Plane die erste Woche einer neuen Person','新员工入职|安排新员工第一周的入职流程','新入社員|新入社員の最初の1週間の予定を作る','Новый сотрудник|Составьте план первой недели новичка','Nhân viên mới|Lập kế hoạch hội nhập cho tuần làm việc đầu tiên'],
+['Lancement du produit|Comparez un lancement immédiat et un report pour tester','Lanzamiento del producto|Compara lanzar ahora o retrasar para hacer pruebas','Produktstart|Vergleiche den sofortigen Start mit einer Verschiebung für Tests','产品发布|比较立即发布与延期测试两种方案','製品リリース|今すぐ公開する案とテストのため延期する案を比較する','Запуск продукта|Сравните немедленный запуск и перенос ради тестирования','Ra mắt sản phẩm|So sánh ra mắt ngay với hoãn để kiểm thử'],
+['Audit du tableur|Repérez les doublons et les devises incohérentes sans modifier l’original','Auditoría de la hoja|Identifica duplicados y monedas inconsistentes sin alterar el original','Tabellenprüfung|Finde Duplikate und uneinheitliche Währungen, ohne das Original zu ändern','表格审计|找出重复行和不一致的币种，不修改原表','表計算の監査|元の表を変更せず重複行と通貨の不一致を見つける','Аудит таблицы|Найдите дубликаты и разные валюты, не меняя оригинал','Kiểm tra bảng tính|Tìm dòng trùng và đơn vị tiền không nhất quán mà không sửa bản gốc'],
+['Conflit d’horaires|Proposez une répartition équitable quand deux collègues demandent le même congé','Conflicto de turnos|Propón un reparto justo cuando dos compañeros piden el mismo día libre','Schichtkonflikt|Schlage eine faire Lösung vor, wenn zwei Personen denselben freien Tag wünschen','排班冲突|两位同事想在同一天休假，制定公平方案','シフトの衝突|2人が同じ日に休みを希望したときの公平な案を考える','Конфликт смен|Предложите справедливый план, если два коллеги просят один выходной','Xung đột ca làm|Đề xuất phương án công bằng khi hai người xin nghỉ cùng ngày'],
+['Voyage perturbé|Réorganisez un déplacement après une annulation avec un budget limité','Viaje interrumpido|Reorganiza el viaje tras una cancelación con un presupuesto limitado','Unterbrochene Reise|Plane eine Reise nach einer Stornierung mit begrenztem Budget neu','行程中断|在预算有限的情况下重新安排取消的行程','出張の中断|予約が取り消された出張を限られた予算で組み直す','Срыв поездки|Перепланируйте поездку после отмены при ограниченном бюджете','Chuyến đi gián đoạn|Sắp xếp lại chuyến đi bị hủy với ngân sách giới hạn']
+],
+game:[
+['Empereur aspirateur|Convainquez un robot de nettoyer sans déplacer les objets fragiles','Emperador aspiradora|Convence al robot de limpiar sin mover objetos frágiles','Staubsaugerkaiser|Überzeuge einen Roboter, zu reinigen, ohne Zerbrechliches zu bewegen','吸尘器皇帝|说服机器人打扫，但不能移动易碎物品','掃除機皇帝|壊れやすい物を動かさずに掃除するようロボットに頼む','Император-пылесос|Уговорите робота убрать комнату, не трогая хрупкие вещи','Hoàng đế máy hút bụi|Thuyết phục robot dọn dẹp mà không di chuyển đồ dễ vỡ'],
+['Grille-pain dramatique|Rédigez un guide en trois étapes pour un grille-pain qui réclame une histoire','Tostadora dramática|Redacta una guía de tres pasos para una tostadora que exige una historia','Dramatischer Toaster|Schreibe eine Anleitung in drei Schritten für einen Toaster, der eine Geschichte verlangt','戏剧吐司机|为一台非听故事不工作的吐司机写三步指南','芝居好きのトースター|物語を聞かないと動かないトースターの3手順の説明を書く','Драматичный тостер|Составьте инструкцию из трёх шагов для тостера, который требует историю','Máy nướng bánh kịch tính|Viết hướng dẫn ba bước cho máy nướng đòi nghe chuyện'],
+['Chat capitaine des nuages|Guidez un chat qui doit amarrer son île avant l’orage','Capitán gato de las nubes|Guía al gato para amarrar su isla antes de la tormenta','Katzenkapitän der Wolken|Hilf der Katze, ihre Insel vor dem Sturm zu sichern','云端猫船长|帮猫船长在暴风雨前固定浮岛','雲の猫船長|嵐が来る前に浮島を固定する方法を考える','Кот-капитан облаков|Помогите коту закрепить остров до шторма','Mèo thuyền trưởng mây|Giúp mèo neo đảo nổi trước cơn bão'],
+['Hôtel fantôme|Répartissez une chambre calme entre deux clients aux besoins différents','Hotel fantasma|Gestiona una habitación tranquila para dos huéspedes con distintas necesidades','Geisterhotel|Finde eine Lösung für zwei Gäste und ein freies, ruhiges Zimmer','幽灵旅馆|为需求不同的两位客人安排唯一一间安静的房间','幽霊ホテル|希望の違う2人に空いている静かな部屋をどう案内するか考える','Отель призраков|Предложите решение для двух гостей и одного тихого номера','Khách sạn ma|Tìm cách sắp xếp một phòng yên tĩnh cho hai khách có nhu cầu khác nhau'],
+['Dragon livreur|Livrez un gâteau fragile en trente minutes sans cracher de feu au village','Dragón repartidor|Entrega una tarta frágil en treinta minutos sin lanzar fuego en el pueblo','Lieferdrache|Liefere einen empfindlichen Kuchen in dreißig Minuten, ohne im Dorf Feuer zu spucken','送货龙|三十分钟内送达易损蛋糕，且不能在村里喷火','配達ドラゴン|村で火を吐かず、30分以内に壊れやすいケーキを配達する','Дракон-курьер|Доставьте хрупкий торт за тридцать минут, не извергая огонь в деревне','Rồng giao hàng|Giao bánh dễ hỏng trong ba mươi phút mà không phun lửa trong làng'],
+['Café extraterrestre|Proposez un menu pour des clients qui ne peuvent manger que du bleu','Café alienígena|Propón un menú para clientes que solo comen alimentos azules','Aliencafé|Plane ein Menü für Gäste, die nur blaue Lebensmittel essen können','外星咖啡馆|为只能吃蓝色食物的客人设计菜单','宇宙人のカフェ|青い食べ物しか食べられない客向けのメニューを考える','Кафе пришельцев|Предложите меню для гостей, которые едят только синюю пищу','Quán cà phê ngoài hành tinh|Lập thực đơn cho khách chỉ ăn được đồ màu xanh lam'],
+['Bibliothèque du temps|Imaginez comment rendre un livre parti trois jours dans le passé','Biblioteca del tiempo|Propón cómo devolver un libro que viajó tres días al pasado','Zeitbibliothek|Plane die Rückgabe eines Buchs, das drei Tage in die Vergangenheit gereist ist','时间图书馆|想办法归还一本穿越到三天前的书','時間の図書館|3日前に移動した本を返す方法を考える','Библиотека времени|Придумайте, как вернуть книгу, отправившуюся на три дня в прошлое','Thư viện thời gian|Nghĩ cách trả cuốn sách đã quay về ba ngày trước'],
+['Maire pingouin|Préparez un sauvetage pendant une tempête avec deux traîneaux','Alcalde pingüino|Prepara un rescate durante una tormenta con dos trineos','Pinguinbürgermeister|Plane eine Rettung im Sturm mit zwei Schlitten','企鹅市长|用两辆雪橇安排暴风雪救援','ペンギン市長|そり2台で嵐の救助計画を作る','Пингвин-мэр|Спланируйте спасение во время шторма, имея двое саней','Thị trưởng chim cánh cụt|Lập kế hoạch cứu hộ trong bão với hai xe trượt tuyết'],
+['Robot détective|Enquêtez sur une clé disparue sans accuser qui que ce soit sans preuve','Robot detective|Investiga una llave perdida sin acusar a nadie sin pruebas','Roboterdetektiv|Suche einen verschwundenen Schlüssel, ohne jemanden ohne Beweise zu beschuldigen','机器人侦探|调查钥匙失踪案，不能无证据指责任何人','ロボット探偵|証拠なしに誰も責めず、消えた鍵を捜す','Робот-детектив|Найдите пропавший ключ, не обвиняя никого без доказательств','Robot thám tử|Tìm chìa khóa mất tích mà không buộc tội ai khi thiếu bằng chứng'],
+['Boutique magique|Rédigez des règles de retour pour les objets qui changent de forme','Tienda mágica|Redacta una política de devolución para objetos que cambian de forma','Zauberladen|Schreibe Rückgaberegeln für Gegenstände, die ihre Form ändern','魔法商店|为会变形的商品制定退货规则','魔法のお店|形が変わる商品の返品ルールを作る','Волшебный магазин|Составьте правила возврата предметов, которые меняют форму','Cửa hàng phép thuật|Viết quy định trả hàng cho đồ vật có thể đổi hình dạng']
+]};
+
+const lessonTopics39 = {
+kids:[
+['Une info sur les animaux est-elle vraie ?','¿Es cierto ese dato sobre animales?','Stimmt diese Tierinformation?','动物知识是真的吗？','その動物の豆知識、本当？','Верен ли этот факт о животных?','Thông tin về động vật có đúng không?'],
+['Pourquoi pleut-il ?','¿Por qué llueve?','Warum regnet es?','为什么会下雨？','どうして雨が降るの？','Почему идёт дождь?','Vì sao trời mưa?'],
+['Une histoire d’amis animaux','Un cuento de amigos animales','Eine Geschichte über Tierfreunde','动物朋友的故事','動物の友だちの物語','История о друзьях-животных','Câu chuyện về bạn bè động vật'],
+['Une fête dans le budget','Una fiesta dentro del presupuesto','Eine Feier im Budget','预算内的班级派对','予算内のクラスパーティー','Праздник в рамках бюджета','Bữa tiệc trong ngân sách'],
+['Protéger son adresse','Protege tu dirección','Die eigene Adresse schützen','保护家庭住址','住所を守る','Как защитить домашний адрес','Bảo vệ địa chỉ nhà'],
+['Un jeu équitable en groupe','Un juego de grupo justo','Ein faires Gruppenspiel','公平的小组游戏','みんなで楽しめる公平な遊び','Честная групповая игра','Trò chơi nhóm công bằng'],
+['Inventer un jeu de société','Inventa un juego de mesa','Ein Brettspiel erfinden','设计一款桌游','ボードゲームを作る','Придумайте настольную игру','Tạo một trò chơi bàn'],
+['Un projet scolaire sûr','Un proyecto escolar seguro','Ein sicheres Schulprojekt','安全的学校项目','安全な学校のプロジェクト','Безопасный школьный проект','Dự án ở trường an toàn']
+],
+adult:[
+['Peut-on citer le chiffre de l’IA ?','¿Se puede citar la cifra de la IA?','Darf die KI-Zahl in den Bericht?','AI 总结的数字能写进报告吗？','AIの数値を報告書に載せてもいい？','Можно ли включать цифру ИИ в отчёт?','Có nên đưa số liệu của AI vào báo cáo?'],
+['Répondre à un client','Responde a un cliente','Einer Kundin oder einem Kunden antworten','回复客户','顧客への返信','Ответьте клиенту','Trả lời khách hàng'],
+['Préparer un ordre du jour','Prepara una agenda','Eine Tagesordnung erstellen','制定会议议程','会議の議題を決める','Составьте повестку встречи','Lập chương trình họp'],
+['Organiser un voyage avec un budget','Organiza un viaje con presupuesto','Eine Reise im Budget planen','规划预算内的旅行','予算内の旅行を計画する','Спланируйте поездку по бюджету','Lên kế hoạch chuyến đi theo ngân sách'],
+['Résumer un rapport fictif','Resume un informe ficticio','Einen fiktiven Bericht zusammenfassen','总结一份虚构报告','架空の報告書を要約する','Кратко изложите вымышленный отчёт','Tóm tắt báo cáo giả định'],
+['Vérifier sans dévoiler de données personnelles','Verifica sin compartir datos personales','Ohne personenbezogene Daten prüfen','在不披露个人信息的情况下核实','個人情報を出さずに検証する','Проверьте без раскрытия личных данных','Xác minh mà không chia sẻ dữ liệu cá nhân'],
+['Comparer deux stratégies','Compara dos estrategias','Zwei Strategien vergleichen','比较两种策略','2つの戦略を比較する','Сравните две стратегии','So sánh hai chiến lược'],
+['Établir un plan de travail','Elabora un plan de trabajo','Einen Arbeitsplan erstellen','制定工作计划','作業計画を立てる','Составьте рабочий план','Lập kế hoạch công việc']
+]};
+const firstSituations39=[
+['Un ami veut reprendre dans un exposé un fait sur les animaux donné par l’IA.','Un amigo quiere usar en su exposición un dato sobre animales que dio la IA.','Ein Freund will eine Tierinformation der KI in einem Vortrag verwenden.','朋友想把 AI 给出的动物知识放进课堂演讲。','友だちがAIに聞いた動物の豆知識を発表に入れようとしています。','Друг хочет использовать факт о животных от ИИ в школьном докладе.','Một người bạn muốn dùng thông tin về động vật do AI đưa ra trong bài thuyết trình.'],
+['Un résumé de réunion généré par IA annonce une hausse de 15 % sans indiquer de source.','Un resumen de reunión generado por IA afirma que los ingresos crecieron un 15 %, sin citar fuentes.','Eine KI-Zusammenfassung nennt 15 % Umsatzwachstum ohne Quelle.','AI 生成的会议纪要称营收增长了 15%，但没有注明来源。','AIの会議要約に売上が15％伸びたとありますが、出典がありません。','В сводке ИИ говорится о росте выручки на 15 %, но источник не указан.','Bản tóm tắt cuộc họp do AI tạo nói doanh thu tăng 15% nhưng không có nguồn.']
+];
+const localeRules39 = [
+['Situation :','Votre tâche :','À inclure :','Écrivez à l’IA pour demander le résultat suivant :','un format clair','deux options','un moyen de vérifier le résultat','une solution de secours','un exemple','une source originale','les éléments à écarter avant vérification','Précisez :','Ajoutez :','format|étapes|liste|tableau','deux|option|solutions','vérif|contrôl|preuve','secours|repli|alternativ','exempl','source|document|registre|rapport','écart|reten|non vérif|suspend'],
+['Situación:','Tu tarea:','Incluye:','Escribe a la IA para pedir este resultado:','un formato claro','dos opciones','una forma de comprobar el resultado','un plan alternativo','un ejemplo','una fuente original','qué omitir hasta verificarlo','Especifica:','Añade:','format|pasos|lista|tabla','dos|opci|alternativ','verific|comprob|prueba','alternativ|plan b|respaldo','ejempl','fuente|registro|document|informe','omit|exclu|sin verific|no public'],
+['Situation:','Aufgabe:','Pflichtangaben:','Bitte die KI um folgendes Ergebnis:','ein klares Format','zwei Möglichkeiten','eine Prüfung des Ergebnisses','einen Ausweichplan','ein Beispiel','eine Originalquelle','was bis zur Prüfung zurückgehalten werden soll','Gib an:','Ergänze:','format|schritt|liste|tabelle','zwei|option|möglichkeit','prüf|kontroll|beleg','ausweich|ersatz|alternativ','beispiel','quelle|unterlag|dokument|bericht','zurückhalt|weglass|ungeprüft'],
+['情境：','任务：','必备条件：','写一条提示词，请 AI 完成以下任务：','清晰的输出格式','两种方案','验证结果的方法','备用方案','一个例子','原始资料','核实前不要纳入报告的内容','请注明：','请包含：','格式|步骤|清单|表格','两种|两个|选项|方案','验证|检查|核实|确认','备用|备选|替代','例子|示例|举例','原始|来源|记录|报表','暂缓|不纳入|不引用|待核实|保留'],
+['状況：','やること：','必須条件：','次の課題をAIに頼むプロンプトを書きましょう：','わかりやすい形式','2つの案','結果を確認する方法','代替案','例を1つ','元の資料','確認できるまで報告書に載せない内容','指定する項目：','含めるもの：','形式|手順|一覧|表','二つ|2つ|２つ|選択肢|案','確認|検証|照合','代替|予備|別案','例','元の|原資料|原本|売上表|議事録|出典','載せない|保留|除外|未確認'],
+['Ситуация:','Задача:','Обязательные условия:','Напишите запрос к ИИ для следующей задачи:','понятный формат','два варианта','способ проверки результата','запасной план','один пример','исходный документ','что исключить до проверки','Укажите:','Добавьте:','формат|шаг|список|таблиц','два|две|вариант','провер|свер|подтверж','запас|резерв|альтернатив','пример','источник|исходн|документ|отчёт','исключ|не включ|непровер|отлож'],
+['Tình huống:','Việc cần làm:','Điều kiện bắt buộc:','Viết câu lệnh yêu cầu AI thực hiện việc sau:','định dạng rõ ràng','hai phương án','cách kiểm tra kết quả','phương án dự phòng','một ví dụ','nguồn dữ liệu gốc','nội dung chưa đưa vào báo cáo khi chưa xác minh','Nêu rõ:','Bổ sung:','định dạng|bước|danh sách|bảng','hai|phương án|lựa chọn','kiểm tra|xác minh|đối chiếu','dự phòng|thay thế','ví dụ','nguồn|bản gốc|tài liệu|báo cáo','chưa đưa|loại khỏi|tạm giữ|chưa xác minh']
+];
+
+function localeIndex39(value = language) {
+  return localeNames.indexOf(value)-1;
+}
+function require39(rule, indices) {
+  return indices.map(i=>rule[4+i]).join(', ');
+}
+function localizedMission39(question,index) {
+  const [kind,rawId] = question.id.split('-');
+  const id = Number(rawId)-1;
+  const entry = missions39[kind]?.[Math.floor(id/3)]?.[index];
+  if (!entry) return question;
+  const [title, task] = entry.split('|');
+  const rule = localeRules39[index];
+  const criteria = {Easy:[0],Normal:[0,1],Hard:[0,1,2],Expert:[0,1,2,3]}[question.level] || [0];
+  question[0] = title;
+  question[1] = rule[3]+' '+task+'.';
+  question[2] = require39(rule,criteria);
+  question.localeRubric39 = {index,criteria,task};
+  models.set(question,task+'. '+rule[12]+' '+question[2]+'.');
+  return question;
+}
+function localizedLesson39(index) {
+  const chapter = Math.floor(lesson26/5);
+  const title = lessonTopics39[track26][chapter][index];
+  const rule = localeRules39[index];
+  const criteria = chapter === 0 ? (track26==='kids'?[4,2]:[5,6]) : [[0],[4],[0],[2],[1,2]][lesson26%5];
+  const situation = chapter === 0 ? firstSituations39[track26==='kids'?0:1][index] : title;
+  const task = rule[3]+' '+title;
+  return {title,situation,task,criteria,requirement:require39(rule,criteria),example:title+'. '+rule[12]+' '+require39(rule,criteria)+'.'};
+}
+
+function normalize39(value) {
+  return value.normalize('NFKC').toLowerCase();
+}
+function scoreLocalized39(text, rubric, scenario) {
+  const {index,criteria,task} = rubric;
+  const normalized = normalize39(text);
+  const rule = localeRules39[index];
+  const checks = criteria.map(i=>new RegExp(rule[13+i],'iu').test(normalized));
+  const segmenter = new Intl.Segmenter(localeCodes[index+1],{granularity:'word'});
+  const words = value => [...segmenter.segment(normalize39(value))].filter(x=>x.isWordLike).map(x=>x.segment).filter(x=>x.length>=2);
+  const answerTerms = new Set(words(text));
+  const relevant = rubric.requireNumber ? /15\s*%/u.test(normalized) :
+    [...new Set(words(task))].filter(word=>answerTerms.has(word)).length>=2;
+  const compact = value=>normalize39(value).replace(/[^\p{L}\p{N}]/gu,'');
+  const answerBody = compact(text);
+  const source = compact(scenario);
+  const copied = answerBody.length>=20 && source.includes(answerBody);
+  const score = Math.round((relevant?40:0)+60*checks.filter(Boolean).length/criteria.length);
+  return {score:copied?Math.min(score,30):score,checks:[relevant,...checks],copied,
+    missing39:criteria.filter((_,i)=>!checks[i]).map(i=>rule[4+i]),relevant39:relevant,index39:index};
+}
+
 const drawBefore31 = draw21;
 draw21 = function(kind,count,level,locale) {
   return drawBefore31(kind,count,level,locale).map(question => {
+    const index = localeIndex39(locale);
+    if (index >= 0) return localizedMission39(question,index);
     const mission = featuredMissions31[question.id];
     if (!mission) return question;
     const [title,scenario,criteria] = mission[locale==='한국어'?1:0];
@@ -341,6 +487,11 @@ begin = function() {
 };
 
 function feedbackNote31(text, question, result) {
+  if (result.index39 >= 0 && !result.copied) {
+    const rule = localeRules39[result.index39];
+    if (result.missing39.length) return rule[12]+' '+result.missing39.join(', ')+'.';
+    return result.relevant39 ? local38('All listed conditions were detected.','모든 필수 조건이 확인됐어요.') : rule[3]+' '+(question.localeRubric39?.task || question[0]);
+  }
   if (result.copied) return local38('Write the instructions in your own words.','자신의 표현으로 지시문을 다시 써 보세요.');
   const answerKey = norm22(text);
   const criteria = question[2].split(',').map(key => key.trim()).filter(Boolean);
@@ -478,10 +629,18 @@ const firstLessonRubric34 = {
 };
 const exampleBefore34 = example26;
 example26 = function() {
+  const index = localeIndex39();
+  if (index >= 0) return localizedLesson39(index).example;
   return lesson26 === 0 ? display(firstLesson34[track26][4]) : exampleBefore34();
 };
 const scoreBefore34 = scorePrompt;
 scorePrompt = function(answerText, question) {
+  if (question?.localeRubric39) return scoreLocalized39(answerText,question.localeRubric39,question[1]);
+  if (page === 'lesson26' && localeIndex39() >= 0) {
+    const index = localeIndex39();
+    const lesson = localizedLesson39(index);
+    return scoreLocalized39(answerText,{index,criteria:lesson.criteria,task:lesson.title,requireNumber:track26==='adult'&&lesson26===0},lesson.situation);
+  }
   if (page !== 'lesson26' || lesson26 !== 0) return scoreBefore34(answerText,question);
   const checks = firstLessonRubric34[track26].map(([pattern]) => pattern.test(answerText));
   return {score:Math.round(checks.filter(Boolean).length/3*100),checks};
@@ -623,7 +782,7 @@ async function playChallenges34() {
   }
 }
 function openChallenge34(list, row) {
-  list.innerHTML = '<h3>'+esc(row.title)+'</h3><p>'+esc(row.scenario)+'</p><p>'+local38('Requirements','필수 조건')+' · '+esc(row.requirements)+'</p>'+
+  list.innerHTML = '<h3>'+esc(row.title)+'</h3><small>'+local38('Orig. language','원문 언어')+' · '+(row.locale==='ko'?'한국어':'English')+'</small><p>'+esc(row.scenario)+'</p><p>'+local38('Requirements','필수 조건')+' · '+esc(row.requirements)+'</p>'+
     '<form class="communityForm34"><label>'+local38('Write the prompt you would send to the AI','AI에게 보낼 프롬프트를 작성하세요')+'<textarea required maxlength="2500"></textarea></label><button>'+local38('Check prompt','프롬프트 확인')+'</button><p role="status"></p></form>'+
     '<button type="button" class="returnChallenge34">'+local38('Back to list','문제 목록으로')+'</button>';
   const form=list.querySelector('form');
@@ -764,7 +923,7 @@ render = function() {
   renderBeforeV3();
   const shell = document.querySelector('#app .shell');
   if (!shell) return;
-  if (page === 'academy26' || page === 'lesson26' || page === 'sound') {
+  if (page === 'academy26' || page === 'lesson26' || page === 'sound' || page === 'challenge') {
     if (localeNames.indexOf(language) > 0) {
       const walker = document.createTreeWalker(shell,NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
@@ -875,6 +1034,10 @@ render = function() {
     if (solo && mainPlayMode === 'multi') solo.remove();
     prepareSetup34(shell, playLabels[language] || playLabels.English);
   }
+  if (page === 'challenge' && localeIndex39() >= 0) {
+    const prompt = shell.querySelector('#prompt');
+    if (prompt) prompt.placeholder = local38('Write your own AI prompt…','나만의 AI 프롬프트를 작성하세요…');
+  }
   if (page === 'challenge' && feedback) {
     const question = deck[round];
     const improvement = '<p>'+esc(feedbackNote31(answer,question,feedback))+'</p>';
@@ -896,14 +1059,20 @@ render = function() {
   }
   if (page === 'lesson26') {
     const input = shell.querySelector('#lessonInput26');
-    const [topic, situation, goal, requirement] = lesson26 === 0 ? firstLesson34[track26].map(display) : lessonBrief33();
+    const localized = localeIndex39() >= 0 ? localizedLesson39(localeIndex39()) : null;
+    const [topic, situation, goal, requirement] = localized ? [localized.title,localized.situation,localized.task,localized.requirement] : lesson26 === 0 ? firstLesson34[track26].map(display) : lessonBrief33();
     const exercise = input.closest('.panel');
     exercise.querySelector('.bar').textContent = topic;
     const oldHint = input.previousElementSibling;
     if (oldHint?.tagName === 'P') oldHint.remove();
     const parts = [[local38('Situation','상황'),situation],[local38('What to do','할 일'),goal],[local38('Required','꼭 포함할 조건'),requirement]];
     input.insertAdjacentHTML('beforebegin','<dl class="lessonBrief33">'+parts.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl><label class="lessonInputLabel33" for="lessonInput26">'+local38('Write the prompt you would send to the AI','AI에게 보낼 프롬프트를 작성하세요')+'</label>');
-    if (lesson26 === 0 && attempt26) {
+    if (localized && attempt26) {
+      const index = localeIndex39();
+      const report = scoreLocalized39(attempt26.a,{index,criteria:localized.criteria,task:localized.title,requireNumber:track26==='adult'&&lesson26===0},localized.situation);
+      input.insertAdjacentHTML('afterend','<p>'+esc(feedbackNote31(attempt26.a,[topic,situation,requirement],report))+'</p>');
+    }
+    if (!localized && lesson26 === 0 && attempt26) {
       const checks = firstLessonRubric34[track26];
       const feedback = checks.map(([pattern, hint])=>'<li>'+(pattern.test(attempt26.a)?'✓ ':'○ ')+esc(display(hint))+'</li>').join('');
       exercise.querySelector('button[onclick="submitLesson26()"]').insertAdjacentHTML('afterend','<ul class="lessonChecklist34">'+feedback+'</ul>');
