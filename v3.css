@@ -262,3 +262,15 @@
 .progressMetrics35 dt,.dailyProgress35 {font-size:.86rem;}
 .dailyProgress35 {padding-inline-start:22px;line-height:1.6;}
 .dailyProgress35 button {padding:3px 6px;margin-inline-start:6px;}
+
+.homeGoals36 {display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:stretch;}
+.homeGoals36 button {font-size:.9rem;padding:8px 12px;min-width:0;}
+.homeGoals36 .goalLink36 {background:#edf8ff;color:#203769;text-shadow:none;box-shadow:0 3px #2f78be55;text-align:left;border-color:#fff;}
+.goalLink36 small {display:block;color:#415b85;}
+.goalLink36 strong {display:block;margin-top:3px;}
+.claimDot36 {display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffdc55;}
+.newBadge36 {display:grid;place-items:center;width:80px;height:80px;margin:auto;background:#e9f4ff;border-radius:18px;font-size:38px;}
+@media(max-width:560px) {
+ .homeGoals36 {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .homeGoals36 .goalLink36 {grid-column:1/-1;}
+}

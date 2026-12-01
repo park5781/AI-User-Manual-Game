@@ -144,6 +144,7 @@ function checkRevision31() {
   const input = document.querySelector('#revision31 textarea');
   if (!practiceRun || !input || !input.value.trim() || pendingRevision !== deck[round]) return;
   revisionResult = {question:pendingRevision, text:input.value, result:scorePrompt(input.value, pendingRevision)};
+  if (revisionResult.result.score > feedback.score) markBadge36('revised36');
   render();
 }
 
@@ -566,19 +567,68 @@ function challengeMenu35() {
 function progressMenu35() {
   const completed = badges25().filter(badge=>badge[4]>=badge[5]).length;
   const stats = [[played,L('Games finished','완료한 게임')],[best+'/100',L('Best average','최고 평균')],[completed+'/'+badges25().length,L('Achievements','업적')]];
-  const questState = day31();
-  const daily = quests31().map(([name,value,goal,reward],index)=>{
-    const canClaim = value>=goal && !questState.claimed.includes(index);
-    return '<li>'+esc(name)+' · '+Math.min(value,goal)+' / '+goal+
-      (canClaim?btn('+'+reward+' P','switchHomeDialog35(()=>{claim31('+index+'); progressMenu35();})','mint'):'')+'</li>';
-  }).join('');
-  showDialog34(L('Progress and game modes','진행 상황 및 게임 모드'),
+  showDialog34(L('Progress','진행 상황'),
     '<dl class="progressMetrics35">'+stats.map(([value,label])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>'+
-    '<h3>'+L('Daily challenges','일일 도전 과제')+'</h3><ul class="dailyProgress35">'+daily+'</ul>'+
     '<h3>'+L('Keep playing','이어서 플레이')+'</h3><div class="homeMenu35">'+
     btn(L('Practice Mode','연습 모드'),"switchHomeDialog35(()=>go('practiceV3'))")+
     btn(L('Learning Center','공부방'),"switchHomeDialog35(()=>go('academy26'))")+
     btn(L('Conversation Project','대화형 프로젝트'),"switchHomeDialog35(()=>go('project27'))")+'</div>');
+}
+
+const progressBadges36 = badges25;
+badges25 = function() {
+  const lessons = Object.keys(extra.learn26 || {}).length;
+  return [...progressBadges36(),
+    ['First Prompt','첫 문장','Submit your first prompt','프롬프트 처음 제출',Number(Boolean(extra.firstPrompt36 || played || lessons)),1,25],
+    ['Better Second Draft','다시 쓰는 용기','Improve your score on a practice revision','연습 수정본으로 점수 개선',Number(Boolean(extra.revised36)),1,50],
+    ['Learning Explorer','기초 탐험','Finish your first lesson','공부방 첫 레슨 완료',lessons,1,50],
+    ['Step by Step','한 걸음씩','Finish five lessons','공부방 레슨 5개 완료',lessons,5,100],
+    ['Beat the Bots','봇을 이겨라','Win your first bot match','봇 대결에서 첫 1위',Number(Boolean(extra.botWin36 || extra.quests31?.wins)),1,75],
+    ['Open the Wardrobe','옷장 열기','Buy your first shop item','상점 아이템 처음 구매',Number([...owned].some(id=>id!==15)),1,40],
+    ['My Own Look','나만의 코디','Save your first outfit','코디 슬롯에 처음 저장',Number((extra.outfits31 || []).some(Boolean)),1,40]
+  ];
+};
+
+function markBadge36(key) {
+  if (extra[key]) return;
+  extra[key] = true;
+  persistExtra();
+}
+const submitBefore36 = submitPrompt;
+submitPrompt = function() {
+  const before = feedback;
+  const submitted = submitBefore36();
+  if (!before && feedback && answer.trim()) markBadge36('firstPrompt36');
+  return submitted;
+};
+const nextBefore36 = nextRound;
+nextRound = function() {
+  const finished = nextBefore36();
+  if (page === 'summary' && rivals > 0 && botTotals.length &&
+      results.reduce((sum,score)=>sum+score,0)>Math.max(...botTotals)) markBadge36('botWin36');
+  return finished;
+};
+
+function dailyMenu36() {
+  const state = day31();
+  const daily = quests31().map(([name,value,goal,reward],index)=>{
+    const claimed = state.claimed.includes(index);
+    const action = claimed ? '<small>'+L('Claimed','보상 받음')+'</small>' :
+      value>=goal ? btn('+'+reward+' P','switchHomeDialog35(()=>{claim31('+index+'); dailyMenu36();})','mint') :
+      '<small>'+reward+' P</small>';
+    return '<li>'+esc(name)+' · '+Math.min(value,goal)+' / '+goal+' '+action+'</li>';
+  }).join('');
+  showDialog34(L('Today’s challenges','오늘의 도전'),'<ul class="dailyProgress35">'+daily+'</ul>');
+}
+function homeGoals36(badges) {
+  const claimable = quests31().some(([,value,goal],index)=>value>=goal && !day31().claimed.includes(index));
+  const targets = [[0,"launchPlay31('solo')"],[10,"go('academy26')"],[13,"openWorkshop('shop')"],[9,"go('practiceV3')"],[11,"go('academy26')"],[12,"launchPlay31('multi')"],[14,"openWorkshop('dress')"]];
+  const next = targets.find(([id])=>badges[id][4]<badges[id][5]);
+  const goal = next ? '<small>'+L('Next goal','다음 목표')+'</small><strong>'+L(badges[next[0]][2],badges[next[0]][3])+' · '+Math.min(badges[next[0]][4],badges[next[0]][5])+'/'+badges[next[0]][5]+' →</strong>' :
+    '<strong>'+L('View achievements','업적 보기')+' →</strong>';
+  return '<div class="homeGoals36">'+btn(L('Progress','진행 상황'),'progressMenu35()')+
+    btn(L('Today’s challenges','오늘의 도전')+(claimable?' <span class="claimDot36" aria-label="'+L('Reward available','받을 보상 있음')+'"></span>':''),'dailyMenu36()','purple')+
+    btn(goal,next?.[1] || "go('badges')",'goalLink36')+'</div>';
 }
 
 const renderBeforeV3 = render;
@@ -610,7 +660,7 @@ render = function() {
     const labels = playLabels[language] || playLabels.English;
     const statText = achieved+' / '+badges.length;
     layout.classList.add('homeGrid');
-    layout.innerHTML = '<aside class="homeProfile"><section class="homePanel"><h2>'+copy[0]+'</h2><div class="profilePortrait">'+portrait31(gender)+'</div>'+titleLabel+'<p class="profilePoints">🪙 '+new Intl.NumberFormat(document.documentElement.lang).format(points)+' P</p>'+btn('👕 '+copy[1],"openWorkshop('dress')",'dressV3')+btn('🛒 '+copy[2],"openWorkshop('shop')")+'</section><section class="homePanel"><h2>🏆 '+copy[3]+'</h2><div class="badgePreview" aria-hidden="true">'+[3,4,5].map(index=>sprite31(rewardSheet,index,'rewardSprite31')).join('')+'</div>'+nextGoal+'<progress aria-label="'+copy[3]+'" max="'+badges.length+'" value="'+achieved+'"></progress>'+btn(copy[3]+' · '+statText,"go('badges')")+'</section></aside><main class="homeMain">'+homeCard(copy[4],copy[5],'🎮','',"launchPlay31('solo')",'playV3')+'<div class="playModes31">'+btn(labels[0],"launchPlay31('solo')",'mint')+btn(labels[1]+' <small>'+L('In development · bots only','개발 중 · 봇 대결만 가능')+'</small>',"launchPlay31('multi')",'purple')+'</div><div class="homeCards">'+homeCard(copy[6],copy[7],'🎯','<span class="cardArt" aria-hidden="true"></span>',"go('practiceV3')",'practiceV3')+homeCard(copy[8],copy[9],'🎓','<span class="cardArt" aria-hidden="true"></span>',"go('academy26')",'learningV3')+homeCard(copy[10],L('Create a challenge, then try a challenge from another player!','나만의 문제를 출제하고,<br>다른 유저의 문제에도 도전해 보세요!'),'🏆','<span class="cardArt" aria-hidden="true"></span>',"challengeMenu35()",'challengeV3')+'</div>'+btn(L('Progress and game modes','진행 상황 및 게임 모드'),'progressMenu35()','progressLink35')+'</main>';
+    layout.innerHTML = '<aside class="homeProfile"><section class="homePanel"><h2>'+copy[0]+'</h2><div class="profilePortrait">'+portrait31(gender)+'</div>'+titleLabel+'<p class="profilePoints">🪙 '+new Intl.NumberFormat(document.documentElement.lang).format(points)+' P</p>'+btn('👕 '+copy[1],"openWorkshop('dress')",'dressV3')+btn('🛒 '+copy[2],"openWorkshop('shop')")+'</section><section class="homePanel"><h2>🏆 '+copy[3]+'</h2><div class="badgePreview" aria-hidden="true">'+[3,4,5].map(index=>sprite31(rewardSheet,index,'rewardSprite31')).join('')+'</div>'+nextGoal+'<progress aria-label="'+copy[3]+'" max="'+badges.length+'" value="'+achieved+'"></progress>'+btn(copy[3]+' · '+statText,"go('badges')")+'</section></aside><main class="homeMain">'+homeCard(copy[4],copy[5],'🎮','',"launchPlay31('solo')",'playV3')+'<div class="playModes31">'+btn(labels[0],"launchPlay31('solo')",'mint')+btn(labels[1]+' <small>'+L('In development · bots only','개발 중 · 봇 대결만 가능')+'</small>',"launchPlay31('multi')",'purple')+'</div><div class="homeCards">'+homeCard(copy[6],copy[7],'🎯','<span class="cardArt" aria-hidden="true"></span>',"go('practiceV3')",'practiceV3')+homeCard(copy[8],copy[9],'🎓','<span class="cardArt" aria-hidden="true"></span>',"go('academy26')",'learningV3')+homeCard(copy[10],L('Create a challenge, then try a challenge from another player!','나만의 문제를 출제하고,<br>다른 유저의 문제에도 도전해 보세요!'),'🏆','<span class="cardArt" aria-hidden="true"></span>',"challengeMenu35()",'challengeV3')+'</div>'+homeGoals36(badges)+'</main>';
   }
   if (page === 'practiceV3') {
     shell.classList.add('learningHub34');
@@ -655,6 +705,13 @@ render = function() {
     const iconByIndex = {0:3,1:5,2:3,3:4,6:5};
     shell.querySelectorAll('.badgeArt25').forEach((art,index) => {
       if (Object.hasOwn(iconByIndex,index)) art.outerHTML = sprite31(rewardSheet,iconByIndex[index],'badgeIcon31');
+      else if (index >= 8) {
+        const icon = document.createElement('span');
+        icon.className = 'newBadge36';
+        icon.setAttribute('aria-hidden','true');
+        icon.textContent = ['✍️','📝','📘','🧭','🤖','🛍️','👕'][index-8];
+        art.replaceWith(icon);
+      }
     });
   }
   if (page === 'setup' || page === 'challenge') {
