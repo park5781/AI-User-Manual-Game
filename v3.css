@@ -199,3 +199,9 @@
 #app .gameInterior32 .badgeCard25,#app .gameInterior32 .focus27,#app .gameInterior32 .turn27 {color:#18305d;background:#dfeeff;}
 #app .gameInterior32 textarea {color:#18305d;background:#f8fcff;border-color:#79a6d9;}
 #app .gameInterior32 .title31 {color:#fff;}
+
+.lessonBrief33 {display:grid;gap:8px;margin:12px 0 18px;}
+.lessonBrief33 > div {background:#e1f1ff;border-radius:10px;padding:9px 12px;}
+.lessonBrief33 dt,.lessonInputLabel33 {font-weight:800;}
+.lessonBrief33 dd {margin:3px 0 0;line-height:1.5;}
+.lessonInputLabel33 {display:block;margin-bottom:6px;}

@@ -321,6 +321,48 @@ sex = function(value) {
   changeAvatar32(value);
   save();
 };
+const lessonSituations33 = {
+  kids: [
+    ['A friend thinks AI answers are always right.','친구가 AI의 답변은 항상 맞는다고 생각해요.'],
+    ['A younger student wants to know why it rains.','동생이 비가 왜 오는지 궁금해해요.'],
+    ['Your class wants a short story to read together.','반 친구들과 같이 읽을 짧은 이야기가 필요해요.'],
+    ['Your class has 30 dollars for a party for 12 students.','친구 12명이 함께할 교실 파티에 30달러를 쓸 수 있어요.'],
+    ['A friend is about to post their home address in a game chat.','친구가 게임 채팅에 집 주소를 올리려고 해요.'],
+    ['Four classmates need a group game everyone can join.','친구 네 명이 모두 참여할 수 있는 모둠 놀이가 필요해요.'],
+    ['Your friends have paper and a die and want a new game.','친구들이 종이와 주사위 하나로 새 게임을 하고 싶어 해요.'],
+    ['Your group needs a school project using classroom materials.','모둠이 교실에 있는 재료로 프로젝트를 해야 해요.']
+  ],
+  adult: [
+    ['A colleague thinks AI answers are always right.','동료가 AI의 답변은 항상 맞는다고 생각해요.'],
+    ['A customer says their order arrived damaged.','고객이 주문한 상품이 파손된 채 도착했다고 알려 왔어요.'],
+    ['Your team has 30 minutes to review a schedule and make two decisions.','팀이 30분 동안 일정을 검토하고 두 가지 결정을 내려야 해요.'],
+    ['Two travelers have 500 dollars for a weekend trip.','두 사람이 주말 여행에 500달러를 쓸 수 있어요.'],
+    ['A manager needs to catch up on a fictional project before a meeting.','관리자가 회의 전에 가상 프로젝트의 진행 상황을 파악해야 해요.'],
+    ['A draft report contains an unverified claim and customer details.','보고서 초안에 검증되지 않은 주장과 고객 정보가 함께 들어 있어요.'],
+    ['Your team can launch this week or postpone for more testing.','팀은 이번 주에 출시하거나 테스트를 더 한 뒤 출시할 수 있어요.'],
+    ['A small team must deliver a first draft by Friday.','작은 팀이 금요일까지 첫 초안을 제출해야 해요.']
+  ]
+};
+const lessonConditions33 = [
+  ['State exactly what result you want the AI to produce.','AI가 만들어야 할 결과물을 분명히 요청하세요.'],
+  ['Say who will use the result and why they need it.','결과물을 누가 쓰는지, 왜 필요한지 포함하세요.'],
+  ['Request one clear format, such as a checklist or table.','체크리스트나 표처럼 결과를 받을 형식 하나를 지정하세요.'],
+  ['Include a practical limit and one thing the AI must avoid.','지켜야 할 제한 하나와 피해야 할 행동 하나를 포함하세요.'],
+  ['Ask for a way to check the result and one improvement.','결과가 맞는지 확인하는 방법과 개선할 점 하나를 요청하세요.']
+];
+function lessonBrief33() {
+  const chapter = Math.floor(lesson26 / 5);
+  const first = lesson26 === 0;
+  const goal = first ? L('Explain why AI can sound confident and still be wrong, using plain language.','AI가 자신 있게 틀린 답을 할 수 있는 이유를 쉽게 설명해 달라고 요청하세요.') :
+    L('Ask the AI to carry out this task: '+topics26[track26][chapter]+'.','AI에게 다음 과제를 수행하도록 요청하세요. '+topicsKo26[track26][chapter]+'.');
+  return [
+    lessonTopic26(),
+    display(lessonSituations33[track26][chapter]),
+    goal,
+    first ? L('Ask for one everyday example and one way to verify the answer.','일상 예시 1개와 답변을 확인하는 방법 1개를 포함해 달라고 요청하세요.') : display(lessonConditions33[lesson26%5])
+  ];
+}
+
 const renderBeforeV3 = render;
 render = function() {
   const challengeWasOpen = document.querySelector("#challengeV3")?.open;
@@ -445,6 +487,19 @@ render = function() {
   if (page === 'academy26' || page === 'lesson26') {
     const title = shell.querySelector('.bar');
     if (title) title.textContent = copy[8];
+  }
+  if (page === 'lesson26') {
+    const input = shell.querySelector('#lessonInput26');
+    const [topic, situation, goal, requirement] = lessonBrief33();
+    const exercise = input.closest('.panel');
+    exercise.querySelector('.bar').textContent = lesson26 === 0 ?
+      L('Can AI be wrong?','AI도 틀릴 수 있을까?') : topic;
+    const oldHint = input.previousElementSibling;
+    if (oldHint?.tagName === 'P') oldHint.remove();
+    const parts = [[L('Situation','상황'),situation],[L('What to do','할 일'),goal],[L('Required','꼭 포함할 조건'),requirement]];
+    input.insertAdjacentHTML('beforebegin','<dl class="lessonBrief33">'+parts.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl><label class="lessonInputLabel33" for="lessonInput26">'+L('Write the prompt you would send to the AI','AI에게 보낼 프롬프트를 작성하세요')+'</label>');
+    input.placeholder = L('Write your prompt here…','여기에 프롬프트를 작성하세요…');
+    exercise.querySelector('button[onclick="submitLesson26()"]').textContent = L('Submit prompt','프롬프트 제출');
   }
   if (page === 'sound') {
     const title = shell.querySelector('.bar');
