@@ -460,6 +460,63 @@ function lessonBrief33() {
   ];
 }
 
+function openDeveloperNote() {
+  if (document.getElementById('developerNoteDialog')) return;
+  const dialog = document.createElement('dialog');
+  dialog.id = 'developerNoteDialog';
+  dialog.setAttribute('aria-labelledby','developerNoteTitle');
+  dialog.style.cssText = 'width:min(90vw,420px);max-height:85vh;max-height:85dvh;overflow:auto;background:#183b72;color:white;border:2px solid #8cdcff;border-radius:16px;padding:16px';
+  dialog.innerHTML = '<form><h2 id="developerNoteTitle"></h2><label for="developerNoteMessage"></label>'+
+    '<textarea id="developerNoteMessage" required minlength="5" maxlength="300" rows="5" style="width:100%;margin-top:8px"></textarea>'+
+    '<p class="developerNoteHint"></p><p role="status"></p><button type="submit"></button> <button type="button"></button></form>';
+  const form = dialog.querySelector('form');
+  const message = form.querySelector('textarea');
+  const status = form.querySelector('[role="status"]');
+  const submit = form.querySelector('[type="submit"]');
+  const close = form.querySelector('[type="button"]');
+  dialog.querySelector('h2').textContent = L('A note to the developer','개발자에게 한마디');
+  form.querySelector('label').textContent = L('How was the game? Tell the developer what stood out.','게임을 해 보니 어땠나요? 기억에 남은 점이나 플레이 소감을 남겨 주세요.');
+  form.querySelector('.developerNoteHint').textContent = L('5–300 characters. Your note is private. Please leave out personal information.','5~300자. 후기는 공개되지 않아요. 개인정보는 적지 말아 주세요.');
+  submit.textContent = L('Send note','후기 보내기');
+  close.textContent = L('Close','닫기');
+  close.onclick = () => dialog.close();
+  dialog.addEventListener('close', () => dialog.remove());
+  dialog.addEventListener('cancel', event => {
+    if (close.disabled) event.preventDefault();
+  });
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const note = message.value.trim();
+    if ([...note].length < 5) {
+      status.textContent = L('Please write at least five characters.','후기를 5자 이상 적어 주세요.');
+      message.focus();
+      return;
+    }
+    submit.disabled = close.disabled = true;
+    message.readOnly = true;
+    status.textContent = L('Sending…','보내는 중…');
+    try {
+      const response = await fetch("https://bpqjttzzhhsctpbjkmrm.supabase.co/rest/v1/game_developer_notes", {
+        method: 'POST',
+        headers: {apikey:"sb_publishable_3sw-ua1p_734QZlMrZYU3A_oCfGljbQ",'Content-Type':'application/json',Prefer:'return=minimal'},
+        body: JSON.stringify({message:note})
+      });
+      if (!response.ok) throw new Error('Developer note could not be saved');
+      form.querySelector('label').hidden = message.hidden = submit.hidden = true;
+      form.querySelector('.developerNoteHint').hidden = true;
+      status.textContent = L('Thanks! Your note was sent.','후기를 보냈어요. 고맙습니다!');
+    } catch {
+      status.textContent = L('Could not send your note. Please try again.','후기를 보내지 못했어요. 다시 시도해 주세요.');
+      message.readOnly = submit.disabled = false;
+    } finally {
+      close.disabled = false;
+    }
+  };
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
 let lastRenderedGamePage;
 const renderBeforeV3 = render;
 render = function() {
@@ -485,8 +542,8 @@ render = function() {
     const title = header.querySelector('h1');
     const languageOptions = Object.keys(homeCopy).map((name, i) => '<option value="'+name+'" '+(name === language ? 'selected' : '')+'>'+homeFlags[i]+' '+name+'</option>').join('');
     header.innerHTML = '<div class="homeBrand">'+sprite31(characterSheet,2,'robot31')+'<div><h1>'+esc(title.textContent)+'</h1><p>'+L('Learn AI prompts through play!','게임으로 배우는 AI 프롬프트 사용법!')+'</p></div></div><div class="homeTools"><select aria-label="'+copy[14]+'" onchange="setGameLanguage(this.value)">'+languageOptions+'</select>'+btn(copy[12],"go('sound')")+'<div class="homeHelpTools">'+btn(L('Guide','게임 방법'),'guide31()')+
-      '<button type="button" class="homeDeveloperFeedback">'+L('Feedback for the developer','개발자에게 한마디')+'</button></div></div>';
-    header.querySelector('.homeDeveloperFeedback').onclick = () => document.getElementById('betaFeedbackButton')?.click();
+      '<button type="button" class="homeDeveloperFeedback">'+L('A note to the developer','개발자에게 한마디')+'</button></div></div>';
+    header.querySelector('.homeDeveloperFeedback').onclick = openDeveloperNote;
 
     const layout = shell.querySelector('.layout');
     const rightPanels = layout.querySelector('.right');
