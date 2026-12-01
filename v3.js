@@ -1,6 +1,12 @@
 /* V3 home uses the existing game routes and saved player state. */
 const homeFeedbackStyle = document.createElement('style');
 homeFeedbackStyle.textContent = `
+  .gameSetupIntro, .academyIntro { margin: 16px 0; line-height: 1.45; }
+  .gameSetupIntro h1 { margin: 0 0 6px; font-size: clamp(24px, 5vw, 36px); }
+  .academyTask { margin: 12px 0; }
+  .academySteps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); gap: 8px; }
+  .academySteps button { min-height: 44px; }
+  .gameInterior32 button:disabled { opacity: .48; cursor: default; }
   .homeHelpTools { display: flex; align-items: center; gap: 8px; }
   @media (max-width: 760px) {
     .homeV3 .homeTools {
@@ -391,6 +397,34 @@ const lessonConditions33 = [
   ['Include a practical limit and one thing the AI must avoid.','지켜야 할 제한 하나와 피해야 할 행동 하나를 포함하세요.'],
   ['Ask for a way to check the result and one improvement.','결과가 맞는지 확인하는 방법과 개선할 점 하나를 요청하세요.']
 ];
+const academyActions = [
+  ['Say what you want','원하는 결과 말하기'],
+  ['Say who it is for','누가 왜 쓰는지 말하기'],
+  ['Choose a format','답변 형식 정하기'],
+  ['Set limits','지켜야 할 조건 정하기'],
+  ['Check and improve','확인하고 고치기']
+];
+
+function explainAcademyCourse(shell) {
+  const header = shell.querySelector('progress').closest('.panel');
+  const completed = progress26(track26);
+  header.querySelector('h2').textContent = L(completed+' of 40 exercises completed','실습 40개 중 '+completed+'개 완료');
+  const intro = track26 === 'kids'
+    ? L('Write requests to AI about stories, school activities, and everyday questions. Pick a topic below and start with step 1.','이야기, 학교 활동, 일상 질문을 주제로 AI에게 부탁하는 글을 써 봐요. 아래에서 주제를 고르고 1단계부터 시작해 보세요.')
+    : L('Practice asking AI to draft emails, organize meetings, plan projects, and verify information. Pick a topic below and start with step 1.','이메일, 회의, 계획 수립, 정보 검증에 쓸 AI 요청문을 연습합니다. 아래에서 주제를 고르고 1단계부터 시작하세요.');
+  header.insertAdjacentHTML('afterend', '<p class="academyIntro">'+esc(intro)+'</p>');
+  shell.querySelectorAll('button[onclick^="openLesson26("]').forEach((button, index) => {
+    const panel = button.closest('.panel');
+    const step = index % academyActions.length;
+    if (step === 0) {
+      const task = (language === '한국어' ? topicsKo26 : topics26)[track26][Math.floor(index / academyActions.length)];
+      panel.querySelector('.bar').insertAdjacentHTML('afterend', '<p class="academyTask">'+esc(task)+'</p><div class="academySteps"></div>');
+    }
+    button.textContent = (extra.learn26[track26+':'+index] ? '✓ ' : '')+(step+1)+'. '+display(academyActions[step]);
+    panel.querySelector('.academySteps').append(button);
+  });
+}
+
 function lessonBrief33() {
   const chapter = Math.floor(lesson26 / 5);
   const first = lesson26 === 0;
@@ -511,12 +545,27 @@ render = function() {
       render();
       return;
     }
-    shell.querySelectorAll('button[onclick^="rounds="]').forEach(button => {
-      button.disabled = Number(button.getAttribute('onclick').match(/\d+/)[0]) > available;
+    const roundButtons = shell.querySelectorAll('button[onclick^="rounds="]');
+    const roundPanel = roundButtons[0]?.closest('.panel');
+    if (roundPanel) {
+      const title = mode === 'kids' ? L('Kids practice','어린이 연습') :
+        mode === 'adult' ? L('Adult practice','성인 연습') :
+        mainPlayMode === 'multi' ? L('Multiplayer test','멀티플레이 테스트') : L('Single player','싱글플레이');
+      const intro = L('Read a situation, write a request to AI, and get feedback.','상황을 읽고 AI에게 보낼 요청을 써 보세요. 제출하면 점수와 피드백을 받을 수 있어요.');
+      roundPanel.insertAdjacentHTML('beforebegin', '<header class="gameSetupIntro"><h1>'+esc(title)+'</h1><p>'+esc(intro)+'</p></header>');
+      const roundHelp = roundPanel.querySelector('p');
+      if (roundHelp) roundHelp.textContent = L('Choose how many questions to answer. One round is one question.','풀 문제 수를 선택하세요. 한 라운드에 한 문제를 풀어요.');
+    }
+    roundButtons.forEach(button => {
+      const count = Number(button.getAttribute('onclick').match(/\d+/)[0]);
+      button.disabled = count > available;
+      button.setAttribute('aria-pressed', String(count === rounds));
     });
     const difficultyPanel = shell.querySelector("button[onclick^='chooseDifficulty21']")?.closest('.panel');
     const difficultyHelp = difficultyPanel?.querySelector('p');
-    if (difficultyHelp) difficultyHelp.textContent = L(available+' missions at this difficulty.', '선택한 난이도에서 '+available+'문제를 플레이할 수 있어요.');
+    if (difficultyHelp) difficultyHelp.textContent = L('New here? Try Easy. This selection has '+available+' available questions.', '처음이라면 쉬움부터 해보세요. 현재 선택에서는 '+available+'문제 중에서 골라 나와요.');
+    const start = shell.querySelector('button[onclick="begin()"]');
+    if (start) start.textContent = L('Start · '+rounds+(rounds === 1 ? ' question' : ' questions'), rounds+'문제 시작하기');
     const solo = shell.querySelector('button[onclick="chooseRivals(0)"]');
     if (solo && mainPlayMode === 'solo') solo.closest('.panel')?.remove();
     if (solo && mainPlayMode === 'multi') solo.remove();
@@ -536,12 +585,15 @@ render = function() {
     const title = shell.querySelector('.bar');
     if (title) title.textContent = copy[8];
   }
+  if (page === 'academy26') explainAcademyCourse(shell);
   if (page === 'lesson26') {
     const input = shell.querySelector('#lessonInput26');
     const [topic, situation, goal, requirement] = lessonBrief33();
     const exercise = input.closest('.panel');
     exercise.querySelector('.bar').textContent = lesson26 === 0 ?
       L('Can AI be wrong?','AI도 틀릴 수 있을까?') : topic;
+    const stepTitle = exercise.querySelector('h3');
+    if (stepTitle) stepTitle.textContent = display(academyActions[lesson26%5]);
     const oldHint = input.previousElementSibling;
     if (oldHint?.tagName === 'P') oldHint.remove();
     const parts = [[L('Situation','상황'),situation],[L('What to do','할 일'),goal],[L('Required','꼭 포함할 조건'),requirement]];
