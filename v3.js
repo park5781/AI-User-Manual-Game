@@ -3,9 +3,20 @@ const homeFeedbackStyle = document.createElement('style');
 homeFeedbackStyle.textContent = `
   .gameSetupIntro, .academyIntro { margin: 16px 0; line-height: 1.45; }
   .gameSetupIntro h1 { margin: 0 0 6px; font-size: clamp(24px, 5vw, 36px); }
-  .academyTask { margin: 12px 0; }
-  .academySteps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); gap: 8px; }
-  .academySteps button { min-height: 44px; }
+  .academyCases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; align-items: start; }
+  .academyCase { --case-bg: #e5f5ff; border: 2px solid white; border-radius: 16px; background: var(--case-bg); padding: 0 12px; box-shadow: 0 3px #2f78be55; }
+  .academyCase:nth-child(4n+2) { --case-bg: #e7f8ec; }
+  .academyCase:nth-child(4n+3) { --case-bg: #f0eaff; }
+  .academyCase:nth-child(4n+4) { --case-bg: #fff2d9; }
+  .academyCase summary { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 62px; cursor: pointer; list-style: none; }
+  .academyCase summary::-webkit-details-marker { display: none; }
+  .academyCaseIcon { font-size: 20px; }
+  .academyCaseCount { font-size: 12px; }
+  .academyCaseCount::after { content: ' ▸'; }
+  .academyCase[open] .academyCaseCount::after { content: ' ▾'; }
+  .academyCaseStory { margin: 0 0 12px; line-height: 1.55; }
+  .academySteps { display: grid; gap: 6px; margin-bottom: 12px; }
+  .academySteps button { min-height: 44px; text-align: start; background: #fff; color: #18305d; text-shadow: none; border-color: #9dc7ee; box-shadow: none; }
   .gameInterior32 button:disabled { opacity: .48; cursor: default; }
   .homeHelpTools { display: flex; align-items: center; gap: 8px; }
   @media (max-width: 760px) {
@@ -368,76 +379,88 @@ sex = function(value) {
   changeAvatar32(value);
   save();
 };
-const lessonSituations33 = {
+const academyCases = {
   kids: [
-    ['A friend thinks AI answers are always right.','친구가 AI의 답변은 항상 맞는다고 생각해요.'],
-    ['A younger student wants to know why it rains.','동생이 비가 왜 오는지 궁금해해요.'],
-    ['Your class wants a short story to read together.','반 친구들과 같이 읽을 짧은 이야기가 필요해요.'],
-    ['Your class has 30 dollars for a party for 12 students.','친구 12명이 함께할 교실 파티에 30달러를 쓸 수 있어요.'],
-    ['A friend is about to post their home address in a game chat.','친구가 게임 채팅에 집 주소를 올리려고 해요.'],
-    ['Four classmates need a group game everyone can join.','친구 네 명이 모두 참여할 수 있는 모둠 놀이가 필요해요.'],
-    ['Your friends have paper and a die and want a new game.','친구들이 종이와 주사위 하나로 새 게임을 하고 싶어 해요.'],
-    ['Your group needs a school project using classroom materials.','모둠이 교실에 있는 재료로 프로젝트를 해야 해요.']
+    ["🔎","A friend copied an AI answer into a class quiz. It sounded certain, but your textbook gives a different answer. Your group needs a way to decide what to trust.","친구가 AI 답변을 그대로 퀴즈에 썼어요. AI는 자신 있게 답했지만 교과서에는 다른 내용이 적혀 있어요. 모둠 친구들에게 무엇을 믿어야 할지 알려주고 싶어요.","an everyday example and a textbook check","일상 예시와 교과서 확인법"],
+    ["🌧️","Your younger sibling thinks clouds are bags full of water. You want to explain rain with things you can see at home, such as steam and a cold glass.","동생은 구름이 물을 담은 주머니라고 생각해요. 주전자에서 나오는 김이나 차가운 유리컵처럼 집에서 볼 수 있는 것으로 비가 오는 이유를 설명하고 싶어요.","three illustrated steps","그림으로 그릴 수 있는 세 단계"],
+    ["🦊","Your class has two minutes to read a story aloud. A timid fox and a noisy magpie both want the same apple. The ending should show how they solve it together.","교실에서 이야기를 읽을 시간은 2분이에요. 소심한 여우와 시끄러운 까치가 같은 사과를 발견했어요. 둘이 어떻게 힘을 합치는지 결말에 담고 싶어요.","a beginning, problem, and ending","시작·문제·결말이 있는 이야기"],
+    ["🎈","Twelve classmates are planning a party with $30 and 25 minutes. One friend cannot eat nuts. You need a plan that includes a game, a snack, and time to clean up.","친구 12명이 30달러로 25분짜리 교실 파티를 준비해요. 한 친구는 견과류를 먹을 수 없어요. 간식, 놀이, 정리 시간을 모두 챙겨야 해요.","a budget and timetable","예산표와 시간표"],
+    ["🔒","A player in a game chat asks your friend for a home address to send a prize. Your friend wants to reply without giving away private details and needs to know whom to ask for help.","게임 채팅에서 어떤 사람이 상품을 보내 준다며 친구의 집 주소를 물었어요. 친구는 개인정보를 알려주지 않고 답하고 싶고, 도움이 필요하면 누구에게 말해야 할지도 궁금해요.","a safe reply and help checklist","안전한 답장과 도움 요청 체크리스트"],
+    ["🤝","Four classmates have ten minutes to play in a small classroom. One player cannot run and another is new. Everyone should have a turn without needing special equipment.","친구 네 명이 좁은 교실에서 10분 동안 놀아요. 한 친구는 달리기 어렵고, 다른 친구는 놀이가 처음이에요. 특별한 도구 없이 모두에게 차례가 돌아가야 해요.","simple rules and a turn order","쉬운 규칙과 차례 순서"],
+    ["🎲","You have one die, a sheet of paper, and two pencils. Make a two-player game your friends can learn in one minute and finish before recess ends.","주사위 하나, 종이 한 장, 연필 두 자루가 있어요. 친구 두 명이 1분 안에 규칙을 배우고 쉬는 시간 안에 끝낼 수 있는 보드게임을 만들고 싶어요.","rules, a win condition, and a sample turn","게임 규칙·승리 조건·예시 차례"],
+    ["🧪","Your group wants to compare how fast two paper bridges bend under coins. You have 20 minutes, identical paper, and no glue. Decide what to keep the same so the test is fair.","모둠에서 종이 다리 두 개에 동전을 올려 어느 쪽이 먼저 휘는지 비교하려고 해요. 시간은 20분이고 같은 종이와 동전만 있어요. 공평한 실험을 위해 무엇을 똑같이 해야 할까요?","an experiment plan and results table","실험 순서와 기록표"]
   ],
   adult: [
-    ['A colleague thinks AI answers are always right.','동료가 AI의 답변은 항상 맞는다고 생각해요.'],
-    ['A customer says their order arrived damaged.','고객이 주문한 상품이 파손된 채 도착했다고 알려 왔어요.'],
-    ['Your team has 30 minutes to review a schedule and make two decisions.','팀이 30분 동안 일정을 검토하고 두 가지 결정을 내려야 해요.'],
-    ['Two travelers have 500 dollars for a weekend trip.','두 사람이 주말 여행에 500달러를 쓸 수 있어요.'],
-    ['A manager needs to catch up on a fictional project before a meeting.','관리자가 회의 전에 가상 프로젝트의 진행 상황을 파악해야 해요.'],
-    ['A draft report contains an unverified claim and customer details.','보고서 초안에 검증되지 않은 주장과 고객 정보가 함께 들어 있어요.'],
-    ['Your team can launch this week or postpone for more testing.','팀은 이번 주에 출시하거나 테스트를 더 한 뒤 출시할 수 있어요.'],
-    ['A small team must deliver a first draft by Friday.','작은 팀이 금요일까지 첫 초안을 제출해야 해요.']
+    ["🔎","A colleague wants to use a confident AI answer in a team memo, but the answer cites no source. You need a short explanation the team can use before repeating the claim.","동료가 AI 답변을 팀 메모에 넣으려 하지만, 답변에는 출처가 없어요. 팀이 내용을 공유하기 전에 AI가 틀릴 수 있는 이유와 확인 방법을 짧게 전달해야 해요.","a plain-language example and a verification step","쉬운 예시와 사실 확인 절차"],
+    ["✉️","A customer reports a damaged order. They need a reply today, but the replacement has not been approved. You can ask for an order number and a photo through the support form.","고객이 주문 상품이 파손됐다고 연락했어요. 오늘 안에 답해야 하지만 교환은 아직 승인되지 않았어요. 고객센터 양식을 통해 주문 번호와 사진을 요청할 수 있어요.","a subject line and a short reply","메일 제목과 짧은 답장"],
+    ["🗓️","Your team has 30 minutes to review a delayed delivery and decide whether to change the release date and who will notify customers. Two participants are joining remotely.","팀은 30분 안에 배송 지연을 검토하고 출시일을 바꿀지, 고객에게 누가 연락할지 결정해야 해요. 참석자 두 명은 원격으로 참여합니다.","a timed agenda with decision owners","시간과 결정 담당자가 있는 안건표"],
+    ["🧳","Two adults have $500 for a weekend trip, including transport, food, and lodging. One prefers quiet activities and the other cannot walk far. Prices are estimates.","두 사람이 교통비·식비·숙박비를 포함해 500달러로 주말 여행을 계획해요. 한 사람은 조용한 활동을 좋아하고, 다른 사람은 오래 걷기 어려워요. 가격은 아직 확정되지 않았어요.","a two-day itinerary and a budget breakdown","이틀 일정표와 항목별 예산"],
+    ["📋","A manager has five minutes before a status meeting. The project notes say the draft is ready, testing is blocked by missing access, and the deadline might slip. No revised date is confirmed.","관리자가 현황 회의까지 5분 남았어요. 프로젝트 초안은 완료됐지만 접근 권한 문제로 테스트가 막혔고, 마감일이 밀릴 수 있어요. 새 마감일은 확정되지 않았습니다.","a brief with progress, risks, and next actions","진행 상황·위험·다음 조치 요약"],
+    ["🔐","A draft claims that a new feature cut support requests by 30%, but no report is cited. It also contains customer names and emails. You need a way to validate the claim before sharing it.","보고서 초안에는 새 기능이 문의를 30% 줄였다고 적혀 있지만 근거 자료가 없어요. 고객 이름과 이메일도 들어 있어요. 공유 전에 개인정보를 빼고 주장을 확인해야 합니다.","a redaction and verification checklist","개인정보 삭제 및 검증 체크리스트"],
+    ["⚖️","Your team can launch on Friday with limited testing or wait a week to run accessibility checks. Waiting costs a marketing slot, but launching early could exclude users. The team lead needs a recommendation.","금요일에 제한된 테스트만 마치고 출시하거나, 1주 더 기다려 접근성 테스트를 할 수 있어요. 기다리면 홍보 일정을 놓치지만 서두르면 일부 사용자가 이용하기 어려울 수 있어요. 팀장은 권고안을 원합니다.","a comparison table with a recommendation","비교표와 권고안"],
+    ["🚀","A three-person team must submit a proposal draft on Friday. One reviewer is available only on Thursday afternoon, and two sections depend on the same data. The data may arrive a day late.","세 명이 금요일까지 제안서 초안을 내야 해요. 검토자는 목요일 오후에만 시간이 되고, 제안서 두 부분이 같은 자료에 의존해요. 그 자료는 하루 늦게 도착할 수도 있어요.","a work plan with owners, deadlines, and a fallback","담당자·마감·대안이 있는 작업 계획"]
   ]
 };
-const lessonConditions33 = [
-  ['State exactly what result you want the AI to produce.','AI가 만들어야 할 결과물을 분명히 요청하세요.'],
-  ['Say who will use the result and why they need it.','결과물을 누가 쓰는지, 왜 필요한지 포함하세요.'],
-  ['Request one clear format, such as a checklist or table.','체크리스트나 표처럼 결과를 받을 형식 하나를 지정하세요.'],
-  ['Include a practical limit and one thing the AI must avoid.','지켜야 할 제한 하나와 피해야 할 행동 하나를 포함하세요.'],
-  ['Ask for a way to check the result and one improvement.','결과가 맞는지 확인하는 방법과 개선할 점 하나를 요청하세요.']
-];
-const academyActions = [
-  ['Say what you want','원하는 결과 말하기'],
-  ['Say who it is for','누가 왜 쓰는지 말하기'],
-  ['Choose a format','답변 형식 정하기'],
-  ['Set limits','지켜야 할 조건 정하기'],
-  ['Check and improve','확인하고 고치기']
+
+const academyPractice = [
+  ['Define the task','무엇을 부탁할지 정하기','State what you want the AI to do and specify what a successful result should cover.','AI에게 맡길 일을 한 문장으로 정하고, 좋은 답변에 꼭 들어가야 할 내용을 알려주세요.'],
+  ['Explain the audience','누구를 위한 답인지 설명하기','Say who will use the answer and why. Ask for a level of detail and tone that fit that person.','답을 읽을 사람이 누구인지, 왜 필요한지 알려주세요. 그 사람에게 맞는 말투와 설명 수준도 요청하세요.'],
+  ['Specify the deliverable','결과물 모양 정하기','Ask for the suggested deliverable. Name the parts it must contain so you can use it right away.','아래 결과물 형식을 요청하세요. 답을 받자마자 쓸 수 있도록 꼭 들어갈 항목을 정해 주세요.'],
+  ['Use the constraints','상황에 맞는 조건 넣기','Use a specific limit or fact from the scenario and say what the AI should avoid or leave uncertain.','상황에 나온 구체적인 조건을 넣고, AI가 피해야 할 것 또는 확정해서는 안 되는 것을 알려주세요.'],
+  ['Verify the result','답을 확인하고 다듬기','Ask how you can check one important part of the answer, and what the AI should change if it fails that check.','답변에서 중요한 부분 하나를 어떻게 확인할지 물어보고, 확인 결과에 따라 무엇을 고쳐야 하는지도 요청하세요.']
 ];
 
-function explainAcademyCourse(shell) {
+function academyStepName(chapter, step) {
+  const [, , , format, formatKo] = academyCases[track26][chapter];
+  return step === 2 ? L('Request '+format, formatKo+' 요청하기') : L(academyPractice[step][0],academyPractice[step][1]);
+}
+
+function explainAcademyCourse(shell, resumeChapter) {
   const header = shell.querySelector('progress').closest('.panel');
   const completed = progress26(track26);
   header.querySelector('h2').textContent = L(completed+' of 40 exercises completed','실습 40개 중 '+completed+'개 완료');
   const intro = track26 === 'kids'
-    ? L('Write requests to AI about stories, school activities, and everyday questions. Pick a topic below and start with step 1.','이야기, 학교 활동, 일상 질문을 주제로 AI에게 부탁하는 글을 써 봐요. 아래에서 주제를 고르고 1단계부터 시작해 보세요.')
-    : L('Practice asking AI to draft emails, organize meetings, plan projects, and verify information. Pick a topic below and start with step 1.','이메일, 회의, 계획 수립, 정보 검증에 쓸 AI 요청문을 연습합니다. 아래에서 주제를 고르고 1단계부터 시작하세요.');
-  header.insertAdjacentHTML('afterend', '<p class="academyIntro">'+esc(intro)+'</p>');
-  shell.querySelectorAll('button[onclick^="openLesson26("]').forEach((button, index) => {
-    const panel = button.closest('.panel');
-    const step = index % academyActions.length;
-    if (step === 0) {
-      const task = (language === '한국어' ? topicsKo26 : topics26)[track26][Math.floor(index / academyActions.length)];
-      panel.querySelector('.bar').insertAdjacentHTML('afterend', '<p class="academyTask">'+esc(task)+'</p><div class="academySteps"></div>');
-    }
-    button.textContent = (extra.learn26[track26+':'+index] ? '✓ ' : '')+(step+1)+'. '+display(academyActions[step]);
-    panel.querySelector('.academySteps').append(button);
+    ? L('Choose a story, a school challenge, or an everyday question. Open a card to see its five exercises.','이야기, 학교 활동, 일상 질문 중 하나를 골라 봐요. 카드를 열면 실습 다섯 개가 나와요.')
+    : L('Choose a real-world task. Open a card to practice writing an AI request in five ways.','이메일, 회의, 업무 계획처럼 연습하고 싶은 상황을 골라 보세요. 카드를 열면 다섯 가지 실습이 나와요.');
+  header.insertAdjacentHTML('afterend', '<p class="academyIntro">'+esc(intro)+'</p><div class="academyCases"></div>');
+  const cards = shell.querySelector('.academyCases');
+  const tasks = language === '한국어' ? topicsKo26[track26] : topics26[track26];
+  const buttons = [...shell.querySelectorAll('button[onclick^="openLesson26("]')];
+
+  academyCases[track26].forEach(([icon, situation, situationKo], chapter) => {
+    const first = chapter * academyPractice.length;
+    const steps = buttons.slice(first,first+academyPractice.length);
+    const finished = steps.filter((_,step) => extra.learn26[track26+':'+(first+step)]).length;
+    const card = document.createElement('details');
+    card.className = 'academyCase';
+    card.open = chapter === resumeChapter;
+    card.innerHTML = '<summary><span class="academyCaseIcon" aria-hidden="true">'+icon+'</span><strong>'+esc(tasks[chapter])+'</strong><span class="academyCaseCount">'+L(finished+' of 5',finished+'/5 완료')+'</span></summary>'+
+      '<p class="academyCaseStory">'+esc(L(situation,situationKo))+'</p><div class="academySteps"></div>';
+    const list = card.querySelector('.academySteps');
+    const oldPanel = steps[0].closest('.panel');
+    steps.forEach((button, step) => {
+      const done = extra.learn26[track26+':'+(first+step)];
+      button.textContent = (done ? '✓ ' : '')+(step+1)+'. '+academyStepName(chapter,step);
+      list.append(button);
+    });
+    oldPanel.remove();
+    cards.append(card);
   });
 }
 
 function lessonBrief33() {
-  const chapter = Math.floor(lesson26 / 5);
-  const first = lesson26 === 0;
-  const goal = first ? L('Explain why AI can sound confident and still be wrong, using plain language.','AI가 자신 있게 틀린 답을 할 수 있는 이유를 쉽게 설명해 달라고 요청하세요.') :
-    L('Ask the AI to carry out this task: '+topics26[track26][chapter]+'.','AI에게 다음 과제를 수행하도록 요청하세요. '+topicsKo26[track26][chapter]+'.');
+  const chapter = Math.floor(lesson26 / academyPractice.length);
+  const step = lesson26 % academyPractice.length;
+  const [, situation, situationKo, format, formatKo] = academyCases[track26][chapter];
   return [
     lessonTopic26(),
-    display(lessonSituations33[track26][chapter]),
-    goal,
-    first ? L('Ask for one everyday example and one way to verify the answer.','일상 예시 1개와 답변을 확인하는 방법 1개를 포함해 달라고 요청하세요.') : display(lessonConditions33[lesson26%5])
+    L(situation,situationKo),
+    L(academyPractice[step][2],academyPractice[step][3]),
+    L(format,formatKo)
   ];
 }
 
+let lastRenderedGamePage;
 const renderBeforeV3 = render;
 render = function() {
   const challengeWasOpen = document.querySelector("#challengeV3")?.open;
@@ -585,18 +608,18 @@ render = function() {
     const title = shell.querySelector('.bar');
     if (title) title.textContent = copy[8];
   }
-  if (page === 'academy26') explainAcademyCourse(shell);
+  if (page === 'academy26') explainAcademyCourse(shell, lastRenderedGamePage === 'lesson26' ? Math.floor(lesson26 / academyPractice.length) : -1);
+  lastRenderedGamePage = page;
   if (page === 'lesson26') {
     const input = shell.querySelector('#lessonInput26');
     const [topic, situation, goal, requirement] = lessonBrief33();
     const exercise = input.closest('.panel');
-    exercise.querySelector('.bar').textContent = lesson26 === 0 ?
-      L('Can AI be wrong?','AI도 틀릴 수 있을까?') : topic;
+    exercise.querySelector('.bar').textContent = topic;
     const stepTitle = exercise.querySelector('h3');
-    if (stepTitle) stepTitle.textContent = display(academyActions[lesson26%5]);
+    if (stepTitle) stepTitle.textContent = academyStepName(Math.floor(lesson26 / academyPractice.length),lesson26 % academyPractice.length);
     const oldHint = input.previousElementSibling;
     if (oldHint?.tagName === 'P') oldHint.remove();
-    const parts = [[L('Situation','상황'),situation],[L('What to do','할 일'),goal],[L('Required','꼭 포함할 조건'),requirement]];
+    const parts = [[L('Situation','상황'),situation],[L('Your task','이번 실습'),goal],[L('Deliverable','받을 결과물'),requirement]];
     input.insertAdjacentHTML('beforebegin','<dl class="lessonBrief33">'+parts.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl><label class="lessonInputLabel33" for="lessonInput26">'+L('Write the prompt you would send to the AI','AI에게 보낼 프롬프트를 작성하세요')+'</label>');
     input.placeholder = L('Write your prompt here…','여기에 프롬프트를 작성하세요…');
     exercise.querySelector('button[onclick="submitLesson26()"]').textContent = L('Submit prompt','프롬프트 제출');
