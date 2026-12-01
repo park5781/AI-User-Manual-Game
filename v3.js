@@ -363,6 +363,193 @@ function lessonBrief33() {
   ];
 }
 
+const firstLesson34 = {
+  kids: [
+    ['Did AI get that animal fact right?','AI가 알려준 동물 상식, 정말 맞을까?'],
+    ['A friend wants to include an animal fact from AI in a class presentation.','친구가 AI에게 들은 동물 상식을 발표에 넣으려고 해요.'],
+    ['Write a prompt asking AI to explain why its answer might be wrong in words your friend can understand.','AI 답변이 왜 틀릴 수 있는지 친구가 이해할 말로 설명해 달라는 프롬프트를 작성하세요.'],
+    ['One simple animal example and one way a child can check it.','쉬운 동물 예시 1개와 어린이도 직접 해볼 수 있는 확인 방법 1개를 요청하세요.'],
+    ['Explain to a classmate why AI can get an animal fact wrong. Use one simple animal example. Show how we could check the fact in a library book.','AI가 동물 상식을 왜 틀릴 수 있는지 친구에게 쉽게 설명해 줘. 동물 예시를 하나 들고 도서관 책으로 확인하는 방법을 알려 줘.']
+  ],
+  adult: [
+    ['Can an AI summary go in the report?','AI가 요약한 숫자, 보고서에 써도 될까?'],
+    ['An AI meeting summary says revenue grew 15%, but it gives no source.','AI가 만든 회의 요약에는 매출이 15% 늘었다고 적혀 있지만 출처가 없어요.'],
+    ['Write a prompt asking AI for a verification plan before reporting that figure.','그 수치를 보고서에 넣기 전에 검증 계획을 정리해 달라는 프롬프트를 작성하세요.'],
+    ['Specify what original records to compare and what to withhold until verified.','대조할 원본 자료와 확인 전까지 보고서에서 보류할 내용을 요청하세요.'],
+    ['Check the claimed 15% revenue growth against the original revenue sheets and meeting notes. Compare the reporting periods and baseline. Mark the claim unverified and withhold it from the report if the records do not support it.','매출 15% 증가 주장을 원본 매출표와 회의록에 대조해 줘. 비교 기간과 기준 매출을 확인하고, 근거가 일치하지 않으면 미확인으로 표시해 보고서 반영을 보류해 줘.']
+  ]
+};
+const firstLessonRubric34 = {
+  kids:[[/틀리|오류|wrong|mistak/i,['Explain why AI can be wrong.','AI가 왜 틀릴 수 있는지 설명을 요청하세요.']],[/동물|예시|animal|example/i,['Ask for an animal example.','동물 예시를 요청하세요.']],[/확인|찾아|비교|check|verify/i,['Ask for a way to check the fact.','상식을 직접 확인할 방법을 요청하세요.']]],
+  adult:[[/15\s*%|15\s*퍼센트/i,['Identify the 15% growth claim.','15% 증가 주장을 명시하세요.']],[/원본|매출표|회의록|source|ledger|record/i,['Name the original records to compare.','대조할 원본 자료를 명시하세요.']],[/보류|제외|미확인|withhold|exclude|unverified/i,['State what to withhold until verified.','확인 전 보류할 내용을 정하세요.']]]
+};
+const exampleBefore34 = example26;
+example26 = function() {
+  return lesson26 === 0 ? display(firstLesson34[track26][4]) : exampleBefore34();
+};
+const scoreBefore34 = scorePrompt;
+scorePrompt = function(answerText, question) {
+  if (page !== 'lesson26' || lesson26 !== 0) return scoreBefore34(answerText,question);
+  const checks = firstLessonRubric34[track26].map(([pattern]) => pattern.test(answerText));
+  return {score:Math.round(checks.filter(Boolean).length/3*100),checks};
+};
+
+function guide34() {
+  const steps = [
+    L('Read the situation and the requirements.','상황과 꼭 포함할 조건을 읽어요.'),
+    L('Write the prompt you would send to the AI.','AI에게 보낼 프롬프트를 써요.'),
+    L('Check your score and feedback, then compare the example.','점수와 피드백을 보고 예시 답안과 비교해요.')
+  ];
+  showDialog34(L('How to play','게임 방법'),'<ol class="guideSteps34">'+steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>');
+}
+function showDialog34(title, contents) {
+  if (document.querySelector('.dialog34[open]')) return null;
+  const dialog = document.createElement('dialog');
+  dialog.className='dialog34';
+  dialog.setAttribute('aria-labelledby','dialogTitle34');
+  dialog.innerHTML = '<h2 id="dialogTitle34">'+sprite31(characterSheet,2,'robot31')+esc(title)+'</h2>'+contents+'<form method="dialog"><button>'+L('Done','확인')+'</button></form>';
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  document.body.append(dialog);
+  dialog.showModal();
+  return dialog;
+}
+
+function missionHeader34(title, text, style, art) {
+  return '<header class="missionHeader34 '+style+'"><div><h1>'+esc(title)+'</h1><p>'+esc(text)+'</p></div><div class="homeCards" aria-hidden="true"><span class="cardArt '+art+'"></span></div></header>';
+}
+function prepareSetup34(shell, labels) {
+  const main = shell.querySelector('.prep24 main');
+  const roundPanel = main?.querySelector('button[onclick^="rounds="]')?.closest('.panel');
+  const levelPanel = main?.querySelector("button[onclick^='chooseDifficulty21']")?.closest('.panel');
+  const launch = main?.querySelector('.launch24');
+  if (!main || !roundPanel || !levelPanel || !launch) return;
+  const modeLabel = practiceRun ? L('Practice Mode','연습 모드') : rivals ? labels[1] : labels[0];
+  const time = rivals ? L('90 seconds per round','라운드당 90초') : L('Untimed','시간 제한 없음');
+  const roundCode = roundPanel.querySelector('.inside > p');
+  if (roundCode) roundCode.remove();
+  const difficulty = levelPanel.querySelector('.mint')?.textContent || difficulty21;
+  const summary = L(rounds+' rounds',rounds+'라운드')+' · '+difficulty+' · '+time;
+  for(const control of [...roundPanel.querySelectorAll('button'),...levelPanel.querySelectorAll('button')]) {
+    control.setAttribute('aria-pressed',String(control.classList.contains('mint')));
+  }
+  const configuration = document.createElement('div');
+  configuration.className='prepConfig34';
+  configuration.append(roundPanel,levelPanel);
+  const player = document.createElement('section');
+  player.className='prepAvatar34';
+  player.innerHTML = portrait31(gender)+'<strong>'+esc(modeLabel)+'</strong><small>'+esc(time)+'</small>';
+  const columns = document.createElement('div');
+  columns.className='prepColumns34';
+  columns.append(player,configuration);
+  const footer=document.createElement('div');
+  footer.className='prepLaunch34';
+  const selection=document.createElement('p');
+  selection.textContent=summary;
+  footer.append(selection,launch);
+  const setup = main.closest('.prep24');
+  setup.classList.add('setup34');
+  setup.insertAdjacentHTML('afterbegin',missionHeader34(
+    L(modeLabel+' setup',modeLabel+' 준비'),
+    L('Choose your rounds and difficulty before you start.','라운드와 난이도를 고르고 시작하세요.'),
+    'setupHero34',''));
+  main.append(columns,footer);
+}
+
+const communityEndpoint34 = 'https://bpqjttzzhhsctpbjkmrm.supabase.co/rest/v1/';
+const communityPublicKey34 = 'sb_publishable_3sw-ua1p_734QZlMrZYU3A_oCfGljbQ';
+async function communityRequest34(path, data) {
+  const response = await fetch(communityEndpoint34+path,{
+    method:data?'POST':'GET',
+    headers:{apikey:communityPublicKey34,'Content-Type':'application/json',Prefer:'return=minimal'},
+    body:data?JSON.stringify(data):undefined
+  });
+  if (!response.ok) throw new Error('Request failed ('+response.status+')');
+  return data?null:response.json();
+}
+function bindSubmission34(form, table, payload, success) {
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const button = form.querySelector('button');
+    const status = form.querySelector('[role="status"]');
+    const values = payload(new FormData(form));
+    if (Object.values(values).some(value => !value)) {
+      status.textContent = L('Fill in each field.','내용을 입력해 주세요.');
+      return;
+    }
+    button.disabled = true;
+    try {
+      await communityRequest34(table,values);
+      form.reset();
+      status.textContent = success;
+    } catch {
+      status.textContent = L('Could not send. Try again.','보내지 못했어요. 다시 시도해 주세요.');
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+function developerNote34() {
+  const dialog = showDialog34(L('A note to the developer','개발자에게 한마디'),
+    '<p>'+L('Your note is private. Leave out personal information.','개발팀만 읽을 수 있어요. 개인정보는 적지 마세요.')+'</p>'+
+    '<form class="communityForm34"><label>'+L('Your note','한마디')+'<textarea name="message" required minlength="5" maxlength="300"></textarea></label><button>'+L('Send','보내기')+'</button><p role="status"></p></form>');
+  const form = dialog?.querySelector('.communityForm34');
+  if (form) bindSubmission34(form,'game_developer_notes',values=>({message:values.get('message').trim()}),L('Your note was sent privately.','한마디를 비공개로 보냈어요.'));
+}
+function submitChallenge34() {
+  const dialog = showDialog34(L('Create a challenge','내 문제 출제하기'),
+    '<p>'+L('Your problem becomes public after approval.','검토를 거쳐 승인된 문제만 공개돼요.')+'</p><form class="communityForm34">'+
+    '<label>'+L('Title','문제 제목')+'<input name="title" required minlength="3" maxlength="70"></label>'+
+    '<label>'+L('Situation and task','상황과 할 일')+'<textarea name="scenario" required minlength="40" maxlength="1200"></textarea></label>'+
+    '<label>'+L('Required conditions, separated by commas','꼭 포함할 조건 (쉼표로 구분)')+'<input name="requirements" required minlength="3" maxlength="240"></label>'+
+    '<button>'+L('Submit for review','검토 요청')+'</button><p role="status"></p></form>');
+  const form = dialog?.querySelector('.communityForm34');
+  if (form) bindSubmission34(form,'game_player_challenges',values=>({
+    title:values.get('title').trim(),scenario:values.get('scenario').trim(),requirements:values.get('requirements').trim(),locale:document.documentElement.lang==='ko'?'ko':'en'
+  }),L('Submitted for review.','검토를 요청했어요.'));
+}
+async function playChallenges34() {
+  const dialog = showDialog34(L('Play user challenges','유저 문제 풀기'),'<div class="communityList34" aria-live="polite">'+L('Loading…','불러오는 중…')+'</div>');
+  if (!dialog) return;
+  const list = dialog.querySelector('.communityList34');
+  try {
+    const rows = await communityRequest34('game_player_challenges?select=id,title,scenario,requirements,locale&order=id.desc&limit=30');
+    if (!dialog.open) return;
+    list.replaceChildren();
+    if (!rows.length) {
+      list.textContent = L('No approved challenges yet.','아직 공개된 유저 문제가 없어요.');
+      return;
+    }
+    for (const row of rows) {
+      const button = document.createElement('button');
+      button.textContent = row.title;
+      button.addEventListener('click',()=>openChallenge34(list,row));
+      list.append(button);
+    }
+  } catch {
+    list.textContent = L('Could not load challenges.','문제를 불러오지 못했어요.');
+  }
+}
+function openChallenge34(list, row) {
+  list.innerHTML = '<h3>'+esc(row.title)+'</h3><p>'+esc(row.scenario)+'</p><p>'+L('Requirements','필수 조건')+' · '+esc(row.requirements)+'</p>'+
+    '<form class="communityForm34"><label>'+L('Write the prompt you would send to the AI','AI에게 보낼 프롬프트를 작성하세요')+'<textarea required maxlength="2500"></textarea></label><button>'+L('Check prompt','프롬프트 확인')+'</button><p role="status"></p></form>'+
+    '<button type="button" class="returnChallenge34">'+L('Back to list','문제 목록으로')+'</button>';
+  const form=list.querySelector('form');
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const answerText=form.querySelector('textarea').value.trim();
+    if (!answerText) return;
+    const question=[row.title,row.scenario,row.requirements];
+    const score=scorePrompt(answerText,question);
+    form.querySelector('[role="status"]').textContent=score.score+'/100 · '+feedbackNote31(answerText,question,score);
+  });
+  list.querySelector('.returnChallenge34').addEventListener('click',()=>{
+    const dialog=list.closest('dialog');
+    dialog.close();
+    dialog.remove();
+    playChallenges34();
+  });
+}
+
 const renderBeforeV3 = render;
 render = function() {
   const challengeWasOpen = document.querySelector("#challengeV3")?.open;
@@ -386,7 +573,6 @@ render = function() {
 
     const layout = shell.querySelector('.layout');
     const rightPanels = layout.querySelector('.right');
-    const creatorForm = shell.querySelector('.dailyBox25');
     const modeContent = shell.querySelector('.modeHome28');
     const badges = badges25();
     const achieved = badges.filter(badge => badge[4] >= badge[5]).length;
@@ -397,25 +583,25 @@ render = function() {
     const labels = playLabels[language] || playLabels.English;
     const statText = achieved+' / '+badges.length;
     layout.classList.add('homeGrid');
-    layout.innerHTML = '<aside class="homeProfile"><section class="homePanel"><h2>👤 '+copy[0]+'</h2><div class="profilePortrait">'+portrait31(gender)+'</div>'+titleLabel+'<p class="profilePoints">🪙 '+new Intl.NumberFormat(document.documentElement.lang).format(points)+' P</p>'+btn('👕 '+copy[1],"openWorkshop('dress')",'dressV3')+btn('🛒 '+copy[2],"openWorkshop('shop')")+'</section><section class="homePanel"><h2>🏆 '+copy[3]+'</h2><div class="badgePreview" aria-hidden="true">'+[3,4,5].map(index=>sprite31(rewardSheet,index,'rewardSprite31')).join('')+'</div>'+nextGoal+'<progress aria-label="'+copy[3]+'" max="'+badges.length+'" value="'+achieved+'"></progress>'+btn(copy[3]+' · '+statText,"go('badges')")+'</section></aside><main class="homeMain">'+homeCard(copy[4],copy[5],'🎮','',"launchPlay31('solo')",'playV3')+'<div class="playModes31">'+btn(labels[0],"launchPlay31('solo')",'mint')+btn(labels[1]+' <small>'+labels[2]+'</small>',"launchPlay31('multi')",'purple')+'</div><div class="homeCards">'+homeCard(copy[6],copy[7],'🎯','<span class="cardArt" aria-hidden="true"></span>',"go('practiceV3')",'practiceV3')+homeCard(copy[8],copy[9],'🎓','<span class="cardArt" aria-hidden="true"></span>',"go('academy26')",'learningV3')+homeCard(copy[10],copy[11],'🏆','<span class="cardArt" aria-hidden="true"></span>',"document.querySelector(\'#challengeV3\').open=true;document.querySelector(\'#challengeV3 summary\').focus();",'challengeV3')+'</div><details id="challengeV3"><summary>'+copy[10]+'</summary><p>'+L('Submissions are saved on this device for review.','출제한 문제는 검토용으로 이 기기에 저장됩니다.')+'</p></details><details class="homeExtras"><summary>'+L('Progress and game modes','진행 상황 및 게임 모드')+'</summary><div class="tabs">'+btn(L('Kids','어린이'),"startGame('kids')")+btn(L('Adult Practical','성인 실무'),"startGame('adult')")+btn(L('Conversation Project','대화형 프로젝트'),"go('project27')")+'</div></details></main>';
+    layout.innerHTML = '<aside class="homeProfile"><section class="homePanel"><h2>'+copy[0]+'</h2><div class="profilePortrait">'+portrait31(gender)+'</div>'+titleLabel+'<p class="profilePoints">🪙 '+new Intl.NumberFormat(document.documentElement.lang).format(points)+' P</p>'+btn('👕 '+copy[1],"openWorkshop('dress')",'dressV3')+btn('🛒 '+copy[2],"openWorkshop('shop')")+'</section><section class="homePanel"><h2>🏆 '+copy[3]+'</h2><div class="badgePreview" aria-hidden="true">'+[3,4,5].map(index=>sprite31(rewardSheet,index,'rewardSprite31')).join('')+'</div>'+nextGoal+'<progress aria-label="'+copy[3]+'" max="'+badges.length+'" value="'+achieved+'"></progress>'+btn(copy[3]+' · '+statText,"go('badges')")+'</section></aside><main class="homeMain">'+homeCard(copy[4],copy[5],'🎮','',"launchPlay31('solo')",'playV3')+'<div class="playModes31">'+btn(labels[0],"launchPlay31('solo')",'mint')+btn(labels[1]+' <small>'+L('In development · bots only','개발 중 · 봇 대결만 가능')+'</small>',"launchPlay31('multi')",'purple')+'</div><div class="homeCards">'+homeCard(copy[6],copy[7],'🎯','<span class="cardArt" aria-hidden="true"></span>',"go('practiceV3')",'practiceV3')+homeCard(copy[8],copy[9],'🎓','<span class="cardArt" aria-hidden="true"></span>',"go('academy26')",'learningV3')+homeCard(copy[10],L('Create a challenge, then try a challenge from another player!','나만의 문제를 출제하고,<br>다른 유저의 문제에도 도전해 보세요!'),'🏆','<span class="cardArt" aria-hidden="true"></span>',"document.querySelector(\'#challengeV3\').open=true;document.querySelector(\'#challengeV3 summary\').focus();",'challengeV3')+'</div><details id="challengeV3"><summary>'+copy[10]+'</summary><p>'+L('Submissions are saved on this device for review.','출제한 문제는 검토용으로 이 기기에 저장됩니다.')+'</p></details><details class="homeExtras"><summary>'+L('Progress and game modes','진행 상황 및 게임 모드')+'</summary><div class="tabs">'+btn(L('Kids','어린이'),"startGame('kids')")+btn(L('Adult Practical','성인 실무'),"startGame('adult')")+btn(L('Conversation Project','대화형 프로젝트'),"go('project27')")+'</div></details></main>';
     const challenge = layout.querySelector('#challengeV3');
     challenge.open = Boolean(challengeWasOpen);
-    if (creatorForm?.querySelector('#creator31')) {
-      creatorForm.querySelector('#creator31').setAttribute('aria-label', copy[10]);
-      creatorForm.querySelector('#creatorMsg31').setAttribute('role', 'status');
-      challenge.append(creatorForm);
-    } else {
-      const today = day31().day;
-      const count = extra.creator31.filter(entry => entry.day === today).length;
-      challenge.insertAdjacentHTML('beforeend','<div class="dailyBox25"><textarea id="creator31" maxlength="1500" aria-label="'+copy[10]+'"></textarea><div class="dailyRow27">'+btn(L('Submit question','문제 제출'),'submitCreator31()','yellow')+'<p id="creatorMsg31" role="status">'+count+'/3</p>'+btn(L('My submissions','내 출제 내역'),"go('creator31')")+'</div></div>');
-    }
+    challenge.querySelector('p').remove();
+    challenge.insertAdjacentHTML('beforeend','<div class="challengeActions34">'+btn(L('Play user challenges','유저 문제 풀기'),'playChallenges34()','mint')+btn(L('Create a challenge','내 문제 출제하기'),'submitChallenge34()','purple')+'</div>');
     const oldExtras = layout.querySelector('.homeExtras');
     oldExtras.open = Boolean(extrasWereOpen);
     if (modeContent) oldExtras.append(modeContent);
     if (rightPanels) oldExtras.append(...rightPanels.children);
   }
   if (page === 'practiceV3') {
-    shell.innerHTML = btn(L('Back to Main','메인으로'),"go('home')")+panel(copy[6], '<p>'+copy[13]+'</p><div class="tabs">'+btn(L('Kids','어린이'),"launchPractice31('kids')")+btn(L('Adult Practical','성인 실무'),"launchPractice31('adult')")+btn(L('Conversation Project','대화형 프로젝트'),"go('project27')")+'</div>');
+    shell.classList.add('learningHub34');
+    shell.innerHTML = btn(L('Back to Main','메인으로'),"go('home')")+
+      missionHeader34(copy[6],L('Practice at your pace. Revise your prompt after feedback.','시간 제한 없이 연습하고, 피드백을 받아 프롬프트를 다시 써 보세요.'),'practiceHero34','practiceArt34')+
+      '<div class="practiceChoices34">'+[
+        [L('Kids practice','어린이 연습'),L('Practice with short stories and everyday problems.','짧은 이야기와 일상 상황으로 연습해요.'),"launchPractice31('kids')"],
+        [L('Adult practice','성인 실무 연습'),L('Write prompts for realistic workplace tasks.','실제 업무 상황에 맞는 프롬프트를 써요.'),"launchPractice31('adult')"],
+        [L('Conversation project','대화형 프로젝트'),L('Work through a task over several turns.','여러 번의 대화로 하나의 과제를 발전시켜요.'),"go('project27')"]
+      ].map(([title,description,action])=>'<section><h2>'+title+'</h2><p>'+description+'</p>'+btn(title,action)+'</section>').join('')+'</div>';
   }
   if (page === 'work') {
     const shop = workshopView === 'shop';
@@ -472,6 +658,7 @@ render = function() {
     const solo = shell.querySelector('button[onclick="chooseRivals(0)"]');
     if (solo && mainPlayMode === 'solo') solo.closest('.panel')?.remove();
     if (solo && mainPlayMode === 'multi') solo.remove();
+    prepareSetup34(shell, playLabels[language] || playLabels.English);
   }
   if (page === 'challenge' && feedback) {
     const question = deck[round];
@@ -488,16 +675,24 @@ render = function() {
     const title = shell.querySelector('.bar');
     if (title) title.textContent = copy[8];
   }
+  if (page === 'academy26') {
+    shell.classList.add('learningHub34');
+    shell.querySelector('.panel')?.insertAdjacentHTML('beforebegin',missionHeader34(copy[8],L('Choose a course and work through each prompt skill.','어린이 또는 성인 과정을 골라 프롬프트 작성법을 단계별로 익혀요.'),'academyHero34','academyArt34'));
+  }
   if (page === 'lesson26') {
     const input = shell.querySelector('#lessonInput26');
-    const [topic, situation, goal, requirement] = lessonBrief33();
+    const [topic, situation, goal, requirement] = lesson26 === 0 ? firstLesson34[track26].map(display) : lessonBrief33();
     const exercise = input.closest('.panel');
-    exercise.querySelector('.bar').textContent = lesson26 === 0 ?
-      L('Can AI be wrong?','AI도 틀릴 수 있을까?') : topic;
+    exercise.querySelector('.bar').textContent = topic;
     const oldHint = input.previousElementSibling;
     if (oldHint?.tagName === 'P') oldHint.remove();
     const parts = [[L('Situation','상황'),situation],[L('What to do','할 일'),goal],[L('Required','꼭 포함할 조건'),requirement]];
     input.insertAdjacentHTML('beforebegin','<dl class="lessonBrief33">'+parts.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl><label class="lessonInputLabel33" for="lessonInput26">'+L('Write the prompt you would send to the AI','AI에게 보낼 프롬프트를 작성하세요')+'</label>');
+    if (lesson26 === 0 && attempt26) {
+      const checks = firstLessonRubric34[track26];
+      const feedback = checks.map(([pattern, hint])=>'<li>'+(pattern.test(attempt26.a)?'✓ ':'○ ')+esc(display(hint))+'</li>').join('');
+      exercise.querySelector('button[onclick="submitLesson26()"]').insertAdjacentHTML('afterend','<ul class="lessonChecklist34">'+feedback+'</ul>');
+    }
     input.placeholder = L('Write your prompt here…','여기에 프롬프트를 작성하세요…');
     exercise.querySelector('button[onclick="submitLesson26()"]').textContent = L('Submit prompt','프롬프트 제출');
   }

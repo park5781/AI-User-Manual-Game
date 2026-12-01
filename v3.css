@@ -205,3 +205,49 @@
 .lessonBrief33 dt,.lessonInputLabel33 {font-weight:800;}
 .lessonBrief33 dd {margin:3px 0 0;line-height:1.5;}
 .lessonInputLabel33 {display:block;margin-bottom:6px;}
+
+.missionHeader34 {display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0 16px;padding:18px 22px;border:4px solid #fff;border-radius:22px;background:#c5eaff;box-shadow:0 4px #2f78be55;color:#193363;}
+.missionHeader34 h1 {margin:0;font-size:clamp(23px,4vw,39px);}
+.missionHeader34 p {margin:5px 0 0;line-height:1.45;}
+.missionHeader34 .homeCards {display:block;}
+.missionHeader34 .cardArt {width:clamp(64px,11vw,110px);}
+.missionHeader34 .academyArt34 {background-position:50% 50%;}
+.setupHero34 .homeCards {display:none;}
+.practiceHero34 {background:#caf5df;}
+.academyHero34 {background:#e6d8ff;}
+#app .learningHub34 {max-width:1140px;}
+.practiceChoices34 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.practiceChoices34 section,.prepAvatar34,.prepLaunch34 {border:4px solid #fff;background:#f1f9ff;border-radius:18px;padding:14px;box-shadow:0 4px #2f78be44;}
+.practiceChoices34 section {display:flex;flex-direction:column;align-items:flex-start;}
+.practiceChoices34 section h2 {font-size:1.16rem;margin:0;}
+.practiceChoices34 section p {flex:1;line-height:1.5;}
+#app .shell .setup34 {display:block;max-width:1000px;margin:8px auto 25px;}
+#app .setup34 > aside {display:none;}
+.prepColumns34 {display:grid;grid-template-columns:minmax(130px,.5fr) minmax(0,1.6fr);gap:12px;align-items:start;}
+.prepAvatar34 {text-align:center;background:#d8effd;}
+.prepAvatar34 small {display:block;margin-top:5px;}
+.prepLaunch34 {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;}
+.prepLaunch34 p {margin:0;}
+.prepLaunch34 button.launch24 {width:auto;min-width:190px;min-height:46px;font-size:1.14rem;}
+.prepConfig34 .inside {padding-block:10px;}
+.prepConfig34 .inside p {margin:7px 0 0;}
+.challengeActions34 {display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;}
+.dialog34 {box-sizing:border-box;width:min(540px,calc(100% - 24px));max-height:calc(100% - 28px);color:#193363;background:#edf8ff;border:4px solid white;border-radius:22px;padding:18px;box-shadow:0 10px 36px #09254e66;}
+.dialog34::backdrop {background:#12254980;}
+.dialog34 h2 {display:flex;align-items:center;margin:0;gap:8px;}
+.dialog34 .robot31 {width:64px;}
+.guideSteps34 {padding-inline-start:25px;line-height:1.5;}
+.guideSteps34 li {padding:9px;background:#dcefff;border-radius:9px;margin:7px 0;}
+.communityForm34 {display:grid;gap:9px;margin:12px 0;}
+.communityForm34 button {justify-self:start;}
+.communityForm34 input,.communityForm34 textarea {box-sizing:border-box;display:block;width:100%;margin-top:5px;padding:8px;color:#193363;background:#fff;border:1px solid #86a9d0;border-radius:8px;font:inherit;}
+.communityForm34 textarea {min-height:95px;}
+.communityForm34 [role=status] {margin:0;}
+.communityList34 {display:grid;gap:7px;margin:12px 0;}
+@media(max-width:680px) {
+  .practiceChoices34 {grid-template-columns:1fr;}
+  .prepColumns34 {grid-template-columns:1fr;}
+  .prepAvatar34 {display:flex;align-items:center;justify-content:center;gap:8px;padding:5px;}
+  .prepAvatar34 .portrait31 {width:58px;margin:0;}
+  .prepLaunch34 {flex-direction:column;align-items:stretch;text-align:center;}
+}
