@@ -86,3 +86,56 @@
 @media (max-width: 450px) {
   .homeCards .cardArt {width: 62px;}
 }
+
+/* Compact home layout with dedicated, non-overlapping advertising slots. */
+#app .homeV3 {padding-top: 8px;}
+.homeV3 .head {gap: 5px; margin-bottom: 12px;}
+.homeBrand {gap: 4px;}
+.homeBrand p {margin-top: 4px; padding-block: 3px;}
+.homeV3 .homeGrid,.homeV3 .homeMain,.homeV3 .homeProfile {gap: 9px;}
+.homeV3 .homePanel {padding: 8px;}
+.homeV3 button.playV3 {min-height: clamp(135px,17vw,255px);}
+.homeV3 button.homeCard:not(.playV3) {min-height: clamp(142px,14vw,222px); gap: 4px; padding-block: 9px;}
+.homeCards .cardArt {width: clamp(66px,8vw,116px);}
+.playModes31 {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px;}
+.playModes31 button {padding: 7px 9px; line-height: 1.2;}
+.playModes31 small {display: inline-block; font-size: .73em; margin-inline-start: .2em;}
+#app .reserved32 > .rail24 {height: clamp(665px,84vh,820px); place-content: normal;}
+#app .reserved32 > .rail24 img {display: block; width: 100%; height: 100%; object-fit: fill;}
+#app .fixedAd251 img {width: min(670px,96vw); object-fit: fill;}
+
+.sprite31 {display: inline-block; width: 100%; aspect-ratio: 1; background: var(--sprite) var(--column) var(--row) / 300% 200% no-repeat; flex: none;}
+.robot31,.character31 {background-size: 300% 100%;}
+.robot31 {width: clamp(48px,8vw,96px); max-width: 19%;}
+.profilePortrait,.stage31 {
+  background: #a3e5f5 url("v3-landscape.jpg") right bottom / max(100%,560px) auto no-repeat;
+}
+.portrait31 {position: relative; width: min(100%,155px); aspect-ratio: 1; margin-inline: auto; isolation: isolate;}
+.portrait31::before {content:""; position:absolute; inset:auto 23% 6% 23%; height: 8%; background: #18302e44; border-radius:50%;}
+.portrait31 .character31 {position:absolute; inset:0;}
+.portrait31 .wear24,.portrait31 .gearLayer31 {position:absolute; transform:translate(-50%,-50%); pointer-events:none;}
+.stage31 .portrait31 {width: min(100%,235px);}
+.profileTitle31,.goal31 {color: #273761; text-align:center; margin: 4px 0; line-height: 1.3; font-size: .87rem;}
+.profileTitle31 {background:#e4dcff; border-radius: 18px; padding: 3px 8px;}
+.badgePreview {display:flex; justify-content:center; margin: 0;}
+.rewardSprite31 {width: 42px; vertical-align: middle;}
+.badgeIcon31 {display: block; width: 80px; margin: auto;}
+.gearOptions31,.titles31 {display:grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 8px;}
+.gearOptions31 {margin-bottom: 9px;}
+.gearOptions31 button {min-height: 70px; font-size: .84rem; padding: 5px;}
+.titles31 {grid-template-columns: repeat(auto-fit,minmax(185px,1fr));}
+.title31 {display:flex; gap: 8px; align-items:flex-start; padding: 8px; border-radius:10px; background:#183970;}
+.title31 small {display:block; margin-block:4px;}
+.title31 button {padding: 4px 8px; font-size: .78rem;}
+.feedbackNote31 {margin-block:12px;}
+#revision31 textarea {display:block; min-height:110px; margin-bottom:10px;}
+#app button:disabled {opacity:.48; cursor: not-allowed;}
+@media (max-width:760px) {
+  .homeBrand p {font-size: 12px;}
+  .homeV3 .homeMain {gap: 7px;}
+  .homeCards .cardArt {width: 64px;}
+}
+@media (max-width:450px) {
+  .homeV3 button.homeCard:not(.playV3) {min-height: 80px; padding-block: 6px;}
+  .homeCards .cardArt {width: 58px;}
+}

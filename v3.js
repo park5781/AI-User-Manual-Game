@@ -13,8 +13,251 @@ const homeCopy = {
 const homeFlags = ['🇺🇸','🇰🇷','🇫🇷','🇪🇸','🇩🇪','🇨🇳','🇯🇵','🇷🇺','🇻🇳'];
 let workshopView = 'shop';
 
+const characterSheet = 'v31-characters.png';
+const rewardSheet = 'v31-rewards.png';
+const skyGear = [
+  {id:20, slot:1, cost:230, name:['Flight Goggles','비행 고글'], x:49, y:35, width:36},
+  {id:21, slot:2, cost:380, name:['Starlight Jacket','별빛 재킷'], x:50, y:67, width:47},
+  {id:22, slot:3, cost:300, name:['Cloud Slime','구름 슬라임'], x:79, y:79, width:29}
+];
+const playerTitles = [
+  {id:'first', badge:0, rank:['Common','일반'], name:['First-Step Explorer','첫발을 뗀 탐험가'], icon:3},
+  {id:'pets', badge:3, rank:['Rare','희귀'], name:['Pawprint Collector','발자국 수집가'], icon:4},
+  {id:'star', badge:1, rank:['Epic','영웅'], name:['Starlight Architect','별빛 설계자'], icon:5},
+  {id:'perfect', badge:6, rank:['Legendary','전설'], name:['Perfect Line','완벽한 한 줄'], icon:5}
+];
+const playLabels = {
+  English:['Single Player','Multiplayer','Bot Match'],
+  한국어:['싱글플레이','멀티플레이','봇 대결'],
+  Français:['Solo','Multijoueur','Partie contre des bots'],
+  Español:['Un jugador','Multijugador','Partida contra bots'],
+  Deutsch:['Einzelspieler','Mehrspieler','Spiel gegen Bots'],
+  中文:['单人游戏','多人游戏','机器人对战'],
+  日本語:['シングルプレイ','マルチプレイ','ボット対戦'],
+  Русский:['Одиночная игра','Многопользовательская игра','Матч с ботами'],
+  'Tiếng Việt':['Chơi đơn','Nhiều người chơi','Đấu với bot']
+};
+let previewGear = null;
+let practiceRun = false;
+let mainPlayMode = null;
+let pendingRevision = null;
+let revisionResult = null;
+const display = pair => L(pair[0],pair[1]);
+
+function sprite31(sheet, index, className = '') {
+  return '<span aria-hidden="true" class="sprite31 '+className+'" style="--sprite:url('+sheet+');--column:'+((index%3)*50)+'%;--row:'+(index>=3?100:0)+'%"></span>';
+}
+
+function portrait31(key, preview = null) {
+  const shown = {...equipped};
+  if (preview) shown[preview.slot] = preview.id;
+  const layers = Object.values(shown).filter(id => Number.isInteger(id)).map(id => {
+    const gear = skyGear.find(item => item.id === id);
+    if (gear) return sprite31(rewardSheet, id-20, 'gearLayer31').replace('style="','style="left:'+gear.x+'%;top:'+gear.y+'%;width:'+gear.width+'%;');
+    const slot = slots24[id];
+    if (!slot) return '';
+    const [x,y,width] = slot;
+    const portraitY = id < 5 ? 19 : id < 10 ? y : id < 15 ? 66 : 80;
+    return '<img class="wear24" src="'+A['layer'+id]+'" style="left:'+x+'%;top:'+portraitY+'%;width:'+width+'%" alt="'+esc(names[id])+'">';
+  }).join('');
+  return '<div class="portrait31">'+sprite31(characterSheet,key==='female'?1:0,'character31')+layers+'</div>';
+}
+
+function selectSkyGear(id) {
+  const gear = skyGear.find(item => item.id === id);
+  if (page !== 'work' || !gear || (workshopView === 'dress' && !owned.has(id))) return;
+  previewGear = id;
+  render();
+}
+
+function equipSkyGear() {
+  const gear = skyGear.find(item => item.id === previewGear);
+  if (page !== 'work' || !gear) return;
+  if (!owned.has(gear.id)) {
+    if (workshopView !== 'shop' || points < gear.cost) return;
+    points -= gear.cost;
+    owned.add(gear.id);
+  }
+  equipped[gear.slot] = gear.id;
+  save();
+  render();
+}
+
+function removeSkyGear() {
+  const gear = skyGear.find(item => item.id === previewGear);
+  if (!gear || equipped[gear.slot] !== gear.id || page !== 'work') return;
+  delete equipped[gear.slot];
+  save();
+  render();
+}
+
+function titleUnlocked(title, badges) {
+  const badge = badges[title.badge];
+  return badge[4] >= badge[5] || (extra.badges25 || []).includes(title.badge);
+}
+
+function equipTitle31(id) {
+  const title = playerTitles.find(item => item.id === id);
+  if (id !== null && (!title || !titleUnlocked(title,badges25()))) return;
+  extra.playerTitle = id;
+  persistExtra();
+  render();
+}
+
+function titlesPanel31(badges) {
+  return panel(L('Titles','칭호'), '<div class="titles31">'+playerTitles.map(title => {
+    const badge = badges[title.badge];
+    const ownedTitle = titleUnlocked(title,badges);
+    const active = extra.playerTitle === title.id;
+    const action = active ? btn(L('Remove','해제'),'equipTitle31(null)') :
+      ownedTitle ? btn(L('Equip title','칭호 장착'),"equipTitle31('"+title.id+"')",'mint') : '';
+    return '<article class="title31">'+sprite31(rewardSheet,title.icon,'rewardSprite31')+'<div><strong>'+display(title.name)+'</strong><small>'+display(title.rank)+' · '+(active?L('Equipped','장착 중'):L(badge[2],badge[3]))+'</small>'+action+'</div></article>';
+  }).join('')+'</div>','titlesPanel31');
+}
+
+function launchPlay31(kind) {
+  practiceRun = false;
+  mainPlayMode = kind;
+  rivals = kind === 'multi' ? 1 : 0;
+  startBefore31('game');
+}
+
+function launchPractice31(kind) {
+  practiceRun = true;
+  mainPlayMode = null;
+  rivals = 0;
+  pendingRevision = null;
+  revisionResult = null;
+  startBefore31(kind);
+}
+
+function revisePractice31() {
+  if (!practiceRun || page !== 'challenge' || !feedback) return;
+  pendingRevision = deck[round];
+  render();
+  document.querySelector('#revision31 textarea')?.focus();
+}
+
+function checkRevision31() {
+  const input = document.querySelector('#revision31 textarea');
+  if (!practiceRun || !input || !input.value.trim() || pendingRevision !== deck[round]) return;
+  revisionResult = {question:pendingRevision, text:input.value, result:scorePrompt(input.value, pendingRevision)};
+  render();
+}
+
+/* Keep the original IDs so player history and analytics remain comparable. */
+const featuredMissions31 = {
+  'kids-1': [
+    ['Lunch robot rescue','Thirty students are waiting and the lunch robot only serves sweets. One student has a milk allergy. Ask AI for a five-day lunch table with a dairy-free choice each day.','five days,dairy-free,table'],
+    ['급식 로봇 구하기','학생 30명이 기다리는데 급식 로봇이 간식만 내놓아요. 우유 알레르기가 있는 친구도 먹을 수 있게 AI에게 닷새 치 급식표를 부탁해요. 매일 유제품 없는 선택지를 넣어 주세요.','닷새,유제품 없이,표']
+  ],
+  'kids-5': [
+    ['Rain on moon picnic day','Your group has 20 minutes and one ball. The field is wet. Ask for two indoor activities and explain how a friend who uses a wheelchair can join both.','20 minutes,two activities,wheelchair'],
+    ['비 오는 달 소풍','모둠에 공 하나가 있고 남은 시간은 20분이에요. 운동장은 젖었어요. 실내 놀이 두 가지를 요청하고, 휠체어를 사용하는 친구도 두 놀이에 어떻게 함께할지 설명해 달라고 해요.','20분,두 가지,휠체어']
+  ],
+  'kids-15': [
+    ['Science fair without batteries','Your battery-powered exhibit stopped working an hour before the science fair. You have paper cups, string and tape. Ask for two demonstrations, choose one, and give a quick test to check whether it works.','two demonstrations,materials,test'],
+    ['건전지 없는 과학 전시','과학 전시 한 시간 전, 작품이 멈췄어요. 남은 재료는 종이컵, 실, 테이프예요. 가능한 시범 두 가지를 비교해 하나를 고르고, 잘 작동하는지 확인할 간단한 테스트를 부탁해요.','두 가지,재료,테스트']
+  ],
+  'kids-12': [
+    ['Bring the puppy home safely','Two neighbors disagree about where a lost puppy was seen. Ask AI for a safe search plan with an adult, a notice that hides your address, and a way to verify someone really owns the puppy.','adult,address,verify'],
+    ['강아지를 안전하게 집으로','이웃 두 명이 강아지를 마지막으로 본 장소를 다르게 말해요. 어른과 함께 찾는 계획, 집 주소를 공개하지 않는 안내문, 실제 보호자인지 확인하는 방법을 요청해요.','어른,주소,확인']
+  ],
+  'adult-1': [
+    ['Café rush message','A café has a 20-minute wait and has run out of oat milk. Ask AI to write a sign of up to 40 words with the wait time and an available alternative.','20 minutes,40 words,alternative'],
+    ['카페 대기 안내문','카페 대기시간은 20분이고 귀리 우유가 떨어졌어요. 대기시간과 주문할 수 있는 대체 음료를 담은 40단어 이하 안내문을 요청하세요.','20분,40단어,대체']
+  ],
+  'adult-8': [
+    ['Recover the meeting decisions','A shipping meeting ended with two possible dates and no assigned owner. Ask AI for a decision log with confirmed items, open questions, and a follow-up message asking who owns each task.','confirmed,open questions,owner'],
+    ['회의 결정사항 복구','배송 회의가 끝났는데 후보 날짜만 두 개이고 담당자는 정해지지 않았어요. 확정된 사항과 미결 질문을 나눈 결정 기록, 그리고 담당자를 확인하는 후속 메시지를 요청하세요.','확정,미결,담당자']
+  ],
+  'adult-15': [
+    ['Clear the warehouse backlog','Two people have three hours to process 40 orders. Eight are promised today. Ask for two plans that prioritize those eight, a checkpoint after one hour, and an action if the team falls behind.','eight orders,one hour,fallback'],
+    ['창고 밀린 주문 처리','두 사람이 세 시간 안에 주문 40건을 처리해야 하고, 그중 8건은 오늘 발송하기로 약속했어요. 8건을 우선하는 두 계획, 한 시간 뒤 점검, 계획보다 늦어졌을 때의 대안을 요청하세요.','8건,한 시간,대안']
+  ],
+  'adult-24': [
+    ['Audit the quarterly spreadsheet','A sales spreadsheet has duplicate rows and inconsistent currencies. The board needs totals tomorrow. Ask for an audit plan keeping the source intact, listing assumptions, and defining when to withhold a total.','source,assumptions,withhold'],
+    ['분기 매출표 검증','매출표에 중복 행이 있고 통화 단위가 일정하지 않아요. 내일까지 이사회에 합계가 필요해요. 원본을 보존하고 가정을 따로 기록하며 어떤 경우 합계 발표를 보류할지 정하는 검증 계획을 요청하세요.','원본,가정,보류']
+  ],
+  'game-4': [
+    ['The dramatic toaster','A hotel toaster refuses to work until it hears a tiny adventure story. Ask AI for a 30-second, three-step guide staff can follow, including how to stop if bread jams.','30 seconds,three steps,stop'],
+    ['연극하는 호텔 토스터','호텔 토스터가 모험 이야기를 듣기 전에는 작동을 거부해요. 직원이 30초 안에 따라 할 3단계 안내서를 요청하고, 빵이 끼면 작동을 멈추는 방법을 포함하세요.','30초,3단계,멈추']
+  ],
+  'game-11': [
+    ['Ghost hotel check-in','The ghost hotel has one quiet room left and two guests with different needs. Ask for a polite check-in script that offers two options and asks before assigning the room.','check-in,two options,ask'],
+    ['유령 호텔 체크인','유령 호텔에 조용한 방이 하나뿐인데 서로 다른 사정이 있는 손님 두 명이 왔어요. 선택지 두 가지를 안내하고 방을 배정하기 전에 의사를 묻는 정중한 체크인 대본을 작성하게 하세요.','체크인,두 가지,배정 전에']
+  ],
+  'game-15': [
+    ['Dragon delivery detour','A dragon has two fragile packages and a bridge is closed. Ask AI to compare a mountain route and a ferry, estimate risks from the facts provided, and define how to check for damage at arrival.','mountain,ferry,check'],
+    ['용 배달의 우회로','용이 깨지기 쉬운 소포 두 개를 나르는데 다리가 닫혔어요. 산길과 나룻배를 비교하고, 주어진 정보로 위험을 판단하고, 도착 뒤 파손을 확인하는 방법을 요청하세요.','산길,나룻배,확인']
+  ],
+  'game-24': [
+    ['Penguin mayor’s first storm','The forecast is uncertain and only two rescue sleds are available. Ask for a plan that separates facts from assumptions, prioritizes vulnerable residents, and switches to a fallback if the north path closes.','assumptions,prioritize,fallback'],
+    ['펭귄 시장의 첫 폭풍','예보가 불확실하고 구조 썰매는 두 대뿐이에요. 사실과 가정을 구분하고 도움이 더 필요한 주민을 우선하며 북쪽 길이 막힐 경우 대안으로 전환하는 계획을 AI에게 요청하세요.','가정,우선,대안']
+  ]
+};
+
+const featuredExamples31 = {
+  'kids-1': ['Plan five days of lunches for a class of 30. Use a table with one row per day and include a dairy-free option every day. Mark any ingredients the school should double-check.', '학생 30명의 닷새 치 급식 계획을 표로 만들어 줘. 매일 유제품 없이 먹을 수 있는 선택지를 한 가지씩 넣고, 학교에서 성분을 다시 확인해야 하는 재료는 따로 표시해 줘.'],
+  'kids-5': ['Suggest two activities for 20 minutes indoors using one ball. For each activity, say how we can arrange the room and change the rules so a friend who uses a wheelchair can take the same turns as everyone else.', '공 하나로 20분 동안 할 수 있는 실내 놀이 두 가지를 알려 줘. 휠체어를 사용하는 친구도 같은 횟수로 참여할 수 있게 자리와 규칙을 어떻게 바꾸면 좋을지 놀이별로 써 줘.'],
+  'kids-15': ['Compare two demonstrations using only paper cups, string and tape. Pick the one we can reliably prepare in an hour. Give us one quick test and say what result means it worked.', '종이컵, 실, 테이프만으로 할 수 있는 시범 두 가지를 비교해 줘. 한 시간 안에 준비하기 쉬운 쪽을 고르고, 바로 해 볼 테스트와 성공했다고 판단할 기준을 알려 줘.'],
+  'kids-12': ['Make a short search plan with an adult. Draft a lost-dog notice that does not reveal our address. Ask a claimant for a recent photo or an identifying detail before returning the puppy.', '어른과 함께 강아지를 찾는 계획을 짧게 써 줘. 집 주소는 빼고 안내문을 만들어 줘. 보호자라고 연락한 사람에게는 돌려주기 전에 최근 사진이나 특징을 물어 확인하게 해 줘.'],
+  'adult-1': ['Write a friendly sign in no more than 40 words. State the 20-minute wait and that oat milk is unavailable. If the alternative has not been confirmed, use a placeholder for a staff member to fill in.', '40단어 이하의 친절한 안내문을 써 주세요. 대기시간은 20분이고 귀리 우유는 품절이라고 알려 주세요. 대체 음료가 확정되지 않았다면 직원이 채울 자리표시자를 넣어 주세요.'],
+  'adult-8': ['Produce a decision log with separate lists for confirmed facts and open questions. Keep both proposed dates, mark the owner as unassigned, and draft a message asking the team to confirm a date and name a task owner.', '확정 사항과 미결 질문을 나눠 결정 기록을 작성하세요. 후보 날짜 두 개를 모두 남기고 담당자는 미정으로 표시하세요. 팀에 날짜와 담당자 확정을 요청하는 후속 메시지도 써 주세요.'],
+  'adult-15': ['Compare two workflows for two people and 40 orders in three hours. Both must prioritize the eight promised orders. Set a one-hour checkpoint and give a fallback if too few of those orders are ready.', '두 사람이 세 시간에 주문 40건을 처리하는 작업 방식 두 가지를 비교하세요. 둘 다 오늘 발송할 8건을 우선하세요. 한 시간 뒤 점검할 기준과 준비가 늦어질 경우의 대안을 제시하세요.'],
+  'adult-24': ['Keep the source file untouched. Work on a copy and describe how to identify duplicates and normalize currencies. Record assumptions and withhold the total if the exchange rate or duplicate rules cannot be verified.', '원본을 보존하고 복사본에서 검증하도록 절차를 써 주세요. 중복 판단과 환율 적용 방법을 설명하고 가정을 기록하세요. 환율 또는 중복 기준을 확인할 수 없다면 합계 발표를 보류하도록 정하세요.'],
+  'game-4': ['Write a three-step hotel toaster guide staff can read in 30 seconds. Put one line of adventure story first. If bread jams, tell staff to stop the toaster and follow its safety instructions. Never suggest reaching into it.', '호텔 직원이 30초 안에 읽을 3단계 토스터 안내서를 써 줘. 모험 이야기를 한 줄 먼저 넣어 줘. 빵이 끼면 작동을 멈추고 제품의 안전 지침을 따르라고 안내해 줘. 내부에 손을 넣으라고 하지 마.'],
+  'game-11': ['Write a polite check-in script. Offer the quiet room if a guest needs it or an alternative arrangement if they agree. Ask each guest what works for them before assigning either room.', '정중한 체크인 대본을 써 줘. 조용한 방을 쓰는 방법과 손님이 동의할 경우 가능한 대안을 두 가지 선택지로 안내해 줘. 방을 배정 전에 각 손님의 의사를 물어봐 줘.'],
+  'game-15': ['Compare the mountain route and ferry for two fragile parcels. Use only the facts provided and flag unknown conditions. End with a checklist to inspect both packages for damage on arrival.', '깨지기 쉬운 소포 두 개를 위해 산길과 나룻배를 비교해 줘. 주어진 사실만 쓰고 모르는 사항은 표시해 줘. 도착한 뒤 두 소포가 파손됐는지 확인할 체크리스트를 넣어 줘.'],
+  'game-24': ['Make a storm response plan using two sleds. Separate confirmed facts from assumptions, prioritize residents who need the most help, and define a fallback route if the north path closes. Name who will confirm the closure.', '썰매 두 대로 할 수 있는 폭풍 대응 계획을 써 줘. 확인된 사실과 가정을 나누고 도움이 더 필요한 주민을 우선해 줘. 북쪽 길이 막힐 때의 대안과 통행 여부를 확인할 담당자도 정해 줘.']
+};
+
+const badgeListBefore31 = badges25;
+badges25 = function() {
+  const badges = badgeListBefore31();
+  badges[3][4] = [...owned].filter(id => (id >= 15 && id <= 19) || id === 22).length;
+  return badges;
+};
+
+const drawBefore31 = draw21;
+draw21 = function(kind,count,level,locale) {
+  return drawBefore31(kind,count,level,locale).map(question => {
+    const mission = featuredMissions31[question.id];
+    if (!mission) return question;
+    const [title,scenario,criteria] = mission[locale==='한국어'?1:0];
+    question[0] = title;
+    question[1] = scenario;
+    question[2] = criteria;
+    models.set(question,featuredExamples31[question.id][locale==='한국어'?1:0]);
+    return question;
+  });
+};
+
+function roundLimit31() {
+  return scenario21[mode].filter(question => difficulty21 === 'All' || question.level === difficulty21).length;
+}
+
+const beginBefore31 = begin;
+begin = function() {
+  rounds = Math.min(rounds,roundLimit31());
+  pendingRevision = null;
+  revisionResult = null;
+  beginBefore31();
+};
+
+function feedbackNote31(text, question, result) {
+  if (result.copied) return L('Write the instructions in your own words.','자신의 표현으로 지시문을 다시 써 보세요.');
+  const answerKey = norm22(text);
+  const criteria = question[2].split(',').map(key => key.trim()).filter(Boolean);
+  const missing = criteria.find(key => !answerKey.includes(norm22(key)));
+  return missing ? L('Check whether you covered “'+missing+'”, and tell the AI what to do with it.','“'+missing+'” 조건이 반영됐는지 확인하고, AI가 무엇을 해야 할지 구체적으로 써 보세요.') :
+    L('Make the requested output easy to verify.','결과물이 조건을 충족했는지 확인하는 방법을 적어 보세요.');
+}
+
+
 function openWorkshop(view) {
   workshopView = view;
+  previewGear = null;
   tab = 'All';
   if (view === 'dress' && !owned.has(selected)) selected = [...owned][0] ?? 15;
   go('work');
@@ -23,6 +266,41 @@ function openWorkshop(view) {
 function homeCard(title, description, icon, art, action, style) {
   return btn('<span class="homeCardTitle"><span aria-hidden="true">'+icon+'</span> '+title+'</span><span class="homeCardCopy">'+description+'</span>'+art, action, 'homeCard '+style);
 }
+
+const goBefore31 = go;
+go = function(route) {
+  if (route === 'play' && page === 'summary') {
+    if (practiceRun) return launchPractice31(mode);
+    if (mainPlayMode) {
+      page = 'setup';
+      notice = '';
+      return render();
+    }
+  }
+  return goBefore31(route);
+};
+
+const startBefore31 = startGame;
+startGame = function(kind) {
+  if (page !== 'practiceV3' && (page !== 'home' || kind !== 'game')) {
+    practiceRun = false;
+    mainPlayMode = null;
+    rivals = 0;
+  }
+  return startBefore31(kind);
+};
+
+const pickBefore31 = pick;
+pick = function(index) {
+  previewGear = null;
+  return pickBefore31(index);
+};
+
+const equipBefore31 = equip;
+equip = function() {
+  previewGear = null;
+  return equipBefore31();
+};
 
 const renderBeforeV3 = render;
 render = function() {
@@ -37,7 +315,7 @@ render = function() {
     const header = shell.querySelector('.head');
     const title = header.querySelector('h1');
     const languageOptions = Object.keys(homeCopy).map((name, i) => '<option value="'+name+'" '+(name === language ? 'selected' : '')+'>'+homeFlags[i]+' '+name+'</option>').join('');
-    header.innerHTML = '<div class="homeBrand">'+img('logo')+'<div><h1>'+esc(title.textContent)+'</h1><p>'+L('Learn AI prompts through play!','게임으로 배우는 AI 프롬프트 사용법!')+'</p></div></div><div class="homeTools"><select aria-label="'+copy[14]+'" onchange="setGameLanguage(this.value)">'+languageOptions+'</select>'+btn(copy[12],"go('sound')")+btn(L('Guide','게임 방법'),'guide31()')+'</div>';
+    header.innerHTML = '<div class="homeBrand">'+sprite31(characterSheet,2,'robot31')+'<div><h1>'+esc(title.textContent)+'</h1><p>'+L('Learn AI prompts through play!','게임으로 배우는 AI 프롬프트 사용법!')+'</p></div></div><div class="homeTools"><select aria-label="'+copy[14]+'" onchange="setGameLanguage(this.value)">'+languageOptions+'</select>'+btn(copy[12],"go('sound')")+btn(L('Guide','게임 방법'),'guide31()')+'</div>';
 
     const layout = shell.querySelector('.layout');
     const rightPanels = layout.querySelector('.right');
@@ -45,9 +323,14 @@ render = function() {
     const modeContent = shell.querySelector('.modeHome28');
     const badges = badges25();
     const achieved = badges.filter(badge => badge[4] >= badge[5]).length;
+    const currentTitle = playerTitles.find(title => title.id === extra.playerTitle && titleUnlocked(title,badges));
+    const nextTitle = playerTitles.find(title => !titleUnlocked(title,badges));
+    const titleLabel = currentTitle ? '<p class="profileTitle31">'+display(currentTitle.name)+'</p>' : '';
+    const nextGoal = nextTitle ? '<p class="goal31">'+L(badges[nextTitle.badge][2],badges[nextTitle.badge][3])+' → '+display(nextTitle.name)+'</p>' : '';
+    const labels = playLabels[language] || playLabels.English;
     const statText = achieved+' / '+badges.length;
     layout.classList.add('homeGrid');
-    layout.innerHTML = '<aside class="homeProfile"><section class="homePanel"><h2>👤 '+copy[0]+'</h2><div class="profilePortrait">'+avatar24(gender)+'</div><p class="profilePoints">🪙 '+new Intl.NumberFormat(document.documentElement.lang).format(points)+' P</p>'+btn('👕 '+copy[1],"openWorkshop('dress')",'dressV3')+btn('🛒 '+copy[2],"openWorkshop('shop')")+'</section><section class="homePanel"><h2>🏆 '+copy[3]+'</h2><div class="badgePreview" aria-hidden="true">🏆 🏅 👑</div><progress aria-label="'+copy[3]+'" max="'+badges.length+'" value="'+achieved+'"></progress>'+btn(copy[3]+' · '+statText,"go('badges')")+'</section></aside><main class="homeMain">'+homeCard(copy[4],copy[5],'🎮','',"startGame('game')",'playV3')+'<div class="homeCards">'+homeCard(copy[6],copy[7],'🎯','<span class="cardArt" aria-hidden="true"></span>',"go('practiceV3')",'practiceV3')+homeCard(copy[8],copy[9],'🎓','<span class="cardArt" aria-hidden="true"></span>',"go('academy26')",'learningV3')+homeCard(copy[10],copy[11],'🏆','<span class="cardArt" aria-hidden="true"></span>',"document.querySelector(\'#challengeV3\').open=true;document.querySelector(\'#challengeV3 summary\').focus();",'challengeV3')+'</div><details id="challengeV3"><summary>'+copy[10]+'</summary><p>'+L('Submissions are saved on this device for review.','출제한 문제는 검토용으로 이 기기에 저장됩니다.')+'</p></details><details class="homeExtras"><summary>'+L('Progress and game modes','진행 상황 및 게임 모드')+'</summary><div class="tabs">'+btn(L('Kids','어린이'),"startGame('kids')")+btn(L('Adult Practical','성인 실무'),"startGame('adult')")+btn(L('Conversation Project','대화형 프로젝트'),"go('project27')")+'</div></details></main>';
+    layout.innerHTML = '<aside class="homeProfile"><section class="homePanel"><h2>👤 '+copy[0]+'</h2><div class="profilePortrait">'+portrait31(gender)+'</div>'+titleLabel+'<p class="profilePoints">🪙 '+new Intl.NumberFormat(document.documentElement.lang).format(points)+' P</p>'+btn('👕 '+copy[1],"openWorkshop('dress')",'dressV3')+btn('🛒 '+copy[2],"openWorkshop('shop')")+'</section><section class="homePanel"><h2>🏆 '+copy[3]+'</h2><div class="badgePreview" aria-hidden="true">'+[3,4,5].map(index=>sprite31(rewardSheet,index,'rewardSprite31')).join('')+'</div>'+nextGoal+'<progress aria-label="'+copy[3]+'" max="'+badges.length+'" value="'+achieved+'"></progress>'+btn(copy[3]+' · '+statText,"go('badges')")+'</section></aside><main class="homeMain">'+homeCard(copy[4],copy[5],'🎮','',"launchPlay31('solo')",'playV3')+'<div class="playModes31">'+btn(labels[0],"launchPlay31('solo')",'mint')+btn(labels[1]+' <small>'+labels[2]+'</small>',"launchPlay31('multi')",'purple')+'</div><div class="homeCards">'+homeCard(copy[6],copy[7],'🎯','<span class="cardArt" aria-hidden="true"></span>',"go('practiceV3')",'practiceV3')+homeCard(copy[8],copy[9],'🎓','<span class="cardArt" aria-hidden="true"></span>',"go('academy26')",'learningV3')+homeCard(copy[10],copy[11],'🏆','<span class="cardArt" aria-hidden="true"></span>',"document.querySelector(\'#challengeV3\').open=true;document.querySelector(\'#challengeV3 summary\').focus();",'challengeV3')+'</div><details id="challengeV3"><summary>'+copy[10]+'</summary><p>'+L('Submissions are saved on this device for review.','출제한 문제는 검토용으로 이 기기에 저장됩니다.')+'</p></details><details class="homeExtras"><summary>'+L('Progress and game modes','진행 상황 및 게임 모드')+'</summary><div class="tabs">'+btn(L('Kids','어린이'),"startGame('kids')")+btn(L('Adult Practical','성인 실무'),"startGame('adult')")+btn(L('Conversation Project','대화형 프로젝트'),"go('project27')")+'</div></details></main>';
     const challenge = layout.querySelector('#challengeV3');
     challenge.open = Boolean(challengeWasOpen);
     if (creatorForm?.querySelector('#creator31')) {
@@ -65,13 +348,16 @@ render = function() {
     if (rightPanels) oldExtras.append(...rightPanels.children);
   }
   if (page === 'practiceV3') {
-    shell.innerHTML = btn(L('Back to Main','메인으로'),"go('home')")+panel(copy[6], '<p>'+copy[13]+'</p><div class="tabs">'+btn(L('Kids','어린이'),"startGame('kids')")+btn(L('Adult Practical','성인 실무'),"startGame('adult')")+btn(L('Conversation Project','대화형 프로젝트'),"go('project27')")+'</div>');
+    shell.innerHTML = btn(L('Back to Main','메인으로'),"go('home')")+panel(copy[6], '<p>'+copy[13]+'</p><div class="tabs">'+btn(L('Kids','어린이'),"launchPractice31('kids')")+btn(L('Adult Practical','성인 실무'),"launchPractice31('adult')")+btn(L('Conversation Project','대화형 프로젝트'),"go('project27')")+'</div>');
   }
   if (page === 'work') {
     const title = shell.querySelector('.head h1');
     if (title) title.textContent = workshopView === 'dress' ? copy[1] : copy[2];
     const stage = shell.querySelector('.stage');
     if (stage) {
+      const preview = skyGear.find(item => item.id === previewGear);
+      stage.innerHTML = portrait31(gender,preview);
+      stage.classList.add('stage31');
       stage.parentElement.classList.toggle('workshopShop', workshopView === 'shop');
       if (workshopView === 'dress') {
         shell.querySelectorAll('.tile').forEach(tile => {
@@ -80,6 +366,57 @@ render = function() {
         });
       }
     }
+  }
+  if (page === 'work') {
+    const preview = skyGear.find(item => item.id === previewGear);
+    const options = skyGear.filter(item => workshopView === 'shop' || owned.has(item.id));
+    const gearButtons = options.map(item => btn(
+      sprite31(rewardSheet,item.id-20,'rewardSprite31')+display(item.name)+' · '+(owned.has(item.id)?L('Owned','보유 중'):item.cost+' P'),
+      'selectSkyGear('+item.id+')', item === preview ? 'mint' : ''
+    )).join('');
+    if (options.length) {
+      const actions = preview ? btn(
+        owned.has(preview.id)?L('Equip','장착'):L('Buy and equip','구매하고 장착'),
+        'equipSkyGear()', 'mint'
+      )+(equipped[preview.slot]===preview.id?btn(L('Remove','해제'),'removeSkyGear()'):'')+
+      (!owned.has(preview.id)&&points<preview.cost?'<p>'+L('Not enough points','포인트 부족')+'</p>':'') : '';
+      shell.querySelector('.inventory')?.insertAdjacentHTML('afterbegin',panel(L('Sky Explorers','하늘 탐험대'),'<div class="gearOptions31">'+gearButtons+'</div>'+actions,'skyGear31'));
+    }
+    if (workshopView === 'dress') shell.insertAdjacentHTML('beforeend',titlesPanel31(badges25()));
+  }
+  if (page === 'badges') {
+    const iconByIndex = {0:3,1:5,2:3,3:4,6:5};
+    shell.querySelectorAll('.badgeArt25').forEach((art,index) => {
+      if (Object.hasOwn(iconByIndex,index)) art.outerHTML = sprite31(rewardSheet,iconByIndex[index],'badgeIcon31');
+    });
+  }
+  if (page === 'setup') {
+    const available = roundLimit31();
+    if (rounds > available) {
+      rounds = available;
+      render();
+      return;
+    }
+    shell.querySelectorAll('button[onclick^="rounds="]').forEach(button => {
+      button.disabled = Number(button.getAttribute('onclick').match(/\d+/)[0]) > available;
+    });
+    const difficultyPanel = shell.querySelector("button[onclick^='chooseDifficulty21']")?.closest('.panel');
+    const difficultyHelp = difficultyPanel?.querySelector('p');
+    if (difficultyHelp) difficultyHelp.textContent = L(available+' missions at this difficulty.', '선택한 난이도에서 '+available+'문제를 플레이할 수 있어요.');
+    const solo = shell.querySelector('button[onclick="chooseRivals(0)"]');
+    if (solo && mainPlayMode === 'solo') solo.closest('.panel')?.remove();
+    if (solo && mainPlayMode === 'multi') solo.remove();
+  }
+  if (page === 'challenge' && feedback) {
+    const question = deck[round];
+    const improvement = '<p>'+esc(feedbackNote31(answer,question,feedback))+'</p>';
+    const revision = revisionResult?.question === question ? revisionResult : null;
+    const retry = practiceRun && (pendingRevision === question ?
+      '<div id="revision31"><textarea aria-label="'+L('Revised prompt','수정한 프롬프트')+'">'+esc(revision?.text ?? answer)+'</textarea>'+btn(L('Check revision','수정본 확인'),'checkRevision31()')+(revision?'<p role="status">'+revision.result.score+'/100 · '+esc(feedbackNote31(revision.text,question,revision.result))+'</p>':'')+'</div>' :
+      btn(L('Revise in practice','수정해서 다시 제출'),'revisePractice31()','mint'));
+    const note = panel(L('What to improve','이렇게 고쳐 보세요'),improvement+(retry||''),'feedbackNote31');
+    const main = shell.querySelector('.challenge24 main .panel');
+    if (main) main.insertAdjacentHTML('afterend',note);
   }
   if (page === 'academy26' || page === 'lesson26') {
     const title = shell.querySelector('.bar');
