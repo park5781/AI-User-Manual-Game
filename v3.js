@@ -1,4 +1,15 @@
 /* V3 home uses the existing game routes and saved player state. */
+const homeFeedbackStyle = document.createElement('style');
+homeFeedbackStyle.textContent = `
+  @media (width < 1050px) {
+    .homeTools .homeDeveloperFeedback { display: none; }
+  }
+  @media (min-width: 1050px) {
+    body:has(.homeV3) #betaFeedbackButton { display: none; }
+  }
+`;
+document.head.append(homeFeedbackStyle);
+
 const homeCopy = {
   English: ['My profile','Dress up','Shop','Achievements','Play Game','Take on prompts and earn points!','Practice Mode','Build your prompt-writing skills.','Learning Center','Learn AI step by step.','User-Created Challenges','Write and save your own challenges.','Settings','Choose a practice mode','Language'],
   한국어: ['내 프로필','꾸미기','상점','업적','게임 시작','다양한 문제에 도전하고 점수를 획득하세요!','연습 모드','부담 없이 프롬프트 작성 실력을 키워보세요!','공부방','AI 사용법을 기초부터 차근차근 배워보세요!','유저 문제 챌린지','직접 문제를 출제하고 저장해 보세요!','설정','연습 모드를 선택하세요','언어'],
@@ -382,7 +393,9 @@ render = function() {
     const header = shell.querySelector('.head');
     const title = header.querySelector('h1');
     const languageOptions = Object.keys(homeCopy).map((name, i) => '<option value="'+name+'" '+(name === language ? 'selected' : '')+'>'+homeFlags[i]+' '+name+'</option>').join('');
-    header.innerHTML = '<div class="homeBrand">'+sprite31(characterSheet,2,'robot31')+'<div><h1>'+esc(title.textContent)+'</h1><p>'+L('Learn AI prompts through play!','게임으로 배우는 AI 프롬프트 사용법!')+'</p></div></div><div class="homeTools"><select aria-label="'+copy[14]+'" onchange="setGameLanguage(this.value)">'+languageOptions+'</select>'+btn(copy[12],"go('sound')")+btn(L('Guide','게임 방법'),'guide31()')+'</div>';
+    header.innerHTML = '<div class="homeBrand">'+sprite31(characterSheet,2,'robot31')+'<div><h1>'+esc(title.textContent)+'</h1><p>'+L('Learn AI prompts through play!','게임으로 배우는 AI 프롬프트 사용법!')+'</p></div></div><div class="homeTools"><select aria-label="'+copy[14]+'" onchange="setGameLanguage(this.value)">'+languageOptions+'</select>'+btn(copy[12],"go('sound')")+btn(L('Guide','게임 방법'),'guide31()')+
+      '<button type="button" class="homeDeveloperFeedback">'+L('Feedback for the developer','개발자에게 한마디')+'</button></div>';
+    header.querySelector('.homeDeveloperFeedback').onclick = () => document.getElementById('betaFeedbackButton')?.click();
 
     const layout = shell.querySelector('.layout');
     const rightPanels = layout.querySelector('.right');
