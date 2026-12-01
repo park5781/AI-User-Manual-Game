@@ -1,8 +1,10 @@
 /* V3 home uses the existing game routes and saved player state. */
 const homeFeedbackStyle = document.createElement('style');
 homeFeedbackStyle.textContent = `
-  @media (width < 1050px) {
-    .homeTools .homeDeveloperFeedback { display: none; }
+  .homeHelpTools { display: flex; align-items: center; gap: 8px; }
+  @media (max-width: 760px) {
+    .homeTools { align-items: flex-start; }
+    .homeHelpTools { flex-direction: column; }
   }
   @media (min-width: 1050px) {
     body:has(.homeV3) #betaFeedbackButton { display: none; }
@@ -229,7 +231,15 @@ const badgeListBefore31 = badges25;
 badges25 = function() {
   const badges = badgeListBefore31();
   badges[3][4] = [...owned].filter(id => (id >= 15 && id <= 19) || id === 22).length;
-  return badges;
+  return badges.concat([
+    ['Regular Player','단골 플레이어','Complete 5 games','게임 5회 완료',played,5,100],
+    ['Veteran Explorer','베테랑 탐험가','Complete 25 games','게임 25회 완료',played,25,350],
+    ['Prompt Apprentice','프롬프트 입문자','Best average reaches 80','최고 평균 80점 달성',best,80,100],
+    ['Prompt Expert','프롬프트 전문가','Best average reaches 95','최고 평균 95점 달성',best,95,400],
+    ['Challenge Creator','챌린지 출제자','Submit one custom challenge','직접 만든 문제 1개 제출',extra.creator31.length,1,100],
+    ['Outfit Stylist','코디 스타일리스트','Save an outfit preset','코디 프리셋 1개 저장',extra.outfits31.filter(Boolean).length,1,100],
+    ['Project Finisher','프로젝트 완주자','Complete one guided project','가이드 프로젝트 1개 완료',extra.projects27.length,1,150]
+  ]);
 };
 
 const drawBefore31 = draw21;
@@ -393,8 +403,8 @@ render = function() {
     const header = shell.querySelector('.head');
     const title = header.querySelector('h1');
     const languageOptions = Object.keys(homeCopy).map((name, i) => '<option value="'+name+'" '+(name === language ? 'selected' : '')+'>'+homeFlags[i]+' '+name+'</option>').join('');
-    header.innerHTML = '<div class="homeBrand">'+sprite31(characterSheet,2,'robot31')+'<div><h1>'+esc(title.textContent)+'</h1><p>'+L('Learn AI prompts through play!','게임으로 배우는 AI 프롬프트 사용법!')+'</p></div></div><div class="homeTools"><select aria-label="'+copy[14]+'" onchange="setGameLanguage(this.value)">'+languageOptions+'</select>'+btn(copy[12],"go('sound')")+btn(L('Guide','게임 방법'),'guide31()')+
-      '<button type="button" class="homeDeveloperFeedback">'+L('Feedback for the developer','개발자에게 한마디')+'</button></div>';
+    header.innerHTML = '<div class="homeBrand">'+sprite31(characterSheet,2,'robot31')+'<div><h1>'+esc(title.textContent)+'</h1><p>'+L('Learn AI prompts through play!','게임으로 배우는 AI 프롬프트 사용법!')+'</p></div></div><div class="homeTools"><select aria-label="'+copy[14]+'" onchange="setGameLanguage(this.value)">'+languageOptions+'</select>'+btn(copy[12],"go('sound')")+'<div class="homeHelpTools">'+btn(L('Guide','게임 방법'),'guide31()')+
+      '<button type="button" class="homeDeveloperFeedback">'+L('Feedback for the developer','개발자에게 한마디')+'</button></div></div>';
     header.querySelector('.homeDeveloperFeedback').onclick = () => document.getElementById('betaFeedbackButton')?.click();
 
     const layout = shell.querySelector('.layout');
@@ -402,7 +412,8 @@ render = function() {
     const creatorForm = shell.querySelector('.dailyBox25');
     const modeContent = shell.querySelector('.modeHome28');
     const badges = badges25();
-    const achieved = badges.filter(badge => badge[4] >= badge[5]).length;
+    const claimed = extra.badges25 || [];
+    const achieved = badges.filter((badge, index) => badge[4] >= badge[5] || claimed.includes(index)).length;
     const currentTitle = playerTitles.find(title => title.id === extra.playerTitle && titleUnlocked(title,badges));
     const nextTitle = playerTitles.find(title => !titleUnlocked(title,badges));
     const titleLabel = currentTitle ? '<p class="profileTitle31">'+display(currentTitle.name)+'</p>' : '';
@@ -460,7 +471,7 @@ render = function() {
     }
   }
   if (page === 'badges') {
-    const iconByIndex = {0:3,1:5,2:3,3:4,6:5};
+    const iconByIndex = {0:3,1:5,2:3,3:4,6:5,8:3,9:3,10:5,11:5,12:3,13:4,14:5};
     shell.querySelectorAll('.badgeArt25').forEach((art,index) => {
       if (Object.hasOwn(iconByIndex,index)) art.outerHTML = sprite31(rewardSheet,iconByIndex[index],'badgeIcon31');
     });
