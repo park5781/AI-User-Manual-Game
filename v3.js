@@ -390,6 +390,10 @@ render = function() {
       if (Object.hasOwn(iconByIndex,index)) art.outerHTML = sprite31(rewardSheet,iconByIndex[index],'badgeIcon31');
     });
   }
+  if (page === 'setup' || page === 'challenge') {
+    const avatar = shell.querySelector('.prep24 > aside .avatar24');
+    if (avatar) avatar.outerHTML = portrait31(gender);
+  }
   if (page === 'setup') {
     const available = roundLimit31();
     if (rounds > available) {

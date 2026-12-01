@@ -139,3 +139,13 @@
   .homeV3 button.homeCard:not(.playV3) {min-height: 80px; padding-block: 6px;}
   .homeCards .cardArt {width: 58px;}
 }
+/* Fill the longer ad slot with its color while preserving the artwork proportions. */
+#app .reserved32 > .rail24 img {object-fit: contain;}
+#app .reserved32 > .left24 {background: #123d72;}
+#app .reserved32 > .right24 {background: #542d75;}
+#app .fixedAd251 img {background: #17645f; object-fit: contain;}
+@media (max-width:760px) {
+  #app .homeV3 h1 {font-size: clamp(11px,4.6cqw,28px);}
+  :lang(ko) #app .homeV3 h1,:lang(zh) #app .homeV3 h1,:lang(ja) #app .homeV3 h1 {font-size: clamp(14px,5.5cqw,30px);}
+  :lang(de) #app .homeV3 h1,:lang(fr) #app .homeV3 h1,:lang(ru) #app .homeV3 h1 {font-size: clamp(10px,3.65cqw,25px);}
+}
