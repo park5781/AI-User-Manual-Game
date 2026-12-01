@@ -1,3 +1,95 @@
+// The locale order matches localeNames after Korean.
+const copyRows38 = {
+  'Learn AI prompts through play!':['Apprenez à écrire des prompts en jouant !','¡Aprende a escribir instrucciones para la IA jugando!','Lerne spielerisch, KI-Prompts zu schreiben!','在游戏中学会编写 AI 提示词！','ゲームでAIプロンプトの書き方を学ぼう！','Учитесь писать запросы для ИИ в игре!','Học cách viết câu lệnh AI qua trò chơi!'],
+  'Create a challenge, then try a challenge from another player!':['Créez un défi et essayez ceux des autres joueurs !','¡Crea un desafío y prueba los de otros jugadores!','Erstelle eine Aufgabe und spiele die Aufgaben anderer!','自己出题，也来挑战其他玩家的题目！','自分で出題し、ほかのプレイヤーの問題にも挑戦しよう！','Создавайте задания и решайте задания других игроков!','Tạo thử thách và thử sức với đề của người chơi khác!'],
+  'In development · bots only':['En développement · bots uniquement','En desarrollo · solo bots','In Entwicklung · nur Bots','开发中 · 目前仅支持机器人对战','開発中 · 現在はボット対戦のみ','В разработке · только боты','Đang phát triển · chỉ đấu với bot'],
+  'How to play':['Comment jouer','Cómo jugar','Spielanleitung','玩法说明','遊び方','Как играть','Cách chơi'],
+  'A note to the developer':['Un mot aux développeurs','Un mensaje al equipo','Nachricht ans Entwicklerteam','给开发者留言','開発者へのひとこと','Сообщение разработчикам','Lời nhắn cho nhà phát triển'],
+  'Read the situation and the requirements.':['Lisez la situation et les consignes.','Lee la situación y los requisitos.','Lies die Situation und die Anforderungen.','阅读情境和必备条件。','状況と必須条件を読みましょう。','Прочитайте ситуацию и условия.','Đọc tình huống và các yêu cầu.'],
+  'Write the prompt you would send to the AI.':['Écrivez le prompt à envoyer à l’IA.','Escribe la instrucción que enviarías a la IA.','Schreibe den Prompt, den du der KI geben würdest.','写下你会发给 AI 的提示词。','AIに送るプロンプトを書きましょう。','Напишите запрос, который отправили бы ИИ.','Viết câu lệnh bạn sẽ gửi cho AI.'],
+  'Check your score and feedback, then compare the example.':['Consultez le score et les commentaires, puis comparez avec l’exemple.','Mira tu puntuación y los comentarios y compáralos con el ejemplo.','Sieh dir Punkte und Feedback an und vergleiche dein Ergebnis mit dem Beispiel.','查看分数和反馈，再与示例对照。','点数とフィードバックを確認し、例と比べましょう。','Посмотрите оценку и отзыв, затем сравните ответ с примером.','Xem điểm và phản hồi, rồi so sánh với ví dụ.'],
+  'Done':['OK','Aceptar','Fertig','确定','閉じる','Готово','Xong'],
+  'Cancel':['Annuler','Cancelar','Abbrechen','取消','キャンセル','Отмена','Hủy'],
+  'Send':['Envoyer','Enviar','Senden','发送','送信','Отправить','Gửi'],
+  'Set your nickname':['Choisir un pseudo','Elige un apodo','Spitznamen festlegen','设置昵称','ニックネームを設定','Выберите псевдоним','Đặt biệt danh'],
+  'Nickname':['Pseudo','Apodo','Spitzname','昵称','ニックネーム','Псевдоним','Biệt danh'],
+  'Edit nickname':['Modifier le pseudo','Cambiar apodo','Spitznamen ändern','更改昵称','ニックネームを変更','Изменить псевдоним','Đổi biệt danh'],
+  'Save nickname':['Enregistrer le pseudo','Guardar apodo','Spitznamen speichern','保存昵称','ニックネームを保存','Сохранить псевдоним','Lưu biệt danh'],
+  'Skip for now':['Passer pour l’instant','Omitir por ahora','Vorerst überspringen','暂时跳过','今はスキップ','Пока пропустить','Bỏ qua lúc này'],
+  'This name appears on your profile and is saved in this browser.':['Ce nom s’affiche sur votre profil et est enregistré dans ce navigateur.','Este nombre aparece en tu perfil y se guarda en este navegador.','Dieser Name erscheint in deinem Profil und wird in diesem Browser gespeichert.','此名称会显示在个人资料中，并保存在此浏览器里。','プロフィールに表示され、このブラウザーに保存されます。','Имя отображается в профиле и сохраняется в этом браузере.','Tên này hiển thị trên hồ sơ và được lưu trong trình duyệt này.'],
+  'Enter a visible nickname.':['Saisissez un pseudo visible.','Escribe un apodo visible.','Gib einen sichtbaren Spitznamen ein.','请输入可见昵称。','表示するニックネームを入力してください。','Введите видимый псевдоним.','Nhập biệt danh có thể hiển thị.'],
+  'Progress':['Progression','Progreso','Fortschritt','进度','進捗','Прогресс','Tiến độ'],
+  'Today’s challenges':['Défis du jour','Desafíos de hoy','Heutige Aufgaben','今日挑战','今日のチャレンジ','Задания дня','Thử thách hôm nay'],
+  'Next goal':['Prochain objectif','Siguiente objetivo','Nächstes Ziel','下一个目标','次の目標','Следующая цель','Mục tiêu tiếp theo'],
+  'Keep playing':['Continuer à jouer','Sigue jugando','Weiterspielen','继续游戏','プレイを続ける','Продолжить игру','Chơi tiếp'],
+  'Games finished':['Parties terminées','Partidas completadas','Abgeschlossene Spiele','已完成的游戏','完了したゲーム','Завершённые игры','Số ván đã hoàn thành'],
+  'Best average':['Meilleure moyenne','Mejor promedio','Bester Durchschnitt','最高平均分','最高平均点','Лучший средний балл','Điểm trung bình cao nhất'],
+  '90 seconds per round':['90 secondes par manche','90 segundos por ronda','90 Sekunden pro Runde','每轮 90 秒','1ラウンド90秒','90 секунд на раунд','90 giây mỗi vòng'],
+  'Untimed':['Sans limite de temps','Sin límite de tiempo','Ohne Zeitlimit','无时间限制','時間制限なし','Без ограничения времени','Không giới hạn thời gian'],
+  'Choose your rounds and difficulty before you start.':['Choisissez le nombre de manches et la difficulté avant de jouer.','Elige las rondas y la dificultad antes de empezar.','Wähle vor dem Start die Rundenzahl und den Schwierigkeitsgrad.','开始前请选择轮数和难度。','開始前にラウンド数と難易度を選びましょう。','Перед началом выберите число раундов и сложность.','Chọn số vòng và độ khó trước khi bắt đầu.'],
+  'Practice at your pace. Revise your prompt after feedback.':['Entraînez-vous à votre rythme et révisez votre prompt après le retour.','Practica a tu ritmo y revisa tu instrucción después de recibir comentarios.','Übe in deinem Tempo und überarbeite deinen Prompt nach dem Feedback.','按自己的节奏练习，并根据反馈修改提示词。','自分のペースで練習し、フィードバックを見て書き直しましょう。','Тренируйтесь в своём темпе и доработайте запрос после отзыва.','Luyện tập theo nhịp của bạn và sửa câu lệnh theo phản hồi.'],
+  'Kids practice':['Entraînement enfants','Práctica infantil','Übung für Kinder','儿童练习','子ども向け練習','Практика для детей','Luyện tập cho trẻ em'],
+  'Adult practice':['Entraînement adultes','Práctica profesional','Übung für Erwachsene','成人实务练习','大人向け実務練習','Практика для взрослых','Luyện tập công việc'],
+  'Conversation project':['Projet de conversation','Proyecto de conversación','Dialogprojekt','对话项目','対話プロジェクト','Диалоговый проект','Dự án hội thoại'],
+  'Practice with short stories and everyday problems.':['Entraînez-vous avec des histoires courtes et des problèmes du quotidien.','Practica con historias cortas y problemas cotidianos.','Übe mit kurzen Geschichten und Alltagssituationen.','用短故事和日常问题练习。','短い物語や身近な問題で練習しましょう。','Тренируйтесь на коротких историях и бытовых задачах.','Luyện tập với truyện ngắn và tình huống thường ngày.'],
+  'Write prompts for realistic workplace tasks.':['Écrivez des prompts pour des situations professionnelles réalistes.','Escribe instrucciones para tareas reales del trabajo.','Schreibe Prompts für realistische Aufgaben aus dem Berufsalltag.','为真实工作场景编写提示词。','実際の仕事を想定したプロンプトを書きましょう。','Пишите запросы для реальных рабочих ситуаций.','Viết câu lệnh cho những nhiệm vụ thực tế trong công việc.'],
+  'Work through a task over several turns.':['Traitez une tâche en plusieurs échanges.','Resuelve una tarea en varios intercambios.','Bearbeite eine Aufgabe in mehreren Gesprächsschritten.','通过多轮对话完成任务。','何度かやり取りしながら課題を進めましょう。','Решите задачу за несколько реплик.','Hoàn thành một nhiệm vụ qua nhiều lượt trao đổi.'],
+  'Choose a course and work through each prompt skill.':['Choisissez un parcours et exercez chaque compétence de rédaction.','Elige un curso y practica cada habilidad de redacción.','Wähle einen Kurs und trainiere die einzelnen Prompt-Fähigkeiten.','选择课程，逐步练习提示词写作。','コースを選び、段階ごとにプロンプトを練習しましょう。','Выберите курс и последовательно освоите навыки составления запросов.','Chọn một khóa học và luyện từng kỹ năng viết câu lệnh.'],
+  'Play user challenges':['Jouer aux défis des joueurs','Jugar desafíos de la comunidad','Spieleraufgaben lösen','挑战玩家题目','ユーザーの問題に挑戦','Решать задания игроков','Giải thử thách của người chơi'],
+  'Create a challenge':['Créer un défi','Crear un desafío','Aufgabe erstellen','创建题目','問題を作る','Создать задание','Tạo thử thách'],
+  'Browse approved player challenges.':['Parcourez les défis approuvés.','Explora los desafíos aprobados.','Entdecke freigegebene Spieleraufgaben.','查看已审核通过的玩家题目。','公開されたユーザーの問題を見てみよう。','Посмотрите одобренные задания игроков.','Xem các thử thách đã được duyệt.'],
+  'Write your own challenge and submit it for review.':['Écrivez un défi et soumettez-le à validation.','Escribe un desafío y envíalo a revisión.','Schreibe eine Aufgabe und reiche sie zur Prüfung ein.','编写题目并提交审核。','問題を作り、審査に提出しましょう。','Составьте задание и отправьте его на проверку.','Viết thử thách của bạn và gửi để xét duyệt.'],
+  'No approved challenges yet.':['Aucun défi approuvé pour le moment.','Todavía no hay desafíos aprobados.','Es gibt noch keine freigegebenen Aufgaben.','暂时没有已审核的题目。','まだ公開された問題はありません。','Одобренных заданий пока нет.','Chưa có thử thách nào được duyệt.'],
+  'Your note is private. Leave out personal information.':['Votre message est privé. N’indiquez aucune information personnelle.','Tu mensaje es privado. No incluyas datos personales.','Deine Nachricht ist privat. Gib keine persönlichen Daten an.','留言仅开发团队可见，请勿填写个人信息。','メッセージは非公開です。個人情報は書かないでください。','Сообщение закрытое. Не указывайте личные данные.','Lời nhắn được giữ riêng tư. Đừng ghi thông tin cá nhân.'],
+  'Your note':['Votre message','Tu mensaje','Deine Nachricht','你的留言','メッセージ','Ваше сообщение','Lời nhắn của bạn'],
+  'Your note was sent privately.':['Votre message privé a été envoyé.','Se ha enviado tu mensaje privado.','Deine private Nachricht wurde gesendet.','私密留言已发送。','非公開で送信しました。','Ваше закрытое сообщение отправлено.','Lời nhắn riêng tư đã được gửi.'],
+  'Your problem becomes public after approval.':['Le défi devient public après validation.','El desafío se publica una vez aprobado.','Deine Aufgabe wird nach der Freigabe veröffentlicht.','题目通过审核后才会公开。','審査を通った問題だけが公開されます。','Задание станет публичным после одобрения.','Thử thách được công khai sau khi duyệt.'],
+  'Submit for review':['Soumettre à validation','Enviar a revisión','Zur Prüfung einreichen','提交审核','審査に提出','Отправить на проверку','Gửi xét duyệt'],
+  'Submitted for review.':['Envoyé pour validation.','Enviado a revisión.','Zur Prüfung eingereicht.','已提交审核。','審査に提出しました。','Отправлено на проверку.','Đã gửi xét duyệt.'],
+  'Title':['Titre','Título','Titel','标题','タイトル','Название','Tiêu đề'],
+  'Situation and task':['Situation et tâche','Situación y tarea','Situation und Aufgabe','情境与任务','状況と課題','Ситуация и задача','Tình huống và nhiệm vụ'],
+  'Required conditions, separated by commas':['Conditions requises, séparées par des virgules','Requisitos separados por comas','Anforderungen, durch Kommas getrennt','必备条件，用逗号分隔','必須条件（コンマ区切り）','Условия через запятую','Các điều kiện, phân tách bằng dấu phẩy'],
+  'Situation':['Situation','Situación','Situation','情境','状況','Ситуация','Tình huống'],
+  'What to do':['Votre tâche','Tu tarea','Deine Aufgabe','你的任务','やること','Что сделать','Việc cần làm'],
+  'Required':['Conditions requises','Requisitos','Anforderungen','必备条件','必須条件','Обязательные условия','Điều kiện bắt buộc'],
+  'Submit prompt':['Envoyer le prompt','Enviar la instrucción','Prompt abschicken','提交提示词','プロンプトを送信','Отправить запрос','Gửi câu lệnh'],
+  'Write your prompt here…':['Écrivez votre prompt ici…','Escribe aquí tu instrucción…','Schreibe deinen Prompt hier…','在此输入提示词…','ここにプロンプトを書いてください…','Напишите запрос здесь…','Viết câu lệnh tại đây…'],
+  'Loading…':['Chargement…','Cargando…','Wird geladen…','正在加载…','読み込み中…','Загрузка…','Đang tải…'],
+  'Could not load challenges.':['Impossible de charger les défis.','No se pudieron cargar los desafíos.','Aufgaben konnten nicht geladen werden.','无法加载题目。','問題を読み込めませんでした。','Не удалось загрузить задания.','Không thể tải thử thách.'],
+  'Could not send. Try again.':['Envoi impossible. Réessayez.','No se pudo enviar. Inténtalo otra vez.','Senden fehlgeschlagen. Versuche es erneut.','发送失败，请重试。','送信できませんでした。再試行してください。','Не удалось отправить. Повторите попытку.','Không thể gửi. Hãy thử lại.'],
+  'Fill in each field.':['Renseignez tous les champs.','Completa todos los campos.','Fülle alle Felder aus.','请填写所有字段。','すべての欄に入力してください。','Заполните все поля.','Điền tất cả các trường.']
+};
+Object.assign(copyRows38,{
+  '{mode} setup':['Préparer : {mode}','Preparar: {mode}','Vorbereitung: {mode}','{mode}准备','{mode}の準備','Настройка: {mode}','Chuẩn bị: {mode}'],
+  '{n} rounds':['{n} manches','{n} rondas','{n} Runden','{n} 轮','{n}ラウンド','Раунды: {n}','{n} vòng'],
+  '{n} missions at this difficulty.':['{n} missions à cette difficulté.','{n} misiones en esta dificultad.','{n} Aufgaben auf diesem Schwierigkeitsgrad.','此难度有 {n} 道题。','この難易度には{n}問あります。','Заданий на этой сложности: {n}.','Có {n} nhiệm vụ ở độ khó này.'],
+  'Complete one game':['Terminer une partie','Completa una partida','Schließe ein Spiel ab','完成一局游戏','ゲームを1回クリア','Завершите одну игру','Hoàn thành một ván'],
+  'Finish your first lesson':['Terminer la première leçon','Completa la primera lección','Schließe deine erste Lektion ab','完成第一课','最初のレッスンを完了','Завершите первый урок','Hoàn thành bài học đầu tiên'],
+  'Choose a practice mode':['Choisissez un mode d’entraînement','Elige un modo de práctica','Wähle einen Übungsmodus','选择练习模式','練習モードを選ぶ','Выберите режим тренировки','Chọn chế độ luyện tập'],
+  'Kids course':['Parcours enfants','Curso infantil','Kinderkurs','儿童课程','子ども向けコース','Детский курс','Khóa học trẻ em'],
+  'Adult course':['Parcours adultes','Curso para adultos','Erwachsenenkurs','成人课程','大人向けコース','Курс для взрослых','Khóa học người lớn'],
+  'Goal':['Objectif','Objetivo','Ziel','目标','目的','Цель','Mục tiêu'],
+  'Context':['Contexte','Contexto','Kontext','背景','背景','Контекст','Bối cảnh'],
+  'Format':['Format','Formato','Format','格式','形式','Формат','Định dạng'],
+  'Constraints':['Contraintes','Restricciones','Vorgaben','约束','条件','Ограничения','Ràng buộc'],
+  'Improve':['Améliorer','Mejorar','Verbessern','改进','改善','Улучшение','Cải thiện'],
+  'Back to course':['Retour au parcours','Volver al curso','Zurück zum Kurs','返回课程','コースに戻る','Вернуться к курсу','Quay lại khóa học'],
+  'Complete lesson':['Terminer la leçon','Completar la lección','Lektion abschließen','完成课程','レッスンを完了','Завершить урок','Hoàn thành bài học'],
+  'Beta statistics':['Statistiques bêta','Estadísticas beta','Beta-Statistik','测试版统计','ベータ統計','Статистика бета-теста','Thống kê beta'],
+  'Allow beta statistics':['Autoriser les statistiques bêta','Permitir estadísticas beta','Beta-Statistik zulassen','允许收集测试版统计','ベータ統計を許可','Разрешить сбор статистики','Cho phép thống kê beta'],
+  'The private adult beta (18+) collects session statistics, scores and timing by default. Answer text and names are excluded. You can turn collection off here.':['La bêta privée (18+) collecte par défaut les statistiques de session, les scores et la durée. Ni réponses ni noms ne sont enregistrés. Vous pouvez désactiver la collecte ici.','La beta privada (18+) recopila estadísticas de sesión, puntuaciones y tiempos por defecto. Excluye respuestas y nombres. Puedes desactivar la recopilación aquí.','Die private Beta (18+) erfasst standardmäßig Sitzungsstatistik, Punkte und Spielzeit. Antworten und Namen werden nicht erfasst. Hier kannst du die Erfassung ausschalten.','成人封闭测试（18 岁以上）默认收集会话统计、得分和用时，不收集答案文字或姓名。你可以在此关闭。','成人向け非公開ベータ（18歳以上）では、セッション統計・得点・所要時間が既定で収集されます。回答文と名前は収集されません。ここで無効にできます。','Закрытая бета (18+) по умолчанию собирает статистику сессий, баллы и время. Ответы и имена не сохраняются. Здесь сбор можно отключить.','Bản beta riêng tư (18+) mặc định thu thập thống kê phiên, điểm và thời gian. Không lưu câu trả lời hoặc tên. Bạn có thể tắt tại đây.']
+});
+
+const alias38 = {'Guide':'How to play','Conversation Project':'Conversation project','Write the prompt you would send to the AI':'Write the prompt you would send to the AI.'};
+const inheritedCopy38 = new Map(translations.map(row=>[row[0],row]));
+function local38(english, korean) {
+  const index = localeNames.indexOf(language);
+  if (index === 0) return korean;
+  if (index < 0) return english;
+  const key = alias38[english] || english;
+  return copyRows38[key]?.[index-1] || inheritedCopy38.get(key)?.[index+1] || english;
+}
+
 /* V3 home uses the existing game routes and saved player state. */
 const homeCopy = {
   English: ['My profile','Dress up','Shop','Achievements','Play Game','Take on prompts and earn points!','Practice Mode','Build your prompt-writing skills.','Learning Center','Learn AI step by step.','User-Created Challenges','Write and save your own challenges.','Settings','Choose a practice mode','Language'],
@@ -43,7 +135,7 @@ let practiceRun = false;
 let mainPlayMode = null;
 let pendingRevision = null;
 let revisionResult = null;
-const display = pair => L(pair[0],pair[1]);
+const display = pair => local38(pair[0],pair[1]);
 
 function sprite31(sheet, index, className = '') {
   return '<span aria-hidden="true" class="sprite31 '+className+'" style="--sprite:url('+sheet+');--column:'+((index%3)*50)+'%;--row:'+(index>=3?100:0)+'%"></span>';
@@ -107,13 +199,13 @@ function equipTitle31(id) {
 }
 
 function titlesPanel31(badges) {
-  return panel(L('Titles','칭호'), '<div class="titles31">'+playerTitles.map(title => {
+  return panel(local38('Titles','칭호'), '<div class="titles31">'+playerTitles.map(title => {
     const badge = badges[title.badge];
     const ownedTitle = titleUnlocked(title,badges);
     const active = extra.playerTitle === title.id;
-    const action = active ? btn(L('Remove','해제'),'equipTitle31(null)') :
-      ownedTitle ? btn(L('Equip title','칭호 장착'),"equipTitle31('"+title.id+"')",'mint') : '';
-    return '<article class="title31">'+sprite31(rewardSheet,title.icon,'rewardSprite31')+'<div><strong>'+display(title.name)+'</strong><small>'+display(title.rank)+' · '+(active?L('Equipped','장착 중'):L(badge[2],badge[3]))+'</small>'+action+'</div></article>';
+    const action = active ? btn(local38('Remove','해제'),'equipTitle31(null)') :
+      ownedTitle ? btn(local38('Equip title','칭호 장착'),"equipTitle31('"+title.id+"')",'mint') : '';
+    return '<article class="title31">'+sprite31(rewardSheet,title.icon,'rewardSprite31')+'<div><strong>'+display(title.name)+'</strong><small>'+display(title.rank)+' · '+(active?local38('Equipped','장착 중'):local38(badge[2],badge[3]))+'</small>'+action+'</div></article>';
   }).join('')+'</div>','titlesPanel31');
 }
 
@@ -249,12 +341,12 @@ begin = function() {
 };
 
 function feedbackNote31(text, question, result) {
-  if (result.copied) return L('Write the instructions in your own words.','자신의 표현으로 지시문을 다시 써 보세요.');
+  if (result.copied) return local38('Write the instructions in your own words.','자신의 표현으로 지시문을 다시 써 보세요.');
   const answerKey = norm22(text);
   const criteria = question[2].split(',').map(key => key.trim()).filter(Boolean);
   const missing = criteria.find(key => !answerKey.includes(norm22(key)));
-  return missing ? L('Check whether you covered “'+missing+'”, and tell the AI what to do with it.','“'+missing+'” 조건이 반영됐는지 확인하고, AI가 무엇을 해야 할지 구체적으로 써 보세요.') :
-    L('Make the requested output easy to verify.','결과물이 조건을 충족했는지 확인하는 방법을 적어 보세요.');
+  return missing ? local38('Check whether you covered “'+missing+'”, and tell the AI what to do with it.','“'+missing+'” 조건이 반영됐는지 확인하고, AI가 무엇을 해야 할지 구체적으로 써 보세요.') :
+    local38('Make the requested output easy to verify.','결과물이 조건을 충족했는지 확인하는 방법을 적어 보세요.');
 }
 
 
@@ -354,13 +446,13 @@ const lessonConditions33 = [
 function lessonBrief33() {
   const chapter = Math.floor(lesson26 / 5);
   const first = lesson26 === 0;
-  const goal = first ? L('Explain why AI can sound confident and still be wrong, using plain language.','AI가 자신 있게 틀린 답을 할 수 있는 이유를 쉽게 설명해 달라고 요청하세요.') :
-    L('Ask the AI to carry out this task: '+topics26[track26][chapter]+'.','AI에게 다음 과제를 수행하도록 요청하세요. '+topicsKo26[track26][chapter]+'.');
+  const goal = first ? local38('Explain why AI can sound confident and still be wrong, using plain language.','AI가 자신 있게 틀린 답을 할 수 있는 이유를 쉽게 설명해 달라고 요청하세요.') :
+    local38('Ask the AI to carry out this task: '+topics26[track26][chapter]+'.','AI에게 다음 과제를 수행하도록 요청하세요. '+topicsKo26[track26][chapter]+'.');
   return [
     lessonTopic26(),
     display(lessonSituations33[track26][chapter]),
     goal,
-    first ? L('Ask for one everyday example and one way to verify the answer.','일상 예시 1개와 답변을 확인하는 방법 1개를 포함해 달라고 요청하세요.') : display(lessonConditions33[lesson26%5])
+    first ? local38('Ask for one everyday example and one way to verify the answer.','일상 예시 1개와 답변을 확인하는 방법 1개를 포함해 달라고 요청하세요.') : display(lessonConditions33[lesson26%5])
   ];
 }
 
@@ -397,18 +489,18 @@ scorePrompt = function(answerText, question) {
 
 function guide34() {
   const steps = [
-    L('Read the situation and the requirements.','상황과 꼭 포함할 조건을 읽어요.'),
-    L('Write the prompt you would send to the AI.','AI에게 보낼 프롬프트를 써요.'),
-    L('Check your score and feedback, then compare the example.','점수와 피드백을 보고 예시 답안과 비교해요.')
+    local38('Read the situation and the requirements.','상황과 꼭 포함할 조건을 읽어요.'),
+    local38('Write the prompt you would send to the AI.','AI에게 보낼 프롬프트를 써요.'),
+    local38('Check your score and feedback, then compare the example.','점수와 피드백을 보고 예시 답안과 비교해요.')
   ];
-  showDialog34(L('How to play','게임 방법'),'<ol class="guideSteps34">'+steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>');
+  showDialog34(local38('How to play','게임 방법'),'<ol class="guideSteps34">'+steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>');
 }
 function showDialog34(title, contents) {
   if (document.querySelector('.dialog34[open]')) return null;
   const dialog = document.createElement('dialog');
   dialog.className='dialog34';
   dialog.setAttribute('aria-labelledby','dialogTitle34');
-  dialog.innerHTML = '<h2 id="dialogTitle34">'+sprite31(characterSheet,2,'robot31')+esc(title)+'</h2>'+contents+'<form method="dialog"><button>'+L('Done','확인')+'</button></form>';
+  dialog.innerHTML = '<h2 id="dialogTitle34">'+sprite31(characterSheet,2,'robot31')+esc(title)+'</h2>'+contents+'<form method="dialog"><button>'+local38('Done','확인')+'</button></form>';
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
   document.body.append(dialog);
   dialog.showModal();
@@ -424,12 +516,12 @@ function prepareSetup34(shell, labels) {
   const levelPanel = main?.querySelector("button[onclick^='chooseDifficulty21']")?.closest('.panel');
   const launch = main?.querySelector('.launch24');
   if (!main || !roundPanel || !levelPanel || !launch) return;
-  const modeLabel = practiceRun ? L('Practice Mode','연습 모드') : rivals ? labels[1] : labels[0];
-  const time = rivals ? L('90 seconds per round','라운드당 90초') : L('Untimed','시간 제한 없음');
+  const modeLabel = practiceRun ? local38('Practice Mode','연습 모드') : rivals ? labels[1] : labels[0];
+  const time = rivals ? local38('90 seconds per round','라운드당 90초') : local38('Untimed','시간 제한 없음');
   const roundCode = roundPanel.querySelector('.inside > p');
   if (roundCode) roundCode.remove();
   const difficulty = levelPanel.querySelector('.mint')?.textContent || difficulty21;
-  const summary = L(rounds+' rounds',rounds+'라운드')+' · '+difficulty+' · '+time;
+  const summary = local38('{n} rounds','{n}라운드').replace('{n}',rounds)+' · '+difficulty+' · '+time;
   for(const control of [...roundPanel.querySelectorAll('button'),...levelPanel.querySelectorAll('button')]) {
     control.setAttribute('aria-pressed',String(control.classList.contains('mint')));
   }
@@ -450,8 +542,8 @@ function prepareSetup34(shell, labels) {
   const setup = main.closest('.prep24');
   setup.classList.add('setup34');
   setup.insertAdjacentHTML('afterbegin',missionHeader34(
-    L(modeLabel+' setup',modeLabel+' 준비'),
-    L('Choose your rounds and difficulty before you start.','라운드와 난이도를 고르고 시작하세요.'),
+    local38('{mode} setup','{mode} 준비').replace('{mode}',modeLabel),
+    local38('Choose your rounds and difficulty before you start.','라운드와 난이도를 고르고 시작하세요.'),
     'setupHero34',''));
   main.append(columns,footer);
 }
@@ -474,7 +566,7 @@ function bindSubmission34(form, table, payload, success) {
     const status = form.querySelector('[role="status"]');
     const values = payload(new FormData(form));
     if (Object.values(values).some(value => !value)) {
-      status.textContent = L('Fill in each field.','내용을 입력해 주세요.');
+      status.textContent = local38('Fill in each field.','내용을 입력해 주세요.');
       return;
     }
     button.disabled = true;
@@ -483,33 +575,33 @@ function bindSubmission34(form, table, payload, success) {
       form.reset();
       status.textContent = success;
     } catch {
-      status.textContent = L('Could not send. Try again.','보내지 못했어요. 다시 시도해 주세요.');
+      status.textContent = local38('Could not send. Try again.','보내지 못했어요. 다시 시도해 주세요.');
     } finally {
       button.disabled = false;
     }
   });
 }
 function developerNote34() {
-  const dialog = showDialog34(L('A note to the developer','개발자에게 한마디'),
-    '<p>'+L('Your note is private. Leave out personal information.','개발팀만 읽을 수 있어요. 개인정보는 적지 마세요.')+'</p>'+
-    '<form class="communityForm34"><label>'+L('Your note','한마디')+'<textarea name="message" required minlength="5" maxlength="300"></textarea></label><button>'+L('Send','보내기')+'</button><p role="status"></p></form>');
+  const dialog = showDialog34(local38('A note to the developer','개발자에게 한마디'),
+    '<p>'+local38('Your note is private. Leave out personal information.','개발팀만 읽을 수 있어요. 개인정보는 적지 마세요.')+'</p>'+
+    '<form class="communityForm34"><label>'+local38('Your note','한마디')+'<textarea name="message" required minlength="5" maxlength="300"></textarea></label><button>'+local38('Send','보내기')+'</button><p role="status"></p></form>');
   const form = dialog?.querySelector('.communityForm34');
-  if (form) bindSubmission34(form,'game_developer_notes',values=>({message:values.get('message').trim()}),L('Your note was sent privately.','한마디를 비공개로 보냈어요.'));
+  if (form) bindSubmission34(form,'game_developer_notes',values=>({message:values.get('message').trim()}),local38('Your note was sent privately.','한마디를 비공개로 보냈어요.'));
 }
 function submitChallenge34() {
-  const dialog = showDialog34(L('Create a challenge','내 문제 출제하기'),
-    '<p>'+L('Your problem becomes public after approval.','검토를 거쳐 승인된 문제만 공개돼요.')+'</p><form class="communityForm34">'+
-    '<label>'+L('Title','문제 제목')+'<input name="title" required minlength="3" maxlength="70"></label>'+
-    '<label>'+L('Situation and task','상황과 할 일')+'<textarea name="scenario" required minlength="40" maxlength="1200"></textarea></label>'+
-    '<label>'+L('Required conditions, separated by commas','꼭 포함할 조건 (쉼표로 구분)')+'<input name="requirements" required minlength="3" maxlength="240"></label>'+
-    '<button>'+L('Submit for review','검토 요청')+'</button><p role="status"></p></form>');
+  const dialog = showDialog34(local38('Create a challenge','내 문제 출제하기'),
+    '<p>'+local38('Your problem becomes public after approval.','검토를 거쳐 승인된 문제만 공개돼요.')+'</p><form class="communityForm34">'+
+    '<label>'+local38('Title','문제 제목')+'<input name="title" required minlength="3" maxlength="70"></label>'+
+    '<label>'+local38('Situation and task','상황과 할 일')+'<textarea name="scenario" required minlength="40" maxlength="1200"></textarea></label>'+
+    '<label>'+local38('Required conditions, separated by commas','꼭 포함할 조건 (쉼표로 구분)')+'<input name="requirements" required minlength="3" maxlength="240"></label>'+
+    '<button>'+local38('Submit for review','검토 요청')+'</button><p role="status"></p></form>');
   const form = dialog?.querySelector('.communityForm34');
   if (form) bindSubmission34(form,'game_player_challenges',values=>({
     title:values.get('title').trim(),scenario:values.get('scenario').trim(),requirements:values.get('requirements').trim(),locale:document.documentElement.lang==='ko'?'ko':'en'
-  }),L('Submitted for review.','검토를 요청했어요.'));
+  }),local38('Submitted for review.','검토를 요청했어요.'));
 }
 async function playChallenges34() {
-  const dialog = showDialog34(L('Play user challenges','유저 문제 풀기'),'<div class="communityList34" aria-live="polite">'+L('Loading…','불러오는 중…')+'</div>');
+  const dialog = showDialog34(local38('Play user challenges','유저 문제 풀기'),'<div class="communityList34" aria-live="polite">'+local38('Loading…','불러오는 중…')+'</div>');
   if (!dialog) return;
   const list = dialog.querySelector('.communityList34');
   try {
@@ -517,7 +609,7 @@ async function playChallenges34() {
     if (!dialog.open) return;
     list.replaceChildren();
     if (!rows.length) {
-      list.textContent = L('No approved challenges yet.','아직 공개된 유저 문제가 없어요.');
+      list.textContent = local38('No approved challenges yet.','아직 공개된 유저 문제가 없어요.');
       return;
     }
     for (const row of rows) {
@@ -527,13 +619,13 @@ async function playChallenges34() {
       list.append(button);
     }
   } catch {
-    list.textContent = L('Could not load challenges.','문제를 불러오지 못했어요.');
+    list.textContent = local38('Could not load challenges.','문제를 불러오지 못했어요.');
   }
 }
 function openChallenge34(list, row) {
-  list.innerHTML = '<h3>'+esc(row.title)+'</h3><p>'+esc(row.scenario)+'</p><p>'+L('Requirements','필수 조건')+' · '+esc(row.requirements)+'</p>'+
-    '<form class="communityForm34"><label>'+L('Write the prompt you would send to the AI','AI에게 보낼 프롬프트를 작성하세요')+'<textarea required maxlength="2500"></textarea></label><button>'+L('Check prompt','프롬프트 확인')+'</button><p role="status"></p></form>'+
-    '<button type="button" class="returnChallenge34">'+L('Back to list','문제 목록으로')+'</button>';
+  list.innerHTML = '<h3>'+esc(row.title)+'</h3><p>'+esc(row.scenario)+'</p><p>'+local38('Requirements','필수 조건')+' · '+esc(row.requirements)+'</p>'+
+    '<form class="communityForm34"><label>'+local38('Write the prompt you would send to the AI','AI에게 보낼 프롬프트를 작성하세요')+'<textarea required maxlength="2500"></textarea></label><button>'+local38('Check prompt','프롬프트 확인')+'</button><p role="status"></p></form>'+
+    '<button type="button" class="returnChallenge34">'+local38('Back to list','문제 목록으로')+'</button>';
   const form=list.querySelector('form');
   form.addEventListener('submit',event=>{
     event.preventDefault();
@@ -560,19 +652,19 @@ function switchHomeDialog35(action) {
 function challengeMenu35() {
   showDialog34((homeCopy[language] || homeCopy.English)[10],
     '<div class="homeMenu35">'+
-    btn(L('Play user challenges','유저 문제 풀기')+'<small>'+L('Browse approved player challenges.','공개된 유저 문제에 도전해 보세요.')+'</small>','switchHomeDialog35(playChallenges34)','mint')+
-    btn(L('Create a challenge','내 문제 출제하기')+'<small>'+L('Write your own challenge and submit it for review.','나만의 문제를 만들고 검토를 요청해 보세요.')+'</small>','switchHomeDialog35(submitChallenge34)','purple')+
-    (extra.creator31.length?btn(L('My local drafts','내 기기에 저장한 문제'),"switchHomeDialog35(()=>go('creator31'))"):'')+'</div>');
+    btn(local38('Play user challenges','유저 문제 풀기')+'<small>'+local38('Browse approved player challenges.','공개된 유저 문제에 도전해 보세요.')+'</small>','switchHomeDialog35(playChallenges34)','mint')+
+    btn(local38('Create a challenge','내 문제 출제하기')+'<small>'+local38('Write your own challenge and submit it for review.','나만의 문제를 만들고 검토를 요청해 보세요.')+'</small>','switchHomeDialog35(submitChallenge34)','purple')+
+    (extra.creator31.length?btn(local38('My local drafts','내 기기에 저장한 문제'),"switchHomeDialog35(()=>go('creator31'))"):'')+'</div>');
 }
 function progressMenu35() {
   const completed = badges25().filter(badge=>badge[4]>=badge[5]).length;
-  const stats = [[played,L('Games finished','완료한 게임')],[best+'/100',L('Best average','최고 평균')],[completed+'/'+badges25().length,L('Achievements','업적')]];
-  showDialog34(L('Progress','진행 상황'),
+  const stats = [[played,local38('Games finished','완료한 게임')],[best+'/100',local38('Best average','최고 평균')],[completed+'/'+badges25().length,local38('Achievements','업적')]];
+  showDialog34(local38('Progress','진행 상황'),
     '<dl class="progressMetrics35">'+stats.map(([value,label])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>'+
-    '<h3>'+L('Keep playing','이어서 플레이')+'</h3><div class="homeMenu35">'+
-    btn(L('Practice Mode','연습 모드'),"switchHomeDialog35(()=>go('practiceV3'))")+
-    btn(L('Learning Center','공부방'),"switchHomeDialog35(()=>go('academy26'))")+
-    btn(L('Conversation Project','대화형 프로젝트'),"switchHomeDialog35(()=>go('project27'))")+'</div>');
+    '<h3>'+local38('Keep playing','이어서 플레이')+'</h3><div class="homeMenu35">'+
+    btn(local38('Practice Mode','연습 모드'),"switchHomeDialog35(()=>go('practiceV3'))")+
+    btn(local38('Learning Center','공부방'),"switchHomeDialog35(()=>go('academy26'))")+
+    btn(local38('Conversation Project','대화형 프로젝트'),"switchHomeDialog35(()=>go('project27'))")+'</div>');
 }
 
 const progressBadges36 = badges25;
@@ -613,21 +705,21 @@ function dailyMenu36() {
   const state = day31();
   const daily = quests31().map(([name,value,goal,reward],index)=>{
     const claimed = state.claimed.includes(index);
-    const action = claimed ? '<small>'+L('Claimed','보상 받음')+'</small>' :
+    const action = claimed ? '<small>'+local38('Claimed','보상 받음')+'</small>' :
       value>=goal ? btn('+'+reward+' P','switchHomeDialog35(()=>{claim31('+index+'); dailyMenu36();})','mint') :
       '<small>'+reward+' P</small>';
     return '<li>'+esc(name)+' · '+Math.min(value,goal)+' / '+goal+' '+action+'</li>';
   }).join('');
-  showDialog34(L('Today’s challenges','오늘의 도전'),'<ul class="dailyProgress35">'+daily+'</ul>');
+  showDialog34(local38('Today’s challenges','오늘의 도전'),'<ul class="dailyProgress35">'+daily+'</ul>');
 }
 function homeGoals36(badges) {
   const claimable = quests31().some(([,value,goal],index)=>value>=goal && !day31().claimed.includes(index));
   const targets = [[0,"launchPlay31('solo')"],[10,"go('academy26')"],[13,"openWorkshop('shop')"],[9,"go('practiceV3')"],[11,"go('academy26')"],[12,"launchPlay31('multi')"],[14,"openWorkshop('dress')"]];
   const next = targets.find(([id])=>badges[id][4]<badges[id][5]);
-  const goal = next ? '<small>'+L('Next goal','다음 목표')+'</small><strong>'+L(badges[next[0]][2],badges[next[0]][3])+' · '+Math.min(badges[next[0]][4],badges[next[0]][5])+'/'+badges[next[0]][5]+' →</strong>' :
-    '<strong>'+L('View achievements','업적 보기')+' →</strong>';
-  return '<div class="homeGoals36">'+btn(L('Progress','진행 상황'),'progressMenu35()')+
-    btn(L('Today’s challenges','오늘의 도전')+(claimable?' <span class="claimDot36" aria-label="'+L('Reward available','받을 보상 있음')+'"></span>':''),'dailyMenu36()','purple')+
+  const goal = next ? '<small>'+local38('Next goal','다음 목표')+'</small><strong>'+local38(badges[next[0]][2],badges[next[0]][3])+' · '+Math.min(badges[next[0]][4],badges[next[0]][5])+'/'+badges[next[0]][5]+' →</strong>' :
+    '<strong>'+local38('View achievements','업적 보기')+' →</strong>';
+  return '<div class="homeGoals36">'+btn(local38('Progress','진행 상황'),'progressMenu35()')+
+    btn(local38('Today’s challenges','오늘의 도전')+(claimable?' <span class="claimDot36" aria-label="'+local38('Reward available','받을 보상 있음')+'"></span>':''),'dailyMenu36()','purple')+
     btn(goal,next?.[1] || "go('badges')",'goalLink36')+'</div>';
 }
 
@@ -635,15 +727,15 @@ function profileName37() {
   return typeof extra.profileName === 'string' ? extra.profileName.trim() : '';
 }
 function editNickname37(firstVisit = false) {
-  const dialog = showDialog34(L('Set your nickname','닉네임 설정'),
-    '<p>'+L('This name appears on your profile and is saved in this browser.','프로필에 표시할 이름이에요. 이 브라우저에 저장돼요.')+'</p>'+
+  const dialog = showDialog34(local38('Set your nickname','닉네임 설정'),
+    '<p>'+local38('This name appears on your profile and is saved in this browser.','프로필에 표시할 이름이에요. 이 브라우저에 저장돼요.')+'</p>'+
     '<form class="communityForm34 nicknameForm37">'+
-    '<label>'+L('Nickname','닉네임')+'<input name="nickname" autocomplete="nickname" maxlength="20" required value="'+esc(profileName37())+'"></label>'+
-    '<button>'+L('Save nickname','닉네임 저장')+'</button><p role="status"></p></form>');
+    '<label>'+local38('Nickname','닉네임')+'<input name="nickname" autocomplete="nickname" maxlength="20" required value="'+esc(profileName37())+'"></label>'+
+    '<button>'+local38('Save nickname','닉네임 저장')+'</button><p role="status"></p></form>');
   if (!dialog) return;
   const form = dialog.querySelector('.nicknameForm37');
   const close = dialog.querySelector('form[method="dialog"] button');
-  close.textContent = firstVisit ? L('Skip for now','나중에 하기') : L('Cancel','취소');
+  close.textContent = firstVisit ? local38('Skip for now','나중에 하기') : local38('Cancel','취소');
   dialog.addEventListener('close',()=>{
     if (firstVisit && !extra.profileNamePromptSeen) {
       extra.profileNamePromptSeen = true;
@@ -654,7 +746,7 @@ function editNickname37(firstVisit = false) {
     event.preventDefault();
     const nickname = form.elements.nickname.value.trim();
     if (!nickname || /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(nickname)) {
-      form.querySelector('[role="status"]').textContent = L('Enter a visible nickname.','표시할 닉네임을 입력해 주세요.');
+      form.querySelector('[role="status"]').textContent = local38('Enter a visible nickname.','표시할 닉네임을 입력해 주세요.');
       return;
     }
     extra.profileName = nickname;
@@ -672,10 +764,21 @@ render = function() {
   renderBeforeV3();
   const shell = document.querySelector('#app .shell');
   if (!shell) return;
+  if (page === 'academy26' || page === 'lesson26' || page === 'sound') {
+    if (localeNames.indexOf(language) > 0) {
+      const walker = document.createTreeWalker(shell,NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.parentElement.closest('textarea')) continue;
+        const original = node.nodeValue.trim();
+        if (copyRows38[original]) node.nodeValue = node.nodeValue.replace(original,local38(original,original));
+      }
+    }
+  }
   if (page !== 'home') {
     shell.classList.add('gameInterior32');
     for (const button of shell.querySelectorAll('button')) {
-      if (/^♫.*V2\.0$/.test(button.textContent.trim())) button.textContent = L('Settings','설정');
+      if (/^♫.*V2\.0$/.test(button.textContent.trim())) button.textContent = local38('Settings','설정');
     }
   }
   const copy = homeCopy[language] || homeCopy.English;
@@ -684,7 +787,7 @@ render = function() {
     const header = shell.querySelector('.head');
     const title = header.querySelector('h1');
     const languageOptions = Object.keys(homeCopy).map((name, i) => '<option value="'+name+'" '+(name === language ? 'selected' : '')+'>'+homeFlags[i]+' '+name+'</option>').join('');
-    header.innerHTML = '<div class="homeBrand">'+sprite31(characterSheet,2,'robot31')+'<div><h1>'+esc(title.textContent)+'</h1><p>'+L('Learn AI prompts through play!','게임으로 배우는 AI 프롬프트 사용법!')+'</p></div></div><div class="homeTools"><select aria-label="'+copy[14]+'" onchange="setGameLanguage(this.value)">'+languageOptions+'</select>'+btn(copy[12],"go('sound')")+btn(L('Guide','게임 방법'),'guide34()')+btn(L('A note to the developer','개발자에게 한마디'),'developerNote34()')+'</div>';
+    header.innerHTML = '<div class="homeBrand">'+sprite31(characterSheet,2,'robot31')+'<div><h1>'+esc(title.textContent)+'</h1><p>'+local38('Learn AI prompts through play!','게임으로 배우는 AI 프롬프트 사용법!')+'</p></div></div><div class="homeTools"><select aria-label="'+copy[14]+'" onchange="setGameLanguage(this.value)">'+languageOptions+'</select>'+btn(copy[12],"go('sound')")+btn(local38('Guide','게임 방법'),'guide34()')+btn(local38('A note to the developer','개발자에게 한마디'),'developerNote34()')+'</div>';
 
     const layout = shell.querySelector('.layout');
     const badges = badges25();
@@ -692,20 +795,20 @@ render = function() {
     const currentTitle = playerTitles.find(title => title.id === extra.playerTitle && titleUnlocked(title,badges));
     const nextTitle = playerTitles.find(title => !titleUnlocked(title,badges));
     const titleLabel = currentTitle ? '<p class="profileTitle31">'+display(currentTitle.name)+'</p>' : '';
-    const nextGoal = nextTitle ? '<p class="goal31">'+L(badges[nextTitle.badge][2],badges[nextTitle.badge][3])+' → '+display(nextTitle.name)+'</p>' : '';
+    const nextGoal = nextTitle ? '<p class="goal31">'+local38(badges[nextTitle.badge][2],badges[nextTitle.badge][3])+' → '+display(nextTitle.name)+'</p>' : '';
     const labels = playLabels[language] || playLabels.English;
     const statText = achieved+' / '+badges.length;
     layout.classList.add('homeGrid');
-    layout.innerHTML = '<aside class="homeProfile"><section class="homePanel"><h2>'+esc(profileName37() || copy[0])+'</h2><div class="profilePortrait">'+portrait31(gender)+'</div>'+titleLabel+'<p class="profilePoints">🪙 '+new Intl.NumberFormat(document.documentElement.lang).format(points)+' P</p>'+btn('👕 '+copy[1],"openWorkshop('dress')",'dressV3')+btn('🛒 '+copy[2],"openWorkshop('shop')")+'</section><section class="homePanel"><h2>🏆 '+copy[3]+'</h2><div class="badgePreview" aria-hidden="true">'+[3,4,5].map(index=>sprite31(rewardSheet,index,'rewardSprite31')).join('')+'</div>'+nextGoal+'<progress aria-label="'+copy[3]+'" max="'+badges.length+'" value="'+achieved+'"></progress>'+btn(copy[3]+' · '+statText,"go('badges')")+'</section></aside><main class="homeMain">'+homeCard(copy[4],copy[5],'🎮','',"launchPlay31('solo')",'playV3')+'<div class="playModes31">'+btn(labels[0],"launchPlay31('solo')",'mint')+btn(labels[1]+' <small>'+L('In development · bots only','개발 중 · 봇 대결만 가능')+'</small>',"launchPlay31('multi')",'purple')+'</div><div class="homeCards">'+homeCard(copy[6],copy[7],'🎯','<span class="cardArt" aria-hidden="true"></span>',"go('practiceV3')",'practiceV3')+homeCard(copy[8],copy[9],'🎓','<span class="cardArt" aria-hidden="true"></span>',"go('academy26')",'learningV3')+homeCard(copy[10],L('Create a challenge, then try a challenge from another player!','나만의 문제를 출제하고,<br>다른 유저의 문제에도 도전해 보세요!'),'🏆','<span class="cardArt" aria-hidden="true"></span>',"challengeMenu35()",'challengeV3')+'</div>'+homeGoals36(badges)+'</main>';
+    layout.innerHTML = '<aside class="homeProfile"><section class="homePanel"><h2>'+esc(profileName37() || copy[0])+'</h2><div class="profilePortrait">'+portrait31(gender)+'</div>'+titleLabel+'<p class="profilePoints">🪙 '+new Intl.NumberFormat(document.documentElement.lang).format(points)+' P</p>'+btn('👕 '+copy[1],"openWorkshop('dress')",'dressV3')+btn('🛒 '+copy[2],"openWorkshop('shop')")+'</section><section class="homePanel"><h2>🏆 '+copy[3]+'</h2><div class="badgePreview" aria-hidden="true">'+[3,4,5].map(index=>sprite31(rewardSheet,index,'rewardSprite31')).join('')+'</div>'+nextGoal+'<progress aria-label="'+copy[3]+'" max="'+badges.length+'" value="'+achieved+'"></progress>'+btn(copy[3]+' · '+statText,"go('badges')")+'</section></aside><main class="homeMain">'+homeCard(copy[4],copy[5],'🎮','',"launchPlay31('solo')",'playV3')+'<div class="playModes31">'+btn(labels[0],"launchPlay31('solo')",'mint')+btn(labels[1]+' <small>'+local38('In development · bots only','개발 중 · 봇 대결만 가능')+'</small>',"launchPlay31('multi')",'purple')+'</div><div class="homeCards">'+homeCard(copy[6],copy[7],'🎯','<span class="cardArt" aria-hidden="true"></span>',"go('practiceV3')",'practiceV3')+homeCard(copy[8],copy[9],'🎓','<span class="cardArt" aria-hidden="true"></span>',"go('academy26')",'learningV3')+homeCard(copy[10],local38('Create a challenge, then try a challenge from another player!','나만의 문제를 출제하고,<br>다른 유저의 문제에도 도전해 보세요!'),'🏆','<span class="cardArt" aria-hidden="true"></span>',"challengeMenu35()",'challengeV3')+'</div>'+homeGoals36(badges)+'</main>';
   }
   if (page === 'practiceV3') {
     shell.classList.add('learningHub34');
-    shell.innerHTML = btn(L('Back to Main','메인으로'),"go('home')")+
-      missionHeader34(copy[6],L('Practice at your pace. Revise your prompt after feedback.','시간 제한 없이 연습하고, 피드백을 받아 프롬프트를 다시 써 보세요.'),'practiceHero34','practiceArt34')+
+    shell.innerHTML = btn(local38('Back to Main','메인으로'),"go('home')")+
+      missionHeader34(copy[6],local38('Practice at your pace. Revise your prompt after feedback.','시간 제한 없이 연습하고, 피드백을 받아 프롬프트를 다시 써 보세요.'),'practiceHero34','practiceArt34')+
       '<div class="practiceChoices34">'+[
-        [L('Kids practice','어린이 연습'),L('Practice with short stories and everyday problems.','짧은 이야기와 일상 상황으로 연습해요.'),"launchPractice31('kids')"],
-        [L('Adult practice','성인 실무 연습'),L('Write prompts for realistic workplace tasks.','실제 업무 상황에 맞는 프롬프트를 써요.'),"launchPractice31('adult')"],
-        [L('Conversation project','대화형 프로젝트'),L('Work through a task over several turns.','여러 번의 대화로 하나의 과제를 발전시켜요.'),"go('project27')"]
+        [local38('Kids practice','어린이 연습'),local38('Practice with short stories and everyday problems.','짧은 이야기와 일상 상황으로 연습해요.'),"launchPractice31('kids')"],
+        [local38('Adult practice','성인 실무 연습'),local38('Write prompts for realistic workplace tasks.','실제 업무 상황에 맞는 프롬프트를 써요.'),"launchPractice31('adult')"],
+        [local38('Conversation project','대화형 프로젝트'),local38('Work through a task over several turns.','여러 번의 대화로 하나의 과제를 발전시켜요.'),"go('project27')"]
       ].map(([title,description,action])=>'<section><h2>'+title+'</h2><p>'+description+'</p>'+btn(title,action)+'</section>').join('')+'</div>';
   }
   if (page === 'work') {
@@ -722,19 +825,19 @@ render = function() {
     const art = id => id >= 20 ? sprite31(rewardSheet,id-20,'itemArt32') : '<img class="itemArt32" src="'+A['layer'+id]+'" alt="">';
     const cost = id => skyGear.find(item => item.id === id)?.cost ?? prices[id];
     const header = shell.querySelector('.head');
-    header.innerHTML = btn(L('← Back to Main','← 메인으로'),"go('home')")+'<h1>'+copy[shop?2:1]+'</h1><span class="balance32">🪙 '+new Intl.NumberFormat(document.documentElement.lang).format(points)+' P</span>';
+    header.innerHTML = btn(local38('← Back to Main','← 메인으로'),"go('home')")+'<h1>'+copy[shop?2:1]+'</h1><span class="balance32">🪙 '+new Intl.NumberFormat(document.documentElement.lang).format(points)+' P</span>';
     document.title = copy[shop?2:1]+' · '+(titles30[language]||titles30.English);
-    shell.querySelector('.work').outerHTML = '<div class="workshopGrid32"><section class="wardrobePanel32"><h2>'+L('Avatar preview','캐릭터 미리보기')+'</h2><div class="avatarScene32">'+portrait31(gender,selectedVisible&&previewWorkshopItem?{id:activeId,slot:category(activeId)}:null)+'</div>'+
-      (!shop?'<div class="wardrobeActions32">'+btn(L('Female','여성'),"sex('female')",gender==='female'?'mint':'')+btn(L('Male','남성'),"sex('male')",gender==='male'?'mint':'')+'</div>':'')+
-      (selectedVisible?'<p class="selected32">'+esc(itemName(activeId))+' · '+(worn?L('Equipped','착용 중'):L('Preview','미리보기'))+'</p><div class="wardrobeActions32">'+btn(worn?L('Remove','착용 해제'):owned.has(activeId)?L('Equip','착용'):L('Buy and equip','구매하고 착용')+' · '+cost(activeId)+' P',worn?'removeWorkshopItem32('+Boolean(gear)+')':gear?'equipSkyGear()':'equip()','mint')+'</div>':'')+
-      (notice?'<p role="status">'+esc(notice)+'</p>':'')+'</section><section class="wardrobePanel32"><h2>'+L(shop?'Shop items':'My items',shop?'상점 아이템':'내 아이템')+'</h2><div class="wardrobeActions32">'+['All',...cats].map((name,index)=>btn(L(name,['전체','헤어·모자','액세서리','의상','펫'][index]),"filter('"+name+"')",tab===name?'purple':'')).join('')+'</div><div class="wardrobeTiles32">'+visible.map(id=>btn(art(id)+'<strong>'+esc(itemName(id))+'</strong><small>'+(equipped[category(id)]===id?L('Equipped','착용 중'):owned.has(id)?L('Owned','보유 중'):cost(id)+' P')+'</small>',id>=20?'selectSkyGear('+id+')':'pick('+id+')','wardrobeTile32'+(id===activeId?' active32':''))).join('')+'</div>'+
-      (!visible.length?'<p class="empty32">'+L('You don’t own any items in this category yet.','이 카테고리에 보유한 아이템이 아직 없어요.')+'</p>':'')+
+    shell.querySelector('.work').outerHTML = '<div class="workshopGrid32"><section class="wardrobePanel32"><h2>'+local38('Avatar preview','캐릭터 미리보기')+'</h2><div class="avatarScene32">'+portrait31(gender,selectedVisible&&previewWorkshopItem?{id:activeId,slot:category(activeId)}:null)+'</div>'+
+      (!shop?'<div class="wardrobeActions32">'+btn(local38('Female','여성'),"sex('female')",gender==='female'?'mint':'')+btn(local38('Male','남성'),"sex('male')",gender==='male'?'mint':'')+'</div>':'')+
+      (selectedVisible?'<p class="selected32">'+esc(itemName(activeId))+' · '+(worn?local38('Equipped','착용 중'):local38('Preview','미리보기'))+'</p><div class="wardrobeActions32">'+btn(worn?local38('Remove','착용 해제'):owned.has(activeId)?local38('Equip','착용'):local38('Buy and equip','구매하고 착용')+' · '+cost(activeId)+' P',worn?'removeWorkshopItem32('+Boolean(gear)+')':gear?'equipSkyGear()':'equip()','mint')+'</div>':'')+
+      (notice?'<p role="status">'+esc(notice)+'</p>':'')+'</section><section class="wardrobePanel32"><h2>'+local38(shop?'Shop items':'My items',shop?'상점 아이템':'내 아이템')+'</h2><div class="wardrobeActions32">'+['All',...cats].map((name,index)=>btn(local38(name,['전체','헤어·모자','액세서리','의상','펫'][index]),"filter('"+name+"')",tab===name?'purple':'')).join('')+'</div><div class="wardrobeTiles32">'+visible.map(id=>btn(art(id)+'<strong>'+esc(itemName(id))+'</strong><small>'+(equipped[category(id)]===id?local38('Equipped','착용 중'):owned.has(id)?local38('Owned','보유 중'):cost(id)+' P')+'</small>',id>=20?'selectSkyGear('+id+')':'pick('+id+')','wardrobeTile32'+(id===activeId?' active32':''))).join('')+'</div>'+
+      (!visible.length?'<p class="empty32">'+local38('You don’t own any items in this category yet.','이 카테고리에 보유한 아이템이 아직 없어요.')+'</p>':'')+
       btn(copy[shop?1:2],"openWorkshop('"+(shop?'dress':'shop')+"')")+'</section></div>';
     for (const button of shell.querySelectorAll('button[onclick="removeSkyGear()"], button[onclick="equipSkyGear()"]')) button.disabled = !owned.has(activeId) && points < cost(activeId);
     const presets = [...shell.querySelectorAll('.panel')].find(node => node.querySelector('button[onclick^="outfit31("]'));
     if (presets) presets.remove();
     if (!shop) {
-      shell.querySelector('.workshopGrid32').insertAdjacentHTML('afterend','<div class="wardrobeExtras32">'+panel(L('Outfit presets','코디 저장'),'<div class="presets32">'+[0,1,2].map(index=>'<div><strong>'+L('Slot ','슬롯 ')+(index+1)+'</strong><small>'+ (extra.outfits31[index]?L('Saved','저장됨'):L('Empty','비어 있음'))+'</small>'+btn(L('Save','저장'),'saveOutfit32('+index+')')+(extra.outfits31[index]?btn(L('Load','불러오기'),'outfit31('+index+',true)'):'')+'</div>').join('')+'</div>')+titlesPanel31(badges25())+'</div>');
+      shell.querySelector('.workshopGrid32').insertAdjacentHTML('afterend','<div class="wardrobeExtras32">'+panel(local38('Outfit presets','코디 저장'),'<div class="presets32">'+[0,1,2].map(index=>'<div><strong>'+local38('Slot ','슬롯 ')+(index+1)+'</strong><small>'+ (extra.outfits31[index]?local38('Saved','저장됨'):local38('Empty','비어 있음'))+'</small>'+btn(local38('Save','저장'),'saveOutfit32('+index+')')+(extra.outfits31[index]?btn(local38('Load','불러오기'),'outfit31('+index+',true)'):'')+'</div>').join('')+'</div>')+titlesPanel31(badges25())+'</div>');
     }
   }
   if (page === 'badges') {
@@ -766,7 +869,7 @@ render = function() {
     });
     const difficultyPanel = shell.querySelector("button[onclick^='chooseDifficulty21']")?.closest('.panel');
     const difficultyHelp = difficultyPanel?.querySelector('p');
-    if (difficultyHelp) difficultyHelp.textContent = L(available+' missions at this difficulty.', '선택한 난이도에서 '+available+'문제를 플레이할 수 있어요.');
+    if (difficultyHelp) difficultyHelp.textContent = local38('{n} missions at this difficulty.', '선택한 난이도에서 {n}문제를 플레이할 수 있어요.').replace('{n}',available);
     const solo = shell.querySelector('button[onclick="chooseRivals(0)"]');
     if (solo && mainPlayMode === 'solo') solo.closest('.panel')?.remove();
     if (solo && mainPlayMode === 'multi') solo.remove();
@@ -777,9 +880,9 @@ render = function() {
     const improvement = '<p>'+esc(feedbackNote31(answer,question,feedback))+'</p>';
     const revision = revisionResult?.question === question ? revisionResult : null;
     const retry = practiceRun && (pendingRevision === question ?
-      '<div id="revision31"><textarea aria-label="'+L('Revised prompt','수정한 프롬프트')+'">'+esc(revision?.text ?? answer)+'</textarea>'+btn(L('Check revision','수정본 확인'),'checkRevision31()')+(revision?'<p role="status">'+revision.result.score+'/100 · '+esc(feedbackNote31(revision.text,question,revision.result))+'</p>':'')+'</div>' :
-      btn(L('Revise in practice','수정해서 다시 제출'),'revisePractice31()','mint'));
-    const note = panel(L('What to improve','이렇게 고쳐 보세요'),improvement+(retry||''),'feedbackNote31');
+      '<div id="revision31"><textarea aria-label="'+local38('Revised prompt','수정한 프롬프트')+'">'+esc(revision?.text ?? answer)+'</textarea>'+btn(local38('Check revision','수정본 확인'),'checkRevision31()')+(revision?'<p role="status">'+revision.result.score+'/100 · '+esc(feedbackNote31(revision.text,question,revision.result))+'</p>':'')+'</div>' :
+      btn(local38('Revise in practice','수정해서 다시 제출'),'revisePractice31()','mint'));
+    const note = panel(local38('What to improve','이렇게 고쳐 보세요'),improvement+(retry||''),'feedbackNote31');
     const main = shell.querySelector('.challenge24 main .panel');
     if (main) main.insertAdjacentHTML('afterend',note);
   }
@@ -789,7 +892,7 @@ render = function() {
   }
   if (page === 'academy26') {
     shell.classList.add('learningHub34');
-    shell.querySelector('.panel')?.insertAdjacentHTML('beforebegin',missionHeader34(copy[8],L('Choose a course and work through each prompt skill.','어린이 또는 성인 과정을 골라 프롬프트 작성법을 단계별로 익혀요.'),'academyHero34','academyArt34'));
+    shell.querySelector('.panel')?.insertAdjacentHTML('beforebegin',missionHeader34(copy[8],local38('Choose a course and work through each prompt skill.','어린이 또는 성인 과정을 골라 프롬프트 작성법을 단계별로 익혀요.'),'academyHero34','academyArt34'));
   }
   if (page === 'lesson26') {
     const input = shell.querySelector('#lessonInput26');
@@ -798,18 +901,18 @@ render = function() {
     exercise.querySelector('.bar').textContent = topic;
     const oldHint = input.previousElementSibling;
     if (oldHint?.tagName === 'P') oldHint.remove();
-    const parts = [[L('Situation','상황'),situation],[L('What to do','할 일'),goal],[L('Required','꼭 포함할 조건'),requirement]];
-    input.insertAdjacentHTML('beforebegin','<dl class="lessonBrief33">'+parts.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl><label class="lessonInputLabel33" for="lessonInput26">'+L('Write the prompt you would send to the AI','AI에게 보낼 프롬프트를 작성하세요')+'</label>');
+    const parts = [[local38('Situation','상황'),situation],[local38('What to do','할 일'),goal],[local38('Required','꼭 포함할 조건'),requirement]];
+    input.insertAdjacentHTML('beforebegin','<dl class="lessonBrief33">'+parts.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl><label class="lessonInputLabel33" for="lessonInput26">'+local38('Write the prompt you would send to the AI','AI에게 보낼 프롬프트를 작성하세요')+'</label>');
     if (lesson26 === 0 && attempt26) {
       const checks = firstLessonRubric34[track26];
       const feedback = checks.map(([pattern, hint])=>'<li>'+(pattern.test(attempt26.a)?'✓ ':'○ ')+esc(display(hint))+'</li>').join('');
       exercise.querySelector('button[onclick="submitLesson26()"]').insertAdjacentHTML('afterend','<ul class="lessonChecklist34">'+feedback+'</ul>');
     }
-    input.placeholder = L('Write your prompt here…','여기에 프롬프트를 작성하세요…');
-    exercise.querySelector('button[onclick="submitLesson26()"]').textContent = L('Submit prompt','프롬프트 제출');
+    input.placeholder = local38('Write your prompt here…','여기에 프롬프트를 작성하세요…');
+    exercise.querySelector('button[onclick="submitLesson26()"]').textContent = local38('Submit prompt','프롬프트 제출');
   }
   if (page === 'sound') {
-    shell.querySelector('.inside')?.insertAdjacentHTML('beforeend','<p>'+btn(L('Edit nickname','닉네임 변경'),'editNickname37()')+'</p>');
+    shell.querySelector('.inside')?.insertAdjacentHTML('beforeend','<p>'+btn(local38('Edit nickname','닉네임 변경'),'editNickname37()')+'</p>');
     const title = shell.querySelector('.bar');
     if (title) title.textContent = copy[12];
   }
